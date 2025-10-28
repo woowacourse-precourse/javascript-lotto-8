@@ -101,9 +101,9 @@ npm start
 
 #### LottoMachine 클래스
 
-- [ ] 로또 발행 (랜덤 번호 6개 생성)
-- [ ] 로또 여러 장 발행
-- [ ] MissionUtils.Random.pickUniqueNumbersInRange 활용
+- [x] 로또 발행 (랜덤 번호 6개 생성)
+- [x] 로또 여러 장 발행
+- [x] MissionUtils.Random.pickUniqueNumbersInRange 활용
 
 #### LottoMatcher 클래스
 
