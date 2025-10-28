@@ -60,4 +60,12 @@ export default class OutputView {
       `${this.MESSAGES.PROFIT_RATE_PREFIX}${rate}${this.MESSAGES.PROFIT_RATE_SUFFIX}`
     );
   }
+
+  /**
+   * 에러 메시지를 출력합니다.
+   * @param {string} message - 에러 메시지
+   */
+  static printError(message) {
+    MissionUtils.Console.print(message);
+  }
 }

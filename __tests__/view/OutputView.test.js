@@ -86,4 +86,28 @@ describe('OutputView 뷰 클래스', () => {
       expect(logSpy).toHaveBeenCalledWith('총 수익률은 100.0%입니다.');
     });
   });
+
+  describe('printError 메서드는', () => {
+    test('에러 메시지를 출력한다', () => {
+      // given
+      const errorMessage = '[ERROR] 구입 금액은 1,000원 단위로 입력해주세요.';
+
+      // when
+      OutputView.printError(errorMessage);
+
+      // then
+      expect(logSpy).toHaveBeenCalledWith(errorMessage);
+    });
+
+    test('다양한 에러 메시지 형식을 출력할 수 있다', () => {
+      // given
+      const errorMessage = '[ERROR] 당첨 번호는 6개여야 합니다.';
+
+      // when
+      OutputView.printError(errorMessage);
+
+      // then
+      expect(logSpy).toHaveBeenCalledWith(errorMessage);
+    });
+  });
 });
