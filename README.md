@@ -128,10 +128,10 @@ npm start
 
 #### OutputView 클래스
 
-- [ ] 발행한 로또 목록 출력
-- [ ] 당첨 통계 출력
-- [ ] 수익률 출력
-- [ ] MissionUtils.Console.print 활용
+- [x] 발행한 로또 목록 출력
+- [x] 당첨 통계 출력
+- [x] 수익률 출력
+- [x] MissionUtils.Console.print 활용
 
 #### InputValidator 클래스
 
