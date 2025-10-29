@@ -78,7 +78,7 @@ class Input {
   }
 
   static #validateNumberRange(numbers) {
-    if (numbers.some((number) => !Number.isInteger(number) || number < 0 || number > 45)) {
+    if (numbers.some((number) => !Number.isInteger(number) || number < 1 || number > 45)) {
       throw new Error('[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.');
     }
   }
