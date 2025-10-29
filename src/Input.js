@@ -34,22 +34,12 @@ class Input {
   static async readBonusNumber(winningNumbers) {
     while (true) {
       try {
-        // winningNumbers를 파라미터로 받음
-        // 보너스 번호 입력 받기
         const input = await MissionUtils.Console.readLineAsync('보너스 번호를 입력해 주세요.\n');
-        // 보너스 번호 1 ~ 45 사이의 번호가 아니면 에러 던지기
 
         const bonusNumber = Number(input);
-        if (!Number.isInteger(bonusNumber) || bonusNumber < 1 || bonusNumber > 45) {
-          throw new Error('[ERROR] 보너스 번호는 1부터 45 사이의 숫자를 입력해야 합니다.');
-        }
 
-        // winningNumbers에 있는 번호면 에러 던지기
-        if (winningNumbers.includes(bonusNumber)) {
-          throw new Error('[ERROR] 당첨 번호와 중복되지 않는 1부터 45 사이의 숫자를 입력해야 합니다.');
-        }
+        this.#validateBounusNumber(bonusNumber, winningNumbers);
 
-        // 유효하지 않는 번호라면 재입력 받기
         return bonusNumber;
       } catch (error) {
         MissionUtils.Console.print(error.message);
@@ -69,6 +59,11 @@ class Input {
     this.#validateDuplicate(numbers);
     this.#validateNumberLength(numbers);
     this.#validateNumberRange(numbers);
+  }
+
+  static #validateBounusNumber(number, winningNumbers) {
+    this.#validateBonusNumberRange(number);
+    this.#validateBonusNumberDuplicate(number, winningNumbers);
   }
 
   static #validateNumberLength(numbers) {
@@ -94,6 +89,18 @@ class Input {
     const number = Number(amount);
     if (!(Number.isInteger(number) && number > 0 && number % 1000 === 0)) {
       throw new Error('[ERROR] 구입 금액은 1000원 단위로 입력해야 합니다.');
+    }
+  }
+
+  static #validateBonusNumberRange(number) {
+    if (!Number.isInteger(number) || number < 1 || number > 45) {
+      throw new Error('[ERROR] 보너스 번호는 1부터 45 사이의 숫자를 입력해야 합니다.');
+    }
+  }
+
+  static #validateBonusNumberDuplicate(number, winningNumbers) {
+    if (winningNumbers.includes(number)) {
+      throw new Error('[ERROR] 당첨 번호와 중복되지 않는 1부터 45 사이의 숫자를 입력해야 합니다.');
     }
   }
 }
