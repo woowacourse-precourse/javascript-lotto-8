@@ -1,4 +1,5 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
+import Lotto from "./Lotto.js";
 
 class App {
   async run() {
@@ -7,16 +8,7 @@ class App {
     );
 
     const lottoPrice = Number(inputPrice);
-    const lottoCount = lottoPrice / 1000;
-    const lottoNums = [];
 
-    for (let i = 0; i < lottoCount; i++) {
-      lottoNums[i] = MissionUtils.Random.pickUniqueNumbersInRange(
-        1,
-        45,
-        6
-      ).sort((a, b) => a - b);
-    }
 
     if (isNaN(lottoPrice)) {
       throw new Error("[ERROR] 숫자를 입력해야 합니다.");
@@ -27,6 +19,15 @@ class App {
     if (lottoPrice % 1000 !== 0) {
       throw new Error("[ERROR] 구입 금액은 1,000원 단위로 입력해야 합니다.");
     }
+
+    const lottoCount = lottoPrice / 1000;
+    const lottos = [];
+
+    for (let i = 0; i < lottoCount; i++) {
+      const numbers = MissionUtils.Random.pickUniqueNumbersInRange(1, 45, 6).sort((a,b) => a-b);
+      lottos.push(new Lotto(numbers));
+    }
+
   }
 }
 
