@@ -29,6 +29,10 @@ class OutputView {
     );
     Console.print(`총 수익률은 ${earningRate.toLocaleString()}%입니다.`);
   }
+
+  printErrorMessage(errorMessage) {
+    Console.print(errorMessage);
+  }
 }
 
 export default OutputView;
