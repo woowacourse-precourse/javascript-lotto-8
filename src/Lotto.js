@@ -1,3 +1,4 @@
+// 사용자로부터 로또 번호를 입력받아 검증하는 Lotto 클래스
 class Lotto {
   #numbers;
 
@@ -7,12 +8,19 @@ class Lotto {
   }
 
   #validate(numbers) {
-    if (numbers.length !== 6) {
-      throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
+    this.#validateNumberRange(numbers);
+  }
+
+  #validateNumberRange(numbers) {
+    const isValidRange = numbers.every(
+      (number) => number >= 1 && number <= 45
+    )
+    if (!isValidRange) {
+      throw new Error('[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.');
     }
   }
 
-  // TODO: 추가 기능 구현
+
 }
 
 export default Lotto;

@@ -20,3 +20,4 @@
 
 구현 설계:
 1. 요구 사항에 맞는 입출력을 구현한다. 이때 호출하는 함수는 각각 Input과 Output으로 나누어 Read와 Print를 독립적으로 수행하도록 한다.
+2. 구매한 로또 개수만큼 MissionUtils.Random.pickUniqueNumbersInRange()메서드를 이용하여 배열을 생성하고, 화면에 로또를 출력한다.

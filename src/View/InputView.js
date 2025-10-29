@@ -9,4 +9,6 @@ export const InputView = {
 
         return PURCHASE_AMOUNT;
     }
+
+    
 }
