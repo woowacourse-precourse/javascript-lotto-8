@@ -6,7 +6,7 @@ class OutputView {
   printIssuedLottos(lottos) {
     Console.print(`\n${lottos.length}개를 구매했습니다.`);
     for (const lottoNumbers of lottos) {
-      Console.print(lottoNumbers.getNumbers());
+      Console.print(`[${lottoNumbers.getNumbers().join(', ')}]`);
     }
   }
 
