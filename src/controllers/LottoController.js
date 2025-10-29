@@ -22,7 +22,7 @@ class LottoController {
   async #readPurchaseAmount() {
     const input = await this.#inputView.readString(PROMPT_MESSAGES.PURCHASE_AMOUNT_INPUT);
     validatePurchaseAmountInput(input);
-    return input;
+    return Number(input);
   }
 
   async #readWinningNumbers() {
@@ -42,22 +42,26 @@ class LottoController {
   }
 
   async start() {
-    const purchaseAmount = await this.#readPurchaseAmount();
-    const lottos = issueLottos(purchaseAmount);
-    this.#outputView.printIssuedLottos(lottos);
+    try {
+      const purchaseAmount = await this.#readPurchaseAmount();
+      const lottos = issueLottos(purchaseAmount);
+      this.#outputView.printIssuedLottos(lottos);
 
-    const winningNumbersArray = this.#parseWinningNumbers(await this.#readWinningNumbers());
-    const bonusNumber = await this.#readBonusNumber();
-    const winningNumbers = new WinningNumbers(winningNumbersArray, Number(bonusNumber));
+      const winningNumbersArray = this.#parseWinningNumbers(await this.#readWinningNumbers());
+      const bonusNumber = await this.#readBonusNumber();
+      const winningNumbers = new WinningNumbers(winningNumbersArray, Number(bonusNumber));
 
-    const simulator = new LottoSimulator();
-    const { winningCounts, earningRate } = simulator.simulate(
-      winningNumbers,
-      lottos,
-      Number(purchaseAmount)
-    );
+      const simulator = new LottoSimulator();
+      const { winningCounts, earningRate } = simulator.simulate(
+        winningNumbers,
+        lottos,
+        Number(purchaseAmount)
+      );
 
-    this.#outputView.printWinningDetails(winningCounts, earningRate);
+      this.#outputView.printWinningDetails(winningCounts, earningRate);
+    } catch (error) {
+      this.#outputView.printErrorMessage(error.message);
+    }
   }
 }
 
