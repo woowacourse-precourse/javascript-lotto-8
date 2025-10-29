@@ -9,7 +9,6 @@ class App {
 
     const lottoPrice = Number(inputPrice);
 
-
     if (isNaN(lottoPrice)) {
       throw new Error("[ERROR] 숫자를 입력해야 합니다.");
     }
@@ -28,6 +27,10 @@ class App {
       lottos.push(new Lotto(numbers));
     }
 
+    MissionUtils.Console.print(`\n${lottoCount}개를 구매했습니다.`);
+    for(let i = 0; i < lottoCount; i++) {
+      MissionUtils.Console.print(lottos[i].getNumbers());
+    }
   }
 }
 
