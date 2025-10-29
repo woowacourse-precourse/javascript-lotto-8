@@ -18,9 +18,39 @@ class Input {
   }
 
   static async readWinningNumbers() {
-    // 당첨 번호 입력 받기
-    // 모두 중복 없이 1 ~ 45 사이의 숫자로 되어 있는지 확인
-    // 당첨 번호 숫자 배열로 리턴
+    while (true) {
+      try {
+        // 당첨 번호 입력 받기
+        const input = await MissionUtils.Console.readLineAsync('당첨 번호를 입력해 주세요.\n');
+
+        const winningNumbers = input
+          .split(',')
+          .map((number) => number.trim())
+          .filter(Boolean)
+          .map(Number);
+
+        // 중복 확인
+        const set = new Set([...winningNumbers]);
+
+        if (set.size !== winningNumbers.length) {
+          throw new Error('[ERROR] 로또 번호는 중복 없이 1부터 45 사이의 숫자여야 합니다.');
+        }
+
+        // 번호 수 확인
+        if (winningNumbers.length !== 6) {
+          throw new Error('[ERROR] 로또 번호는 중복 없이 1부터 45 사이의 6개의 숫자를 입력해야 합니다.');
+        }
+
+        // 숫자 범위 확인
+        if (winningNumbers.some((number) => !Number.isInteger(number) || number < 0 || number > 45)) {
+          throw new Error('[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.');
+        }
+
+        return winningNumbers;
+      } catch (error) {
+        MissionUtils.Console.print(error.message);
+      }
+    }
   }
 
   static #validateAmount(amount) {
