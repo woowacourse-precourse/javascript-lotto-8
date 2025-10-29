@@ -3,6 +3,7 @@
 ### 기능 목록
 
 - [x] 구입 금액 입력 받기 (InputView.js)
+- [x] 구입한 로또 갯수 계산(PurchaseCalculator.js)
 - [ ] 발행한 로또 갯수 출력 (OutputView.js)
 
 - [ ] 1~45의 랜덤 숫자 6개 저장 (LottoGenerator.js에서 번호 생성 Lotto.js에서 유효성 검사,저장)
