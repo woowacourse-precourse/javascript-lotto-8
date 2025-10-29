@@ -17,6 +17,12 @@ class Input {
     }
   }
 
+  static async readWinningNumbers() {
+    // 당첨 번호 입력 받기
+    // 모두 중복 없이 1 ~ 45 사이의 숫자로 되어 있는지 확인
+    // 당첨 번호 숫자 배열로 리턴
+  }
+
   static #validateAmount(amount) {
     const number = Number(amount);
     return Number.isInteger(number) && number > 0 && number % 1000 === 0;

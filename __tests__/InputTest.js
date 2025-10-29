@@ -38,4 +38,26 @@ describe('Input 클래스 테스트', () => {
       expect(amount).toBe(3000);
     });
   });
+
+  describe('readWinningNumbers() 테스트', () => {
+    test('정상 입력 시 중복 없이 1~45 사이의 6개 숫자 배열을 반환한다.', async () => {
+      const input = ['1,12,15,25,30,32'];
+      mockQuestions(input);
+
+      const winningNumbers = await Input.readWinningNumbers();
+      expect(winningNumbers).toEqual([1, 12, 15, 25, 30, 32]);
+    });
+
+    test('잘못된 입력이 주어지면 에러 메시지를 출력하고 재입력 후 정상 배열을 반환한다.', async () => {
+      const logSpy = getLogSpy();
+      const inputs = ['a,b,c,d,e,f', '1,2,3,4', '1.2,2,3,4,5,6', '1,1,1,1,2,3', '1,2,3,4,5,6'];
+      mockQuestions(inputs);
+
+      const winningNumbers = await Input.readWinningNumbers();
+
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('[ERROR]'));
+
+      expect(winningNumbers).toEqual([1, 2, 3, 4, 5, 6]);
+    });
+  });
 });
