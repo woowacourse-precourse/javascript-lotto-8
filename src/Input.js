@@ -6,9 +6,7 @@ class Input {
       try {
         const amount = await MissionUtils.Console.readLineAsync('구입금액을 입력해 주세요.\n');
 
-        if (!this.#validateAmount(amount)) {
-          throw new Error('[ERROR] 구입 금액은 1000원 단위로 입력해야 합니다.');
-        }
+        this.#validateAmount(amount);
 
         return Number(amount);
       } catch (error) {
@@ -20,31 +18,11 @@ class Input {
   static async readWinningNumbers() {
     while (true) {
       try {
-        // 당첨 번호 입력 받기
         const input = await MissionUtils.Console.readLineAsync('당첨 번호를 입력해 주세요.\n');
 
-        const winningNumbers = input
-          .split(',')
-          .map((number) => number.trim())
-          .filter(Boolean)
-          .map(Number);
+        const winningNumbers = this.#parseWinningNumbers(input);
 
-        // 중복 확인
-        const set = new Set([...winningNumbers]);
-
-        if (set.size !== winningNumbers.length) {
-          throw new Error('[ERROR] 로또 번호는 중복 없이 1부터 45 사이의 숫자여야 합니다.');
-        }
-
-        // 번호 수 확인
-        if (winningNumbers.length !== 6) {
-          throw new Error('[ERROR] 로또 번호는 중복 없이 1부터 45 사이의 6개의 숫자를 입력해야 합니다.');
-        }
-
-        // 숫자 범위 확인
-        if (winningNumbers.some((number) => !Number.isInteger(number) || number < 0 || number > 45)) {
-          throw new Error('[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.');
-        }
+        this.#validateWinningNumbers(winningNumbers);
 
         return winningNumbers;
       } catch (error) {
@@ -53,9 +31,44 @@ class Input {
     }
   }
 
+  static #parseWinningNumbers(input) {
+    return input
+      .split(',')
+      .map((number) => number.trim())
+      .filter(Boolean)
+      .map(Number);
+  }
+
+  static #validateWinningNumbers(numbers) {
+    this.#validateDuplicate(numbers);
+    this.#validateNumberLength(numbers);
+    this.#validateNumberRange(numbers);
+  }
+
+  static #validateNumberLength(numbers) {
+    if (numbers.length !== 6) {
+      throw new Error('[ERROR] 로또 번호는 중복 없이 1부터 45 사이의 6개의 숫자를 입력해야 합니다.');
+    }
+  }
+
+  static #validateNumberRange(numbers) {
+    if (numbers.some((number) => !Number.isInteger(number) || number < 0 || number > 45)) {
+      throw new Error('[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.');
+    }
+  }
+
+  static #validateDuplicate(numbers) {
+    const set = new Set(numbers);
+    if (set.size !== numbers.length) {
+      throw new Error('[ERROR] 로또 번호는 중복 없이 1부터 45 사이의 숫자여야 합니다.');
+    }
+  }
+
   static #validateAmount(amount) {
     const number = Number(amount);
-    return Number.isInteger(number) && number > 0 && number % 1000 === 0;
+    if (!(Number.isInteger(number) && number > 0 && number % 1000 === 0)) {
+      throw new Error('[ERROR] 구입 금액은 1000원 단위로 입력해야 합니다.');
+    }
   }
 }
 
