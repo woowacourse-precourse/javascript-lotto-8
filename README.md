@@ -6,10 +6,9 @@
 - [x] 구입한 로또 갯수 계산(PurchaseCalculator.js)
 - [x] 발행한 로또 갯수 출력 (OutputView.js)
 
-- [ ] 1~45의 랜덤 숫자 6개 저장 (LottoGenerator.js에서 번호 생성 Lotto.js에서 유효성 검사,저장)
-- [ ] 로또 발행하기(1장에 1000원) (PurchaseCalculator.js)
-- [ ] 오름차순 출력 (OutputView.js)
-- [ ] 발행한 로또 수량 및 번호 출력 (OutputView.js)
+- [x] 1~45의 랜덤 숫자 6개 저장 (LottoGenerator.js에서 번호 생성 Lotto.js에서 유효성 검사,저장)
+- [x] 오름차순 출력 (OutputView.js)
+- [ ] 발행한 로또 번호 출력 (OutputView.js)
 
 - [ ] 당첨 번호 입력 받기 (InputView.js)
   - [ ] 당첨 번호 쉼표 기준으로 구분 (InputView.js)
