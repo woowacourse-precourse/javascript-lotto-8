@@ -10,9 +10,9 @@
 - [x] 오름차순 출력 (OutputView.js)
 - [x] 발행한 로또 번호 출력 (OutputView.js)
 
-- [ ] 당첨 번호 입력 받기 (InputView.js)
-  - [ ] 당첨 번호 쉼표 기준으로 구분 (InputView.js)
-- [ ] 보너스 번호 입력 받기(InputView.js)
+- [x] 당첨 번호 입력 받기 (InputView.js)
+  - [x] 당첨 번호 쉼표 기준으로 구분 (InputView.js)
+- [x] 보너스 번호 입력 받기(InputView.js)
 
 - [ ] 사용자가 구매한 로또 번호와 당첨 번호 비교 (Result.js)
 - [ ] 각 로또마다 일치 갯수 계산 (Result.js)
@@ -22,6 +22,8 @@
 - [ ] 수익률 계산( 로또 수익 - 구입 금액) / \*100 (ProfitCalculator.js)
   - [ ] 소수점 둘째 자리에서 반올림
 - [ ] 수익률 출력 (OutputView.js)
+
+- [ ] 에러처리
 
 ### 고려사항
 

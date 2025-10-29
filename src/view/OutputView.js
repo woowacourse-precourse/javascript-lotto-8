@@ -12,4 +12,5 @@ export async function OutputLottoValue(
   for (let i = 0; i < lottoNumber; i++) {
     Console.print(generateLotto[0][i]);
   }
+  Console.print("");
 }
