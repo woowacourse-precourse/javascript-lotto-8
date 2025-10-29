@@ -60,4 +60,26 @@ describe('Input 클래스 테스트', () => {
       expect(winningNumbers).toEqual([1, 2, 3, 4, 5, 6]);
     });
   });
+
+  describe('readBonusNumber() 테스트', () => {
+    test('정상 입력 시 중복 없이 1~45 사이의 숫자를 반환한다.', async () => {
+      const input = ['2'];
+      mockQuestions(input);
+
+      const bonusNumber = await Input.readBonusNumber([1, 12, 15, 25, 30, 32]);
+      expect(bonusNumber).toBe(2);
+    });
+
+    test('잘못된 입력이 주어지면 에러 메시지를 출력하고 재입력 후 정상 입력을 반환한다.', async () => {
+      const logSpy = getLogSpy();
+      const inputs = ['a', '12', '78', '0', '2'];
+      mockQuestions(inputs);
+
+      const bonusNumber = await Input.readBonusNumber([1, 12, 15, 25, 30, 32]);
+
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('[ERROR]'));
+
+      expect(bonusNumber).toBe(2);
+    });
+  });
 });
