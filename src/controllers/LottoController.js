@@ -3,6 +3,11 @@ import issueLottos from '../models/issueLottos.js';
 import LottoSimulator from '../models/LottoSimulator.js';
 import InputView from '../views/InputView.js';
 import OutputView from '../views/OutputView.js';
+import {
+  validatePurchaseAmountInput,
+  validateWinningNumbersInput,
+  validateBonusNumberInput,
+} from '../utils/validators.js';
 import PROMPT_MESSAGES from '../constants/promptMessages.js';
 
 class LottoController {
@@ -15,15 +20,21 @@ class LottoController {
   }
 
   async #readPurchaseAmount() {
-    return this.#inputView.readString(PROMPT_MESSAGES.PURCHASE_AMOUNT_INPUT);
+    const input = await this.#inputView.readString(PROMPT_MESSAGES.PURCHASE_AMOUNT_INPUT);
+    validatePurchaseAmountInput(input);
+    return input;
   }
 
   async #readWinningNumbers() {
-    return this.#inputView.readString(PROMPT_MESSAGES.WINNING_NUMBERS_INPUT);
+    const input = await this.#inputView.readString(PROMPT_MESSAGES.WINNING_NUMBERS_INPUT);
+    validateWinningNumbersInput(input);
+    return input;
   }
 
   async #readBonusNumber() {
-    return this.#inputView.readString(PROMPT_MESSAGES.BONUS_NUMBER_INPUT);
+    const input = await this.#inputView.readString(PROMPT_MESSAGES.BONUS_NUMBER_INPUT);
+    validateBonusNumberInput(input);
+    return input;
   }
 
   #parseWinningNumbers(winningNumbers) {
