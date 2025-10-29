@@ -31,6 +31,32 @@ class Input {
     }
   }
 
+  static async readBonusNumber(winningNumbers) {
+    while (true) {
+      try {
+        // winningNumbers를 파라미터로 받음
+        // 보너스 번호 입력 받기
+        const input = await MissionUtils.Console.readLineAsync('보너스 번호를 입력해 주세요.\n');
+        // 보너스 번호 1 ~ 45 사이의 번호가 아니면 에러 던지기
+
+        const bonusNumber = Number(input);
+        if (!Number.isInteger(bonusNumber) || bonusNumber < 1 || bonusNumber > 45) {
+          throw new Error('[ERROR] 보너스 번호는 1부터 45 사이의 숫자를 입력해야 합니다.');
+        }
+
+        // winningNumbers에 있는 번호면 에러 던지기
+        if (winningNumbers.includes(bonusNumber)) {
+          throw new Error('[ERROR] 당첨 번호와 중복되지 않는 1부터 45 사이의 숫자를 입력해야 합니다.');
+        }
+
+        // 유효하지 않는 번호라면 재입력 받기
+        return bonusNumber;
+      } catch (error) {
+        MissionUtils.Console.print(error.message);
+      }
+    }
+  }
+
   static #parseWinningNumbers(input) {
     return input
       .split(',')
