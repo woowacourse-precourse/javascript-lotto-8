@@ -1,5 +1,5 @@
 import Lotto from '../src/Lotto.js';
-import LottoManager from '../src/LottoManager';
+import LottoManager from '../src/LottoManager.js';
 
 describe('LottoManager 클래스 테스트', () => {
   describe('buyLottos() 테스트', () => {
