@@ -17,4 +17,31 @@ describe('LottoManager 클래스 테스트', () => {
       });
     });
   });
+
+  describe('calculateWinningStatistics() 테스트', () => {
+    test('당첨 번호와 보너스 번호를 비교하여 등수별 수를 객체로 반환한다.', () => {
+      const lottoManager = new LottoManager();
+
+      lottoManager.lottos = [
+        new Lotto([1, 2, 3, 4, 5, 6]),
+        new Lotto([1, 2, 3, 4, 5, 7]),
+        new Lotto([1, 2, 3, 4, 5, 10]),
+        new Lotto([10, 11, 12, 13, 14, 15]),
+        new Lotto([20, 21, 22, 23, 24, 25]),
+      ];
+
+      const winningNumbers = [1, 2, 3, 4, 5, 6];
+      const bonusNumber = 10;
+
+      const winningStatistics = lottoManager.calculateWinningStatistics(winningNumbers, bonusNumber);
+
+      expect(winningStatistics[1]).toBe(1);
+      expect(winningStatistics[2]).toBe(1);
+      expect(winningStatistics[3]).toBe(1);
+      expect(winningStatistics[4]).toBe(0);
+      expect(winningStatistics[5]).toBe(0);
+      expect(typeof winningStatistics).toBe('object'); // 객체인지
+      expect(winningStatistics).not.toBeNull(); // null 제외
+    });
+  });
 });
