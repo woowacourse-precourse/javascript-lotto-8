@@ -9,4 +9,8 @@ export default class Lotto {
   static of(numbers) {
     return new Lotto(numbers);
   }
+
+  getNumbers() {
+    return [...this.#numbers];
+  }
 }
