@@ -1,0 +1,12 @@
+export default class Lotto {
+  #numbers;
+
+  constructor(numbers) {
+    this.#numbers = new Set([...numbers].sort((a, b) => a - b));
+  }
+
+  // Lotto 객체 생성을 위한 팩토리 메서드
+  static of(numbers) {
+    return new Lotto(numbers);
+  }
+}
