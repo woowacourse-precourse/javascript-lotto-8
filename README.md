@@ -80,13 +80,19 @@
       [ERROR] 당첨 번호와 중복되지 않는 1부터 45 사이의 숫자를 입력해야 합니다.
       ```
 
-    ```
-
-    ```
-
 ### LottoMachine - 로또 번호 생성
 
 - **로또 번호 생성(generateLottoNumbers())**
   - [x] 상태를 가지지 않으므로 static으로 구현한다.
   - [x] MissionUtils.Random.pickUniqueNumbersInRange를 이용해 1 ~ 45 사이의 번호 6자리를 생성한다. (중복x)
   - [x] 생성된 번호를 오름차순으로 정렬한다.
+
+### LottoManager - 로또 구매, 당첨 통계 등 관리
+
+- **로또 구매(buyLottos(amount))**
+  - [x] 로또 구매 금액을 파라미터로 받는다.
+  - [x] Input에서 금액 예외처리를 하므로 예외처리 생략한다.
+  - [x] amount / 1000을 해서 로또 구매 수량을 구한다.
+  - [x] 로또 구매 수량 만큼 반복하며 로또 번호를 생성하고, Lotto 인스턴스를 생성한다.
+  - [x] 생성된 인스턴스를 lottos에 저장한다.
+  - [x] lottos를 반환한다.
