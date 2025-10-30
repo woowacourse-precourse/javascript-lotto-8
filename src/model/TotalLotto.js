@@ -29,4 +29,8 @@ export default class TotalLotto {
   getTotalNumber() {
     return this.#totalNumber;
   }
+  
+  setLottos(lottos) {
+    this.#lottos = lottos;
+  }
 }

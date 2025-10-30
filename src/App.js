@@ -1,6 +1,7 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import { INPUT_MESSAGE, OUTPUT_MESSAGE } from "./constant/message.js";
 import TotalLotto from "./model/TotalLotto.js";
+import { setLottos } from "./controller/totalLottoController.js";
 
 class App {
   async run() {
@@ -9,7 +10,10 @@ class App {
     const money = await Console.readLineAsync(INPUT_MESSAGE.BUY_LOTTO);
     const totalLotto = new TotalLotto(Number(money));
     
-    // TODO: 해당하는 로또들 만들어서 출력하고,
+    // 해당하는 로또들 만들어서
+    setLottos(totalLotto, totalLotto.getTotalNumber());
+    
+    // TODO: totalLottos 에 저장된 로또들 출력하고,
     
     // 정답 로또 입력 받고,
     const winningNums = await Console.readLineAsync(INPUT_MESSAGE.SET_WINNING_NUMS);
