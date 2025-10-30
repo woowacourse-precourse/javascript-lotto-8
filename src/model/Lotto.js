@@ -17,4 +17,8 @@ export default class Lotto {
   hasNumber(number) {
     return this.#numbers.has(number);
   }
+
+  calculateMatchCount(otherNumbers) {
+    return otherNumbers.filter((value) => this.hasNumber(value)).length;
+  }
 }
