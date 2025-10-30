@@ -13,4 +13,8 @@ export default class Lotto {
   getNumbers() {
     return [...this.#numbers];
   }
+
+  hasNumber(number) {
+    return this.#numbers.has(number);
+  }
 }
