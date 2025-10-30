@@ -2,6 +2,14 @@ import Lotto from './Lotto.js';
 import LottoMachine from './LottoMachine.js';
 
 class LottoManager {
+  #rankInfo = [
+    { rank: 1, count: 6, bonus: null },
+    { rank: 2, count: 5, bonus: true },
+    { rank: 3, count: 5, bonus: false },
+    { rank: 4, count: 4, bonus: null },
+    { rank: 5, count: 3, bonus: null },
+  ];
+
   constructor() {
     this.lottos = [];
   }
@@ -20,33 +28,24 @@ class LottoManager {
     return this.lottos;
   }
 
-  // 당첨 통계 내기
   calculateWinningStatistics(winningNumbers, bonusNumber) {
-    // 당첨 내역 기록
     const match = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
 
-    // 당첨 순위 정보
-    const rankInfo = [
-      { rank: 1, count: 6, bonus: null },
-      { rank: 2, count: 5, bonus: true },
-      { rank: 3, count: 5, bonus: false },
-      { rank: 4, count: 4, bonus: null },
-      { rank: 5, count: 3, bonus: null },
-    ];
-
-    // 로또 번호 매칭 확인
     this.lottos.forEach((lotto) => {
-      const matchCount = lotto.countMatchingNumbers(winningNumbers);
-      const hasBonus = lotto.getNumbers().includes(bonusNumber);
-
-      const rank = rankInfo.find(({ count, bonus }) => matchCount === count && (bonus === null || bonus === hasBonus));
-
+      const rank = this.#getRank(lotto, winningNumbers, bonusNumber);
       if (rank) {
         match[rank.rank] += 1;
       }
     });
 
     return match;
+  }
+
+  #getRank(lotto, winningNumbers, bonusNumber) {
+    const matchCount = lotto.countMatchingNumbers(winningNumbers);
+    const hasBonus = lotto.getNumbers().includes(bonusNumber);
+
+    return this.#rankInfo.find(({ count, bonus }) => matchCount === count && (bonus === null || bonus === hasBonus));
   }
 
   // 수익률 계산
