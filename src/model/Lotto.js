@@ -1,3 +1,9 @@
+import {
+  isDuplicate,
+  isValidLottoLength,
+  isValidLottoNumberRange,
+} from '../utils/validate';
+
 export default class Lotto {
   #numbers;
 
@@ -24,9 +30,8 @@ export default class Lotto {
   }
 
   static #validateLottoNumber(numbers) {
-    if (numbers.length !== 6) throw new Error('[ERROR]');
-    if (numbers.some((value) => value < 1 || value > 45))
-      throw new Error('[ERROR]');
-    if (new Set(numbers).size !== numbers.length) throw new Error('[ERROR]');
+    if (!isValidLottoLength(numbers)) throw new Error('[ERROR]');
+    if (!isValidLottoNumberRange(numbers)) throw new Error('[ERROR]');
+    if (isDuplicate(numbers)) throw new Error('[ERROR]');
   }
 }
