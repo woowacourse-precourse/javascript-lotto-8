@@ -42,10 +42,12 @@ class App {
 
     const rawNums = inputWinNum.split(",").map((num) => num.trim());
 
+    if (rawNums.length === 1) {
+      throw new Error("[ERROR] 쉼표로 구분해주세요.");
+    }
+
     if (rawNums.some((num) => num === "")) {
-      throw new Error(
-        "[ERROR] 빈 값이 있습니다. 숫자 6개를 쉼표로 구분하여 입력해주세요."
-      );
+      throw new Error("[ERROR] 빈 값이 있습니다.");
     }
 
     const WinNums = rawNums.map(Number);
@@ -69,7 +71,7 @@ class App {
     let inputBonus = await MissionUtils.Console.readLineAsync(
       "\n보너스 번호를 입력해 주세요. \n"
     );
-    const bonusNumber = Number(input);
+    const bonusNumber = Number(inputBonus);
 
     if (isNaN(bonusNumber)) {
       throw new Error("[ERROR] 숫자를 입력해야 합니다.");
