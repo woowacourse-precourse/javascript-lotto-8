@@ -40,10 +40,18 @@ class App {
       "\n당첨 번호를 입력해 주세요. \n"
     );
 
-    const WinNums = inputWinNum.split(",").map((num) => Number(num));
+    const rawNums = inputWinNum.split(",").map((num) => num.trim());
 
-    if (WinNums.length === 1) {
-      throw new Error("[ERROR] 쉼표(,)로 구분된 숫자를 입력해야 합니다.");
+    if (rawNums.some((num) => num === "")) {
+      throw new Error(
+        "[ERROR] 빈 값이 있습니다. 숫자 6개를 쉼표로 구분하여 입력해주세요."
+      );
+    }
+
+    const WinNums = rawNums.map(Number);
+
+    if (WinNums.length !== 6) {
+      throw new Error("[ERROR] 당첨 번호는 6개여야 합니다.");
     }
 
     if (WinNums.some(isNaN)) {
