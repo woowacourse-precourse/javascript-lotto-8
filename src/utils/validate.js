@@ -1,7 +1,11 @@
-export const isValidLottoLength = (numbers) => numbers.length === 6;
+import { LOTTO } from '../constant/index.js';
+
+export const isValidLottoLength = (numbers) => numbers.length === LOTTO.LENGTH;
 
 export const isValidLottoNumberRange = (numbers) =>
-  numbers.every((value) => value >= 1 && value <= 45);
+  numbers.every(
+    (value) => value >= LOTTO.RANGE_MIN && value <= LOTTO.RANGE_MAX
+  );
 
 export const isDuplicate = (numbers) =>
   new Set(numbers).size !== numbers.length;
