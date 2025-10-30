@@ -1,3 +1,3 @@
-const ERROR_MESSAGES = {};
+const ERROR_MESSAGE = {};
 
-export default ERROR_MESSAGES;
+export default ERROR_MESSAGE;

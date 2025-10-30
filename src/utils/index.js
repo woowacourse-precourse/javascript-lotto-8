@@ -1,2 +1,4 @@
 import getRandomNumber from "./getRandomNumber";
-export { getRandomNumber };
+import calculateRank from "./calculateRank";
+import calculateReturnOnInvestment from "./calculateReturnOnInvestment";
+export { getRandomNumber, calculateRank, calculateReturnOnInvestment };
