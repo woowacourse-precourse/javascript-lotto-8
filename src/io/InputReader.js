@@ -31,14 +31,13 @@ class InputReader {
     return winNumbers;
   }
 
-  async readBonusNumber() {
+  async readBonusNumber(winNumberArray) {
     const input = await Console.readLineAsync("\n보너스 번호를 입력해 주세요.\n");
     let bonusNumber = input;
     try {
-      this.#validator.validateBonusNumber(input);
-      bonusNumber = input;
+      this.#validator.validateBonusNumber(bonusNumber, winNumberArray);
     } catch (error) {
-      winNumbers = await this.readWinNumbers();
+      bonusNumber = await this.readBonusNumber(winNumberArray);
     }
     return bonusNumber;
   }

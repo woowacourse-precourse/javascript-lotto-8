@@ -6,6 +6,9 @@ import { Console } from "@woowacourse/mission-utils";
 const LOTTO_PRICE = 1000;
 
 class LottoProcessController {
+  /**
+   * Array<Lotto>
+   */
   #lottos = new Array();
   #lottoCreator = new LottoCreator();
   #inputReader = new InputReader();
@@ -23,7 +26,8 @@ class LottoProcessController {
 
       this.#outputWriter.printPurchasedLottoNumber(lottoNumber, this.#lottos);
       const winNumbers = await this.#inputReader.readWinNumbers();
-      const bonusNumber = await this.#inputReader.readBonusNumber();
+      const winNumberArray = winNumbers.split(",");
+      const bonusNumber = await this.#inputReader.readBonusNumber(winNumberArray);
     } catch (error) {
       throw error;
     }

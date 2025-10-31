@@ -26,8 +26,8 @@ class Validator {
     }
   }
 
-  validateBonusNumber(bonusNum) {
-    if (bonusNum < 1 || bonusNum > 45) {
+  validateBonusNumber(bonusNum, winNumberArray) {
+    if (bonusNum < 1 || bonusNum > 45 || winNumberArray.includes(bonusNum)) {
       Console.print(ErrorMessage.bonusNumberInvalidateError);
       throw new Error(ErrorMessage.bonusNumberInvalidateError);
     }
