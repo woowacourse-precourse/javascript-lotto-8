@@ -33,4 +33,9 @@ export default class TotalLotto {
   setLottos(lottos) {
     this.#lottos = lottos;
   }
+
+  getLottos() {
+    const nums = Array.from(this.#lottos);
+    return nums;
+  }
 }
