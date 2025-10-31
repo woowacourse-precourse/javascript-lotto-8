@@ -8,6 +8,14 @@ class LottoMachine {
         const generatedLotto = new Lotto(numbers);
         return generatedLotto;
     }
+
+    static generateMultipleLotto = (count) => {
+        const generatedLottoList = [];
+        for(let cnt = 0; cnt < count; cnt ++){
+            generatedLottoList.push(this.generateLotto());
+        }
+        return generatedLottoList;
+    }
 }
 
 export default LottoMachine;

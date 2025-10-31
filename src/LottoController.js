@@ -16,6 +16,7 @@ class LottoController {
     run = async () => {
         const purchasePrice = await InputView.inputPurchasePrice();
         this.lottoCount = this.#calculateLottoCount(purchasePrice);
+        LottoMachine.generateMultipleLotto(this.lottoCount);
     }
 }
 
