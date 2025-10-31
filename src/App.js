@@ -1,30 +1,26 @@
 import Input from './Input.js';
 import LottoManager from './LottoManager.js';
+import Output from './Output.js';
 
 class App {
   async run() {
-    // 금액 입력 받기
     const amount = await Input.readPurchaseAmount();
 
-    // 로또 매니저 생성 후 로또 구매하기
-    const lottos = new LottoManager();
+    const lottoManager = new LottoManager();
 
-    lottos.buyLottos(amount);
+    const lottos = await lottoManager.buyLottos(amount);
 
-    // 구매한 로또 출력
+    Output.printLottos(lottos);
 
-    // 당첨 번호 입력 받기
     const winningNumbers = await Input.readWinningNumbers();
 
-    // 보너스 번호 입력 받기
     const bonusNumber = await Input.readBonusNumber(winningNumbers);
 
-    // 결과 계산하기
-    const result = lottos.calculateWinningStatistics(winningNumbers, bonusNumber);
+    const winningRecords = lottoManager.calculateWinningStatistics(winningNumbers, bonusNumber);
 
-    console.log(result);
+    const profitRate = lottoManager.calculateProfitRate(winningRecords, amount);
 
-    // 결과 출력
+    Output.printWinningStatistics(winningRecords, profitRate);
   }
 }
 
