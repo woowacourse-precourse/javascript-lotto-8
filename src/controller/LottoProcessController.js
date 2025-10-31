@@ -1,6 +1,8 @@
 import InputReader from "../io/InputReader.js";
 import OutputWriter from "../io/OutputWriter.js";
 import LottoCreator from "../LottoCreator.js";
+import LottoCalculator from "../LottoCalculator.js";
+import LottoRecord from "../model/LottoRecord.js";
 import { Console } from "@woowacourse/mission-utils";
 
 const LOTTO_PRICE = 1000;
@@ -11,6 +13,8 @@ class LottoProcessController {
    */
   #lottos = new Array();
   #lottoCreator = new LottoCreator();
+  #lottoRecord = new LottoRecord();
+  #lottoCalculator = new LottoCalculator();
   #inputReader = new InputReader();
   #outputWriter = new OutputWriter();
 
@@ -26,8 +30,10 @@ class LottoProcessController {
 
       this.#outputWriter.printPurchasedLottoNumber(lottoNumber, this.#lottos);
       const winNumbers = await this.#inputReader.readWinNumbers();
-      const winNumberArray = winNumbers.split(",");
+      const winNumberArray = winNumbers.split(",").map((val) => Number(val));
       const bonusNumber = await this.#inputReader.readBonusNumber(winNumberArray);
+      this.#lottoCalculator.execute(this.#lottos, winNumberArray, bonusNumber, this.#lottoRecord);
+      await Console.print(this.#lottoRecord.getRecord());
     } catch (error) {
       throw error;
     }
