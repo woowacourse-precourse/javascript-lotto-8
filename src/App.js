@@ -101,6 +101,8 @@ class App {
     );
 
     const rate = (result.totalPrize / lottoPrice * 100).toFixed(1);
+
+    this.printWinTotal(result, rate);
   }
 
   countMatchedNumbers(lottos, winNums, bonusNumber, winStandard) {
@@ -127,6 +129,17 @@ class App {
     }
 
     return { winStandard, totalPrize };
+  }
+
+  printWinTotal(result, rate) {
+    MissionUtils.Console.print("\n당첨 통계");
+    MissionUtils.Console.print("---");
+    MissionUtils.Console.print(`3개 일치 (5,000원) - ${result.winStandard[0].count}개`);
+    MissionUtils.Console.print(`4개 일치 (50,000원) - ${result.winStandard[1].count}개`);
+    MissionUtils.Console.print(`5개 일치 (1,500,000원) - ${result.winStandard[2].count}개`);
+    MissionUtils.Console.print(`5개 일치, 보너스 볼 일치 (30,000,000원) - ${result.winStandard[3].count}개`);
+    MissionUtils.Console.print(`6개 일치 (2,000,000,000원) - ${result.winStandard[4].count}개`);
+    MissionUtils.Console.print(`총 수익률은 ${rate}%입니다.`);
   }
 }
 
