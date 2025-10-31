@@ -1,3 +1,4 @@
+import { Console } from "@woowacourse/mission-utils";
 import { LOTTO_PRICE } from "./data.js";
 import InputView from "./InputView.js";
 import Lotto from "./Lotto.js";
@@ -40,20 +41,24 @@ class LottoController {
     }
 
     run = async () => {
-        this.#purchasePrice = await InputView.inputPurchasePrice();
-        this.#validatePurchasePrice(this.#purchasePrice);
+        try{
+            this.#purchasePrice = await InputView.inputPurchasePrice();
+            this.#validatePurchasePrice(this.#purchasePrice);
 
-        this.#lottoCount = this.#calculateLottoCount(this.#purchasePrice);
-        this.#lottos = LottoMachine.generateMultipleLotto(this.#lottoCount);
+            this.#lottoCount = this.#calculateLottoCount(this.#purchasePrice);
+            this.#lottos = LottoMachine.generateMultipleLotto(this.#lottoCount);
+            PrintView.printLottoCount(this.#lottoCount);
+            PrintView.printMultipleLottos(this.#lottos);
 
-        PrintView.printLottoCount(this.#lottoCount);
-        PrintView.printMultipleLottos(this.#lottos);
-
-        const winningNumbers = await InputView.inputWinningNumbers();
-        this.#winningLotto = new Lotto(winningNumbers);
-        const bonusNumber = await InputView.inputBonusNumber();
-        this.#bonusNumber = bonusNumber;
-        Lotto.validateBonusNumber(bonusNumber, winningNumbers);
+            const winningNumbers = await InputView.inputWinningNumbers();
+            this.#winningLotto = new Lotto(winningNumbers);
+            const bonusNumber = await InputView.inputBonusNumber();
+            this.#bonusNumber = bonusNumber;
+            Lotto.validateBonusNumber(bonusNumber, winningNumbers);
+            this.processResult();
+        } catch (error){
+            PrintView.printError(error.message);
+        }
     }
 
     processResult = () => {

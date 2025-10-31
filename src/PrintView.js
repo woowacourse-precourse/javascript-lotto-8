@@ -28,6 +28,10 @@ class PrintView {
 총 수익률은 ${profitRate}%입니다.
 `)
     }
+
+    static printError(errorMessage){
+        Console.print(errorMessage);
+    }
 }
 
 export default PrintView;
