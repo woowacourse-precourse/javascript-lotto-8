@@ -1,5 +1,6 @@
 import TotalLotto from "../model/TotalLotto.js";
 import { makeLotto } from "./lottoController.js";
+import { printLottos } from "../view/totalLottoView.js";
 
 /**
  * 
@@ -15,4 +16,13 @@ export function setLottos(totalLotto, totalNumber) {
   }
 
   totalLotto.setLottos(lottos);
+}
+
+/**
+ * 
+ * @param {TotalLotto} totalLotto 
+ */
+export function checkLottos(totalLotto) {
+  const lottos = totalLotto.getLottos();
+  printLottos(lottos);
 }

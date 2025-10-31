@@ -6,6 +6,7 @@ export const INPUT_MESSAGE = Object.freeze({
 
 export const OUTPUT_MESSAGE = Object.freeze({
   BUY_LOTTO: (lottoCnt) => `\n${lottoCnt}개를 구매했습니다.`,
+  CHECK_LOTTO: (lotto) => `[${lotto.join(', ')}]`,
   TOTAL_WINNING: (totalWin, gainRate) => {
     return '\n당첨 통계\n---\n' +
     `3개 일치 (5,000원) - ${totalWin[0]}개\n` +
