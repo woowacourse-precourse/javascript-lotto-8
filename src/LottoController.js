@@ -33,6 +33,10 @@ class LottoController {
         if(!Number.isInteger(price) || price < 0){
             throw new Error("[ERROR] 구입 금액을 양의 정수로 입력해주세요.");
         }
+
+        if(price % 1000 !== 0){
+            throw new Error("[ERROR] 구입 금액을 1,000원 단위로 입력해주세요.");
+        }
     }
 
     run = async () => {
