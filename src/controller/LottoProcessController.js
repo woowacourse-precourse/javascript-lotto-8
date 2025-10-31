@@ -32,7 +32,7 @@ class LottoProcessController {
       const winNumbers = await this.#inputReader.readWinNumbers();
       const winNumberArray = winNumbers.split(",").map((val) => Number(val));
       const bonusNumber = await this.#inputReader.readBonusNumber(winNumberArray);
-      this.#lottoCalculator.execute(this.#lottos, winNumberArray, bonusNumber, this.#lottoRecord);
+      this.#lottoCalculator.calculateWin(this.#lottos, winNumberArray, bonusNumber, this.#lottoRecord);
       await Console.print(this.#lottoRecord.getRecord());
     } catch (error) {
       throw error;

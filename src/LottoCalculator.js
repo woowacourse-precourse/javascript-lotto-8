@@ -1,5 +1,5 @@
 class LottoCalculator {
-  execute(lottos, winNumberArray, bonusNumber, lottoRecord) {
+  calculateWin(lottos, winNumberArray, bonusNumber, lottoRecord) {
     for (const lotto of lottos) {
       const lottoNumbers = lotto.getLottoNumbers();
       const overlapCount = lottoNumbers.filter((number) => winNumberArray.includes(number)).length;
