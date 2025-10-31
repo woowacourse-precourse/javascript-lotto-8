@@ -1,12 +1,12 @@
-import { Console, MissionUtils } from "@woowacourse/mission-utils";
 import InputReader from "../io/InputReader.js";
 import OutputWriter from "../io/OutputWriter.js";
-import Lotto from "../Lotto.js";
+import LottoCreator from "../LottoCreator.js";
 
 const LOTTO_PRICE = 1000;
 
 class LottoProcessController {
   #lottos = new Array();
+  #lottoCreator = new LottoCreator();
   #inputReader = new InputReader();
   #outputWriter = new OutputWriter();
 
@@ -15,9 +15,8 @@ class LottoProcessController {
     const lottoNumber = purchaseAmount / LOTTO_PRICE;
 
     Array.from({ length: lottoNumber }).forEach(() => {
-      const randomNumbers = MissionUtils.Random.pickUniqueNumbersInRange(1, 45, 6);
-      const lotto = new Lotto(randomNumbers);
-      this.#lottos.push(lotto.getLottoNumbers());
+      const lotto = this.#lottoCreator.createLotto();
+      this.#lottos.push(lotto);
     });
 
     this.#outputWriter.printPurchasedLottoNumber(lottoNumber, this.#lottos);
