@@ -5,6 +5,6 @@ describe('수동 로또 테스트', () => {
     const lotto = new Lotto([8, 21, 23, 41, 42, 43]);
     const numbers = lotto.getNumbers();
 
-    expect(numbers).toBe([8, 21, 23, 41, 42, 43]);
+    expect(numbers).toEqual([8, 21, 23, 41, 42, 43]);
   });
 });
