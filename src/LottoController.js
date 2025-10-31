@@ -41,8 +41,9 @@ class LottoController {
         const matchResult = LottoResult.calculateMultipleLottosMatchCount(this.#lottos, this.#winningLotto, this.#bonusNumber);
         this.#resultStatistics = LottoResult.calculateStatistics(matchResult);
         this.#totalPrize = LottoResult.calculateTotalPrize(this.#resultStatistics);
+        this.#profitRate = LottoResult.calculateProfitRate(this.#totalPrize, this.#purchasePrice);
 
-        PrintView.printLottoStatistics(this.#resultStatistics);
+        PrintView.printLottoStatistics(this.#resultStatistics, this.#profitRate);
     }
 }
 

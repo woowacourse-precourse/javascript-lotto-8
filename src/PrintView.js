@@ -16,7 +16,7 @@ class PrintView {
         }
     }
 
-    static printLottoStatistics = (statistics) => {
+    static printLottoStatistics = (statistics, profitRate) => {
         Console.print(`
 당첨 통계
 ---
@@ -25,6 +25,7 @@ class PrintView {
 5개 일치 (${PRIZE.THIRD.toLocaleString()}원) - ${statistics.third}개
 5개 일치, 보너스 볼 일치 (${PRIZE.SECOND.toLocaleString()}원) - ${statistics.second}개
 6개 일치 (${PRIZE.FIRST.toLocaleString()}원) - ${statistics.first}개
+총 수익률은 ${profitRate}%입니다.
 `)
     }
 }
