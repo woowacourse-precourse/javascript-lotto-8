@@ -2,6 +2,7 @@ import { LOTTO_PRICE } from "./data.js";
 import InputView from "./InputView.js";
 import Lotto from "./Lotto.js";
 import LottoMachine from "./LottoMachine.js";
+import LottoResult from "./LottoResult.js";
 import PrintView from "./PrintView.js";
 
 class LottoController {
