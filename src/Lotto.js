@@ -10,6 +10,10 @@ class Lotto {
     if (numbers.length !== 6) {
       throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
     }
+
+    if(numbers.some(number => Number.isNaN(number))){
+      throw new Error("[ERROR] 로또 번호는 숫자로 입력해야 합니다.");
+    }
   }
 
   getLottoNumbers = () => {
