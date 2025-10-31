@@ -49,6 +49,10 @@ class LottoResult {
         totalPrize += statistics.fifth * PRIZE.FIFTH;
         return totalPrize;
     }
+
+    static calculateProfitRate = (totalPrize, purchasePrize) => {
+        return ((totalPrize / purchasePrize) * 100).toFixed(1);
+    }
 }
 
 export default LottoResult;

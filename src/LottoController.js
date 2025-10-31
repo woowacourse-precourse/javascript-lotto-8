@@ -13,6 +13,7 @@ class LottoController {
     #bonusNumber;
     #resultStatistics
     #totalPrize;
+    #profitRate;
 
     constructor() {
         this.#purchasePrice = 0;
