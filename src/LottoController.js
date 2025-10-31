@@ -34,6 +34,9 @@ class LottoController {
         this.#winningLotto = new Lotto(winningNumbers);
         const bonusNumber = await InputView.inputBonusNumber();
         this.#bonusNumber = bonusNumber;
+
+        const matchResult = LottoResult.calculateMultipleLottosMatchCount(this.#lottos, this.#winningLotto, this.#bonusNumber);
+        LottoResult.calculateStatistics(matchResult);
     }
 }
 
