@@ -22,7 +22,9 @@ class LottoController {
         const purchasePrice = await InputView.inputPurchasePrice();
         this.#lottoCount = this.#calculateLottoCount(purchasePrice);
         this.#lottos = LottoMachine.generateMultipleLotto(this.#lottoCount);
+
         PrintView.printLottoCount(this.#lottoCount);
+        PrintView.printMultipleLottos(this.#lottos);
     }
 }
 
