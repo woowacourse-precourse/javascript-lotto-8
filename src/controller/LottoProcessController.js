@@ -11,15 +11,19 @@ class LottoProcessController {
   #outputWriter = new OutputWriter();
 
   async run() {
-    const purchaseAmount = await this.#inputReader.readPurchaseAmount();
-    const lottoNumber = purchaseAmount / LOTTO_PRICE;
+    try {
+      const purchaseAmount = await this.#inputReader.readPurchaseAmount();
+      const lottoNumber = purchaseAmount / LOTTO_PRICE;
 
-    Array.from({ length: lottoNumber }).forEach(() => {
-      const lotto = this.#lottoCreator.createLotto();
-      this.#lottos.push(lotto);
-    });
+      Array.from({ length: lottoNumber }).forEach(() => {
+        const lotto = this.#lottoCreator.createLotto();
+        this.#lottos.push(lotto);
+      });
 
-    this.#outputWriter.printPurchasedLottoNumber(lottoNumber, this.#lottos);
+      this.#outputWriter.printPurchasedLottoNumber(lottoNumber, this.#lottos);
+    } catch (error) {
+      throw error;
+    }
   }
 }
 
