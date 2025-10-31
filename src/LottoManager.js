@@ -56,7 +56,7 @@ class LottoManager {
   calculateProfitRate(winningRecords, totalPurchaseAmount) {
     const totalPrize = this.#calculateTotalPrize(winningRecords);
     const rate = (totalPrize / totalPurchaseAmount) * 100;
-    return `${rate.toFixed(2)}%`;
+    return `${rate.toFixed(1)}%`;
   }
 }
 

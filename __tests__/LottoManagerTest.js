@@ -53,17 +53,17 @@ describe('LottoManager 클래스 테스트', () => {
 
       const profitRate = lottoManager.calculateProfitRate(winningRecord, totalPurchaseAmount);
 
-      expect(profitRate).toBe('600000.00%');
+      expect(profitRate).toBe('600000.0%');
     });
 
-    test('당첨 내역이 모두 0개일 경우 수익률은 0.00%이다.', () => {
+    test('당첨 내역이 모두 0개일 경우 수익률은 0.0%이다.', () => {
       const winningRecord = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
       const totalPurchaseAmount = 5000;
       const lottoManager = new LottoManager();
 
       const profitRate = lottoManager.calculateProfitRate(winningRecord, totalPurchaseAmount);
 
-      expect(profitRate).toBe('0.00%');
+      expect(profitRate).toBe('0.0%');
     });
   });
 });
