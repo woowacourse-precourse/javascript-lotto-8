@@ -1,10 +1,12 @@
 import { LOTTO_PRICE } from "./data.js";
 import InputView from "./InputView.js";
+import LottoMachine from "./LottoMachine.js";
 
 class LottoController {
     constructor() {
         this.purchasePrice = 0;
         this.lottoCount = 0;
+        this.lottos = [];
     }
 
     #calculateLottoCount = (purchasePrice) => {
