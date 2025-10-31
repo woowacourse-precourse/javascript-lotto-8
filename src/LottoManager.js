@@ -48,13 +48,13 @@ class LottoManager {
     return this.#rankInfo.find(({ count, bonus }) => matchCount === count && (bonus === null || bonus === hasBonus));
   }
 
-  #calculateTotalPrize(winningRecord) {
-    return this.#rankInfo.reduce((total, { rank, prize }) => total + (winningRecord[rank] || 0) * prize, 0);
+  #calculateTotalPrize(winningRecords) {
+    return this.#rankInfo.reduce((total, { rank, prize }) => total + (winningRecords[rank] || 0) * prize, 0);
   }
 
   // 수익률 계산
-  calculateProfitRate(winningRecord, totalPurchaseAmount) {
-    const totalPrize = this.#calculateTotalPrize(winningRecord);
+  calculateProfitRate(winningRecords, totalPurchaseAmount) {
+    const totalPrize = this.#calculateTotalPrize(winningRecords);
     const rate = (totalPrize / totalPurchaseAmount) * 100;
     return `${rate.toFixed(2)}%`;
   }
