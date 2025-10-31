@@ -11,6 +11,12 @@ class InputView {
         const parsedWinningNumbers = WinningNumbersInput.split(',').map(Number);
         return parsedWinningNumbers;
     }
+
+    static inputBonusNumber = async () => {
+        const bonusNumberInput = await Console.readLineAsync('보너스 번호를 입력해 주세요.');
+        const parsedBonusNumber = Number(bonusNumberInput);
+        return parsedBonusNumber;
+    }
 }
 
 export default InputView;
