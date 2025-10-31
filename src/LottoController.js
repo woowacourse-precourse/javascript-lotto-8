@@ -25,8 +25,16 @@ class LottoController {
         return purchasePrice / LOTTO_PRICE;
     }
 
+    #validatePurchasePrice = (price) => {
+        if(Number.isNaN(price)){
+            throw new Error("[ERROR] 구입 금액을 숫자로 입력해주세요.");
+        }
+    }
+
     run = async () => {
         this.#purchasePrice = await InputView.inputPurchasePrice();
+        this.#validatePurchasePrice(this.#purchasePrice);
+
         this.#lottoCount = this.#calculateLottoCount(this.#purchasePrice);
         this.#lottos = LottoMachine.generateMultipleLotto(this.#lottoCount);
 
@@ -46,9 +54,7 @@ class LottoController {
         this.#profitRate = LottoResult.calculateProfitRate(this.#totalPrize, this.#purchasePrice);
 
         PrintView.printLottoStatistics(this.#resultStatistics, this.#profitRate);
-    }
-
-    
+    }    
 }
 
 export default LottoController;
