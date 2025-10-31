@@ -26,6 +26,13 @@ class LottoCalculator {
       }
     }
   }
+
+  calculateProfit(purchaseAmount, lottoRecord) {
+    const record = lottoRecord.getRecord();
+    const profit = Object.values(record).reduce((acc, cur) => acc + cur.prize * cur.value, 0);
+    const profitRate = Math.round((profit / purchaseAmount) * 100) / 100;
+    return profitRate;
+  }
 }
 
 export default LottoCalculator;
