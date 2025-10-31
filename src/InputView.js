@@ -5,6 +5,10 @@ class InputView {
         const purchasePrice = await Console.readLineAsync('구입금액을 입력해 주세요.');
         return Number(purchasePrice);
     }
+
+    static inputWinningNumbers = async () => {
+        const WinningNumbersInput = await Console.readLineAsync('당첨 번호를 입력해 주세요.');
+    }
 }
 
 export default InputView;

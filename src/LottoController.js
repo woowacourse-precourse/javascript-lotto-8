@@ -1,5 +1,6 @@
 import { LOTTO_PRICE } from "./data.js";
 import InputView from "./InputView.js";
+import Lotto from "./Lotto.js";
 import LottoMachine from "./LottoMachine.js";
 import PrintView from "./PrintView.js";
 
@@ -7,6 +8,7 @@ class LottoController {
     #purchasePrice;
     #lottoCount;
     #lottos;
+    #winningLotto;
 
     constructor() {
         this.#purchasePrice = 0;
@@ -19,8 +21,8 @@ class LottoController {
     }
 
     run = async () => {
-        const purchasePrice = await InputView.inputPurchasePrice();
-        this.#lottoCount = this.#calculateLottoCount(purchasePrice);
+        this.#purchasePrice = await InputView.inputPurchasePrice();
+        this.#lottoCount = this.#calculateLottoCount(this.#purchasePrice);
         this.#lottos = LottoMachine.generateMultipleLotto(this.#lottoCount);
 
         PrintView.printLottoCount(this.#lottoCount);
