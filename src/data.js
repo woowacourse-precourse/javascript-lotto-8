@@ -1,4 +1,4 @@
-const PRIZE = {
+export const PRIZE = {
     FIRST : 2000000000,
     SECOND : 30000000,
     THIRD : 1500000,
@@ -6,4 +6,4 @@ const PRIZE = {
     FIFTH : 5000,
 }
 
-const LOTTO_PRICE = 1000;
+export const LOTTO_PRICE = 1000;
