@@ -50,21 +50,21 @@ class App {
       throw new Error("[ERROR] 빈 값이 있습니다.");
     }
 
-    const WinNums = rawNums.map(Number);
+    const winNums = rawNums.map(Number);
 
-    if (WinNums.length !== 6) {
+    if (winNums.length !== 6) {
       throw new Error("[ERROR] 당첨 번호는 6개여야 합니다.");
     }
 
-    if (WinNums.some(isNaN)) {
+    if (winNums.some(isNaN)) {
       throw new Error("[ERROR] 숫자로 입력해야 합니다.");
     }
 
-    if (WinNums.some((num) => num < 1 || num > 45)) {
+    if (winNums.some((num) => num < 1 || num > 45)) {
       throw new Error("[ERROR] 번호는 1~45 범위여야 합니다.");
     }
 
-    if (new Set(WinNums).size !== WinNums.length) {
+    if (new Set(winNums).size !== winNums.length) {
       throw new Error("[ERROR] 중복된 번호가 있습니다.");
     }
 
@@ -81,9 +81,50 @@ class App {
       throw new Error("[ERROR] 번호는 1~45 범위여야 합니다.");
     }
 
-    if (WinNums.includes(bonusNumber)) {
+    if (winNums.includes(bonusNumber)) {
       throw new Error("[ERROR] 보너스는 당첨 번호와 중복되면 안됩니다.");
     }
+
+    const winStandard = [
+      { match: 3, bonus: false, prize: 5000, count: 0 },
+      { match: 4, bonus: false, prize: 50000, count: 0 },
+      { match: 5, bonus: false, prize: 1500000, count: 0 },
+      { match: 5, bonus: true, prize: 30000000, count: 0 },
+      { match: 6, bonus: false, prize: 2000000000, count: 0 },
+    ];
+
+    const result = this.countMatchedNumbers(
+      lottos,
+      winNums,
+      bonusNumber,
+      winStandard
+    );
+  }
+
+  countMatchedNumbers(lottos, winNums, bonusNumber, winStandard) {
+    let totalPrize = 0;
+
+    for (let lotto of lottos) {
+      let matchCount = 0;
+      let matchBonus = false;
+      const nums = lotto.getNumbers();
+
+      for (let num of nums) {
+        if (winNums.includes(num)) matchCount++;
+        if (bonusNumber === num) matchBonus = true;
+      }
+
+      const matched = winStandard.find(
+        (rule) => rule.match === matchCount && rule.bonus === matchBonus
+      );
+
+      if (matched) {
+        matched.count++;
+        totalPrize += matched.prize;
+      }
+    }
+
+    return { winStandard, totalPrize };
   }
 }
 
