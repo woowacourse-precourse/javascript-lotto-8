@@ -99,6 +99,8 @@ class App {
       bonusNumber,
       winStandard
     );
+
+    const rate = (result.totalPrize / lottoPrice * 100).toFixed(1);
   }
 
   countMatchedNumbers(lottos, winNums, bonusNumber, winStandard) {
