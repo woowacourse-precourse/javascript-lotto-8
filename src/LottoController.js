@@ -9,6 +9,7 @@ class LottoController {
     #lottoCount;
     #lottos;
     #winningLotto;
+    #bonusNumber;
 
     constructor() {
         this.#purchasePrice = 0;
@@ -30,6 +31,8 @@ class LottoController {
 
         const winningNumbers = await InputView.inputWinningNumbers();
         this.#winningLotto = new Lotto(winningNumbers);
+        const bonusNumber = await InputView.inputBonusNumber();
+        this.#bonusNumber = bonusNumber;
     }
 }
 
