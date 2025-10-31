@@ -7,7 +7,7 @@ class PrintView {
     }
 
     static printLotto = (lotto) => {
-        Console.print(lotto.getLottoNumbers());
+        Console.print(`[${lotto.getLottoNumbers().join(', ')}]`);
     }
 
     static printMultipleLottos = (LottoList) => {
