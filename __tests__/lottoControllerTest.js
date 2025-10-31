@@ -1,11 +1,20 @@
-import {} from "../src/controller/lottoController.js";
+import { MissionUtils } from "@woowacourse/mission-utils";
+import { makeLotto } from "../src/controller/lottoController.js";
+import Lotto from "../src/Lotto.js";
 
 describe("lottoController 테스트", () => {
-  // TODO
-  test("lotto 모델과 정상적으로 연결되어 초기화되는지 확인", () => {
-    expect(() => {
 
-    });
+  test("makeLotto 함수 테스트.", () => {
+    // given
+    const mockNumbers = [6,5,4,3,2,1]
+    MissionUtils.Random.pickUniqueNumbersInRange = jest.fn(() => mockNumbers);
+    
+    // when
+    const mockLotto = makeLotto();
+
+    // then
+    expect(mockLotto).toBeInstanceOf(Lotto);
+    expect(mockLotto.getNums()).toEqual([1,2,3,4,5,6]);
   });
 
   // TODO
