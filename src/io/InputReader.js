@@ -11,6 +11,7 @@ class InputReader {
   async readPurchaseAmount() {
     const input = await Console.readLineAsync("구입금액을 입력해 주세요.\n");
     this.#validator.validatePurchaseAmount(input);
+    return input;
   }
 }
 
