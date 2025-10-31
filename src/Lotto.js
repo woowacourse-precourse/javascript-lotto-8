@@ -24,6 +24,12 @@ class Lotto {
     }
   }
 
+  static validateBonusNumber = (bonusNumber) => {
+    if(Number.isNaN(bonusNumber)){
+        throw new Error("[ERROR] 보너스 번호를 숫자로 입력해주세요.");
+    }
+  }
+
   getLottoNumbers = () => {
     return this.#numbers;
   }
