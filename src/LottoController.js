@@ -37,7 +37,9 @@ class LottoController {
         this.#winningLotto = new Lotto(winningNumbers);
         const bonusNumber = await InputView.inputBonusNumber();
         this.#bonusNumber = bonusNumber;
+    }
 
+    processResult = () => {
         const matchResult = LottoResult.calculateMultipleLottosMatchCount(this.#lottos, this.#winningLotto, this.#bonusNumber);
         this.#resultStatistics = LottoResult.calculateStatistics(matchResult);
         this.#totalPrize = LottoResult.calculateTotalPrize(this.#resultStatistics);
@@ -45,6 +47,8 @@ class LottoController {
 
         PrintView.printLottoStatistics(this.#resultStatistics, this.#profitRate);
     }
+
+    
 }
 
 export default LottoController;

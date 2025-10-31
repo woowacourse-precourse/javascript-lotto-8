@@ -50,8 +50,8 @@ class LottoResult {
         return totalPrize;
     }
 
-    static calculateProfitRate = (totalPrize, purchasePrize) => {
-        return ((totalPrize / purchasePrize) * 100).toFixed(1);
+    static calculateProfitRate = (totalPrize, purchasePrice) => {
+        return ((totalPrize / purchasePrice) * 100).toFixed(1);
     }
 }
 
