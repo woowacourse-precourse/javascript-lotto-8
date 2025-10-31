@@ -44,4 +44,26 @@ describe('LottoManager 클래스 테스트', () => {
       expect(winningStatistics).not.toBeNull(); // null 제외
     });
   });
+
+  describe('calculateProfitRate() 테스트', () => {
+    test('수익률을 계산하여 소수점 둘째 자리에서 반올림한 퍼센트 문자열을 반환한다.', () => {
+      const winningRecord = { 1: 0, 2: 1, 3: 0, 4: 0, 5: 0 };
+      const totalPurchaseAmount = 5000;
+      const lottoManager = new LottoManager();
+
+      const profitRate = lottoManager.calculateProfitRate(winningRecord, totalPurchaseAmount);
+
+      expect(profitRate).toBe('600000.00%');
+    });
+
+    test('당첨 내역이 모두 0개일 경우 수익률은 0.00%이다.', () => {
+      const winningRecord = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      const totalPurchaseAmount = 5000;
+      const lottoManager = new LottoManager();
+
+      const profitRate = lottoManager.calculateProfitRate(winningRecord, totalPurchaseAmount);
+
+      expect(profitRate).toBe('0.00%');
+    });
+  });
 });
