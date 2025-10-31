@@ -31,6 +31,7 @@ export const RULE = Object.freeze({
 });
 
 export const ERROR_MESSAGE = Object.freeze({
+  INVALID_ARRAY: '[ERROR] 로또 번호는 배열 형태로 전달되어야 합니다.',
   INVALID_LENGTH: '[ERROR] 로또 번호는 6개여야 합니다.',
   OUT_OF_RANGE: '[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.',
   DUPLICATED_NUMBER: '[ERROR] 로또 번호에 중복된 숫자가 있습니다.',
