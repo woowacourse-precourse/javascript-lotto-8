@@ -1,3 +1,5 @@
+import { PRIZE } from "./data.js";
+
 class LottoResult {
     static calculateMatchCount = (lotto, winningLotto, bonusNumber) => {
         const lottoNumbers = lotto.getLottoNumbers();
@@ -20,7 +22,7 @@ class LottoResult {
     }
 
     static calculateStatistics = (matchResult) => {
-        const result = {
+        const statistics = {
             first: 0,
             second: 0,
             third: 0,
@@ -29,13 +31,23 @@ class LottoResult {
         }
 
         for(const {matchCount, isBonusMatched} of matchResult){
-            if(matchCount === 6) {result.first ++; continue}
-            if(matchCount === 5 && isBonusMatched) {result.second ++; continue}
-            if(matchCount === 5 && !isBonusMatched) {result.third ++; continue}
-            if(matchCount === 4) {result.fourth ++; continue}
-            if(matchCount === 3) {result.fifth ++;}
+            if(matchCount === 6) {statistics.first ++; continue}
+            if(matchCount === 5 && isBonusMatched) {statistics.second ++; continue}
+            if(matchCount === 5 && !isBonusMatched) {statistics.third ++; continue}
+            if(matchCount === 4) {statistics.fourth ++; continue}
+            if(matchCount === 3) {statistics.fifth ++;}
         }
-        return result;
+        return statistics;
+    }
+
+    static calculateTotalPrize = (statistics) => {
+        let totalPrize = 0;
+        totalPrize += statistics.first * PRIZE.FIRST;
+        totalPrize += statistics.second * PRIZE.SECOND;
+        totalPrize += statistics.third * PRIZE.THIRD;
+        totalPrize += statistics.fourth * PRIZE.FOURTH;
+        totalPrize += statistics.fifth * PRIZE.FIFTH;
+        return totalPrize;
     }
 }
 

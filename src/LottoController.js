@@ -11,6 +11,8 @@ class LottoController {
     #lottos;
     #winningLotto;
     #bonusNumber;
+    #resultStatistics
+    #totalPrize;
 
     constructor() {
         this.#purchasePrice = 0;
@@ -36,7 +38,8 @@ class LottoController {
         this.#bonusNumber = bonusNumber;
 
         const matchResult = LottoResult.calculateMultipleLottosMatchCount(this.#lottos, this.#winningLotto, this.#bonusNumber);
-        LottoResult.calculateStatistics(matchResult);
+        this.#resultStatistics = LottoResult.calculateStatistics(matchResult);
+        this.#totalPrize = LottoResult.calculateTotalPrize(this.#resultStatistics);
     }
 }
 
