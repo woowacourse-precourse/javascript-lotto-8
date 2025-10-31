@@ -3,11 +3,11 @@ import LottoMachine from './LottoMachine.js';
 
 class LottoManager {
   #rankInfo = [
-    { rank: 1, count: 6, bonus: null },
-    { rank: 2, count: 5, bonus: true },
-    { rank: 3, count: 5, bonus: false },
-    { rank: 4, count: 4, bonus: null },
-    { rank: 5, count: 3, bonus: null },
+    { rank: 1, count: 6, bonus: null, prize: 2000000000 },
+    { rank: 2, count: 5, bonus: true, prize: 30000000 },
+    { rank: 3, count: 5, bonus: false, prize: 1500000 },
+    { rank: 4, count: 4, bonus: null, prize: 50000 },
+    { rank: 5, count: 3, bonus: null, prize: 5000 },
   ];
 
   constructor() {
@@ -29,16 +29,16 @@ class LottoManager {
   }
 
   calculateWinningStatistics(winningNumbers, bonusNumber) {
-    const match = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    const winningRecord = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
 
     this.lottos.forEach((lotto) => {
       const rank = this.#getRank(lotto, winningNumbers, bonusNumber);
       if (rank) {
-        match[rank.rank] += 1;
+        winningRecord[rank.rank] += 1;
       }
     });
 
-    return match;
+    return winningRecord;
   }
 
   #getRank(lotto, winningNumbers, bonusNumber) {
@@ -48,8 +48,16 @@ class LottoManager {
     return this.#rankInfo.find(({ count, bonus }) => matchCount === count && (bonus === null || bonus === hasBonus));
   }
 
+  #calculateTotalPrize(winningRecord) {
+    return this.#rankInfo.reduce((total, { rank, prize }) => total + (winningRecord[rank] || 0) * prize, 0);
+  }
+
   // 수익률 계산
-  calculateProfitRate() {}
+  calculateProfitRate(winningRecord, totalPurchaseAmount) {
+    const totalPrize = this.#calculateTotalPrize(winningRecord);
+    const rate = (totalPrize / totalPurchaseAmount) * 100;
+    return `${rate.toFixed(2)}%`;
+  }
 }
 
 export default LottoManager;
