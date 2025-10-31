@@ -50,7 +50,7 @@ class App {
       bonusNumber,
       winStandard
     );
-    const rate = (result.totalPrize / lottoPrice * 100).toFixed(1);
+    const rate = ((result.totalPrize / lottoPrice) * 100).toFixed(1);
 
     this.printWinTotal(result, rate);
   }
@@ -59,14 +59,11 @@ class App {
     let totalPrize = 0;
 
     for (let lotto of lottos) {
-      let matchCount = 0;
-      let matchBonus = false;
-      const nums = lotto.getNumbers();
-
-      for (let num of nums) {
-        if (winNums.includes(num)) matchCount++;
-        if (bonusNumber === num) matchBonus = true;
-      }
+      const { matchCount, matchBonus } = this.countMatch(
+        lotto.getNumbers(),
+        winNums,
+        bonusNumber
+      );
 
       const matched = winStandard.find(
         (rule) => rule.match === matchCount && rule.bonus === matchBonus
@@ -81,14 +78,30 @@ class App {
     return { winStandard, totalPrize };
   }
 
+  countMatch(lottoNumbers, winNums, bonusNumber) {
+    let matchCount = lottoNumbers.filter((num) => winNums.includes(num)).length;
+    let matchBonus = lottoNumbers.includes(bonusNumber);
+    return { matchCount, matchBonus };
+  }
+
   printWinTotal(result, rate) {
     MissionUtils.Console.print("\n당첨 통계");
     MissionUtils.Console.print("---");
-    MissionUtils.Console.print(`3개 일치 (5,000원) - ${result.winStandard[0].count}개`);
-    MissionUtils.Console.print(`4개 일치 (50,000원) - ${result.winStandard[1].count}개`);
-    MissionUtils.Console.print(`5개 일치 (1,500,000원) - ${result.winStandard[2].count}개`);
-    MissionUtils.Console.print(`5개 일치, 보너스 볼 일치 (30,000,000원) - ${result.winStandard[3].count}개`);
-    MissionUtils.Console.print(`6개 일치 (2,000,000,000원) - ${result.winStandard[4].count}개`);
+    MissionUtils.Console.print(
+      `3개 일치 (5,000원) - ${result.winStandard[0].count}개`
+    );
+    MissionUtils.Console.print(
+      `4개 일치 (50,000원) - ${result.winStandard[1].count}개`
+    );
+    MissionUtils.Console.print(
+      `5개 일치 (1,500,000원) - ${result.winStandard[2].count}개`
+    );
+    MissionUtils.Console.print(
+      `5개 일치, 보너스 볼 일치 (30,000,000원) - ${result.winStandard[3].count}개`
+    );
+    MissionUtils.Console.print(
+      `6개 일치 (2,000,000,000원) - ${result.winStandard[4].count}개`
+    );
     MissionUtils.Console.print(`총 수익률은 ${rate}%입니다.`);
   }
 }
