@@ -27,6 +27,9 @@ class LottoController {
 
         PrintView.printLottoCount(this.#lottoCount);
         PrintView.printMultipleLottos(this.#lottos);
+
+        const winningNumbers = await InputView.inputWinningNumbers();
+        this.#winningLotto = new Lotto(winningNumbers);
     }
 }
 
