@@ -46,7 +46,7 @@ export function parseWinNums(inputWinNum) {
     return winNums;
 }
 
-export function parseBonusNum(inputBonus) {
+export function parseBonusNum(inputBonus, winNums) {
     const bonusNumber = Number(inputBonus);
 
     if (isNaN(bonusNumber)) {
