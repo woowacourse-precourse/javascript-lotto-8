@@ -18,6 +18,30 @@ class InputReader {
     }
     return amount;
   }
+
+  async readWinNumbers() {
+    const input = await Console.readLineAsync("\n당첨 번호를 입력해 주세요.\n");
+    let winNumbers;
+    try {
+      this.#validator.validateWinNumbers(input);
+      winNumbers = input;
+    } catch (error) {
+      winNumbers = await this.readWinNumbers();
+    }
+    return winNumbers;
+  }
+
+  async readBonusNumber() {
+    const input = await Console.readLineAsync("\n보너스 번호를 입력해 주세요.\n");
+    let bonusNumber = input;
+    try {
+      this.#validator.validateBonusNumber(input);
+      bonusNumber = input;
+    } catch (error) {
+      winNumbers = await this.readWinNumbers();
+    }
+    return bonusNumber;
+  }
 }
 
 export default InputReader;

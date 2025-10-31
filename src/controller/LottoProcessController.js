@@ -1,6 +1,7 @@
 import InputReader from "../io/InputReader.js";
 import OutputWriter from "../io/OutputWriter.js";
 import LottoCreator from "../LottoCreator.js";
+import { Console } from "@woowacourse/mission-utils";
 
 const LOTTO_PRICE = 1000;
 
@@ -21,6 +22,8 @@ class LottoProcessController {
       });
 
       this.#outputWriter.printPurchasedLottoNumber(lottoNumber, this.#lottos);
+      const winNumbers = await this.#inputReader.readWinNumbers();
+      const bonusNumber = await this.#inputReader.readBonusNumber();
     } catch (error) {
       throw error;
     }
