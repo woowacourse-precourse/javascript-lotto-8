@@ -29,6 +29,10 @@ class LottoController {
         if(Number.isNaN(price)){
             throw new Error("[ERROR] 구입 금액을 숫자로 입력해주세요.");
         }
+
+        if(!Number.isInteger(price) || price < 0){
+            throw new Error("[ERROR] 구입 금액을 양의 정수로 입력해주세요.");
+        }
     }
 
     run = async () => {
