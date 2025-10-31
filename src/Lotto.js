@@ -1,4 +1,5 @@
-import { ERROR_MESSAGE, RULE } from './utils/constants';
+import LottoValidator from './models/LottoValidator';
+import Validator from './models/LottoValidator';
 
 class Lotto {
   #numbers;
@@ -9,27 +10,9 @@ class Lotto {
   }
 
   #validate(numbers) {
-    if (!Array.isArray(numbers)) {
-      throw new Error(ERROR_MESSAGE.INVALID_ARRAY);
-    }
-
-    if (numbers.length !== RULE.LOTTO_NUMBER_COUNT) {
-      throw new Error(ERROR_MESSAGE.INVALID_LENGTH);
-    }
-
-    numbers.forEach((item) => {
-      if (!Number.isInteger(item)) {
-        throw new Error(ERROR_MESSAGE.INVALID_TYPE);
-      }
-
-      if (item < RULE.LOTTO_NUMBER_MIN || item > RULE.LOTTO_NUMBER_MAX) {
-        throw new Error(ERROR_MESSAGE.OUT_OF_RANGE);
-      }
-    });
-
-    if (new Set(numbers).size !== numbers.length) {
-      throw new Error(ERROR_MESSAGE.DUPLICATED_NUMBER);
-    }
+    LottoValidator.assertArray(numbers);
+    LottoValidator.assertLength(numbers);
+    LottoValidator.assertNumbers(numbers);
   }
 
   // TODO: 추가 기능 구현
