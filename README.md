@@ -107,10 +107,18 @@
   - [x] 일치한 번호 수와 보너스 번호 포함여부를 확인해 당첨 내역을 업데이트한다.
   - [x] 당첨 내역이 담긴 객체를 반환한다.
 
-- **수익률 계산(calculateProfitRate(totalPrize, totalPurchaseAmount))**
-  - [ ] 수익률은 `(totalPrize / totalPurchaseAmount) * 100`으로 계산한다.
-  - [ ] 소수점 둘째자리에서 반올림 한다.
-  - [ ] 계산된 값 뒤에 % 단위를 붙여 문자열로 반환한다.
+- **당첨 금액 계산(calculateTotalPrize(winningRecord))**
+
+  - [x] 당첨 내역(winningRecord)를 파라미터로 받는다.
+  - [x] 각 순위별 당첨 정보 배열(rankInfo)을 순회하며, 해당 순위의 당첨 개수에 상금(prize)을 곱해 총 당첨 금액을 계산한다.
+  - [x] 계산된 총 당첨 금액을 반환한다.
+
+- **수익률 계산(calculateProfitRate(winningRecord, totalPurchaseAmount))**
+  - [x] 당첨 내역(winningRecord)과 총 구매 금액(totalPurchaseAmount)을 파라미터로 받는다.
+  - [x] calculateTotalPrize(winningRecord)를 이용해 총 당첨 금액(totalPrize)을 계산한다.
+  - [x] 수익률은 `(totalPrize / totalPurchaseAmount) * 100`으로 계산한다.
+  - [x] 소수점 둘째자리에서 반올림 한다.
+  - [x] 계산된 값 뒤에 % 단위를 붙여 문자열로 반환한다.
 
 ### Lotto - 로또 번호 및 당첨 번호 일치 등 관리
 
