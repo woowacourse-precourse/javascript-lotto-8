@@ -53,7 +53,7 @@ class LottoController {
         this.#winningLotto = new Lotto(winningNumbers);
         const bonusNumber = await InputView.inputBonusNumber();
         this.#bonusNumber = bonusNumber;
-        Lotto.validateBonusNumber(this.#bonusNumber);
+        Lotto.validateBonusNumber(bonusNumber, winningNumbers);
     }
 
     processResult = () => {
