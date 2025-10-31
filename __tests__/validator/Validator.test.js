@@ -42,16 +42,25 @@ describe("Validator 테스트", () => {
 
   describe("validateBonusNumber()", () => {
     test("✅ 유효한 보너스 번호 (1~45) → 예외 없음", () => {
-      expect(() => validator.validateBonusNumber(15)).not.toThrow();
+      const winNumbers = [1, 2, 3, 4, 5, 6];
+      expect(() => validator.validateBonusNumber(15, winNumbers)).not.toThrow();
     });
 
     test("❌ 1 미만일 때 → 에러 발생", () => {
-      expect(() => validator.validateBonusNumber(0)).toThrow(ErrorMessage.bonusNumberInvalidateError);
+      const winNumbers = [1, 2, 3, 4, 5, 6];
+      expect(() => validator.validateBonusNumber(0, winNumbers)).toThrow(ErrorMessage.bonusNumberInvalidateError);
       expect(Console.print).toHaveBeenCalledWith(ErrorMessage.bonusNumberInvalidateError);
     });
 
     test("❌ 45 초과일 때 → 에러 발생", () => {
-      expect(() => validator.validateBonusNumber(46)).toThrow(ErrorMessage.bonusNumberInvalidateError);
+      const winNumbers = [1, 2, 3, 4, 5, 6];
+      expect(() => validator.validateBonusNumber(46, winNumbers)).toThrow(ErrorMessage.bonusNumberInvalidateError);
+      expect(Console.print).toHaveBeenCalledWith(ErrorMessage.bonusNumberInvalidateError);
+    });
+
+    test("❌ 중복일때 → 에러 발생", () => {
+      const winNumbers = [1, 2, 3, 4, 5, 6];
+      expect(() => validator.validateBonusNumber(6, winNumbers)).toThrow(ErrorMessage.bonusNumberInvalidateError);
       expect(Console.print).toHaveBeenCalledWith(ErrorMessage.bonusNumberInvalidateError);
     });
   });
