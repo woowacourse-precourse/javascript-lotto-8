@@ -28,4 +28,16 @@ describe("로또 클래스 테스트", () => {
     expect(() => new Lotto([1, 2, 3, 4, 5])).toThrow("[ERROR]");
     expect(() => new Lotto([1, 2, 3, 4, 5, 5])).toThrow("[ERROR]");
   });
+
+  test("올바른 등수 반환 확인", () => {
+    const lotto = new Lotto([1, 2, 3, 4, 5, 6]);
+    const issued = [
+      [1, 2, 3, 7, 8, 9], 
+      [1, 2, 3, 4, 5, 7], 
+      [1, 2, 3, 4, 5, 6], 
+    ];
+    const result = lotto.checkLottoResult(issued, 7);
+    expect(result).toEqual([3, "bonus", 6]);
+  });
+
 });
