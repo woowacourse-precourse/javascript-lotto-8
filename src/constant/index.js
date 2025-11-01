@@ -4,3 +4,7 @@ export const LOTTO = {
   RANGE_MAX: 45,
   PRICE: 1000,
 };
+
+export const SYMBOL = Object.freeze({
+  SEPARATOR: ',',
+});

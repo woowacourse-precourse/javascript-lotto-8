@@ -1,3 +1,4 @@
+import { SYMBOL } from '../constant/index.js';
 import {
   isValidLottoLength,
   isEveryPositiveInteger,
@@ -12,7 +13,7 @@ class WinningNumbers {
    * @param {string} numbers
    */
   constructor(numbers) {
-    const splitNumber = numbers.split(',').map(Number);
+    const splitNumber = WinningNumbers.#parseNumbers(numbers);
 
     WinningNumbers.#validate(splitNumber);
     this.#numbers = [...splitNumber];
@@ -35,6 +36,10 @@ class WinningNumbers {
 
   has(number) {
     return this.#numbers.includes(number);
+  }
+
+  static #parseNumbers(numbers) {
+    return numbers.split(SYMBOL.SEPARATOR).map(Number);
   }
 }
 
