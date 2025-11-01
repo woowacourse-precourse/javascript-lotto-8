@@ -23,7 +23,10 @@ class Lotto {
       );
       ISSUED_LOTTOS.push(RANDOM_LOTTO);
     }
+    return ISSUED_LOTTOS;
   }
+
+  
 }
 
 export default Lotto;
