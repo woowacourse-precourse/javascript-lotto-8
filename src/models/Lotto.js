@@ -1,18 +1,41 @@
+import { ERROR_MESSAGE, LOTTO_RULE } from "../constants";
 class Lotto {
   #numbers;
 
   constructor(numbers) {
     this.#validate(numbers);
-    this.#numbers = numbers;
+    this.#numbers = [...numbers].sort((a, b) => a - b);
   }
 
   #validate(numbers) {
-    if (numbers.length !== 6) {
-      throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
+    this.#validateLength(numbers);
+    this.#validateDuplicate(numbers);
+    this.#validateRange(numbers);
+  }
+
+  #validateLength(numbers) {
+    if (numbers.length !== LOTTO_RULE.LOTTO_LENGTH) {
+      throw new Error(ERROR_MESSAGE.INVALID_LOTTO_NUMBERS_LENGTH);
     }
   }
 
-  // TODO: 추가 기능 구현
+  #validateDuplicate(numbers) {
+    if (new Set(numbers).size !== numbers.length) {
+      throw new Error(ERROR_MESSAGE.DUPLICATE_LOTTO_NUMBERS);
+    }
+  }
+
+  #validateRange(numbers) {
+    if (
+      numbers.some(
+        (num) =>
+          num < LOTTO_RULE.RANDOM_NUMBER_MIN ||
+          num > LOTTO_RULE.RANDOM_NUMBER_MAX
+      )
+    ) {
+      throw new Error(ERROR_MESSAGE.INVALID_LOTTO_NUMBERS_RANGE);
+    }
+  }
 }
 
 export default Lotto;

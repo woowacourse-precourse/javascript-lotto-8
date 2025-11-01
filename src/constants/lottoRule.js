@@ -1,3 +1,7 @@
-const LOTTO_RULE = {};
+const LOTTO_RULE = {
+  RANDOM_NUMBER_MIN: 1,
+  RANDOM_NUMBER_MAX: 45,
+  LOTTO_LENGTH: 6,
+};
 
 export default LOTTO_RULE;

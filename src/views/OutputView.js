@@ -17,7 +17,7 @@ const OutputView = {
     MissionUtils.Console.print("");
   },
 
-  printInputBonusNumberPrompt() {
+  printInputPrompt() {
     MissionUtils.Console.print("");
   },
 
@@ -29,8 +29,8 @@ const OutputView = {
     MissionUtils.Console.print("");
   },
 
-  printError() {
-    MissionUtils.Console.print("");
+  printError(errorMessage) {
+    MissionUtils.Console.print(errorMessage);
   },
 };
 
