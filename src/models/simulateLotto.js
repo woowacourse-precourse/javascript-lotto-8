@@ -1,4 +1,4 @@
-import WinningStatistics from '../domain/WinningStatistics.js';
+import WinningStatistics from '../domains/WinningStatistics.js';
 import matchLotto from './matchLotto.js';
 
 function simulateLotto(winningNumbers, issuedLottos, purchaseAmount) {

@@ -1,4 +1,4 @@
-import WinningNumbers from './domain/WinningNumbers.js';
+import WinningNumbers from './domains/WinningNumbers.js';
 import issueLottos from './models/issueLottos.js';
 import simulateLotto from './models/simulateLotto.js';
 import readString from './utils/input.js';
