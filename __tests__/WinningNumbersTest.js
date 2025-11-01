@@ -1,4 +1,4 @@
-import { WinningNumbers } from "../src/models";
+import { Lotto, WinningNumbers } from "../src/models";
 import { ERROR_MESSAGE } from "../src/constants";
 
 const testValidWinningNumbers = (numbers, bonusNumber) => {
@@ -11,6 +11,32 @@ const testInvalidWinningNumbers = (numbers, bonusNumber, errorMessage) => {
   expect(() => {
     new WinningNumbers(numbers, bonusNumber);
   }).toThrow(errorMessage);
+};
+
+export const testMatchCount = (
+  winningNumbers,
+  bonusNumber,
+  lottoNumbers,
+  expectedCount
+) => {
+  const winningNumbersObject = new WinningNumbers(winningNumbers, bonusNumber);
+  const lotto = new Lotto(lottoNumbers);
+  expect(winningNumbersObject.countMatch(lotto.getNumbers())).toBe(
+    expectedCount
+  );
+};
+
+export const testBonusMatch = (
+  winningNumbers,
+  bonusNumber,
+  lottoNumbers,
+  expectedResult
+) => {
+  const winningNumbersObject = new WinningNumbers(winningNumbers, bonusNumber);
+  const lotto = new Lotto(lottoNumbers);
+  expect(winningNumbersObject.hasBonusMatch(lotto.getNumbers())).toBe(
+    expectedResult
+  );
 };
 
 const VALID_NUMBERS = [2, 3, 4, 5, 6, 7];
@@ -161,6 +187,37 @@ describe("당첨 번호 클래스 테스트", () => {
 
     test("보너스 번호가 최대값인 경우", () => {
       testValidWinningNumbers(VALID_NUMBERS, 45);
+    });
+  });
+
+  describe("당첨 번호 일치 개수 확인", () => {
+    test("당첨 번호가 모두 일치하는 경우", () => {
+      testMatchCount([1, 2, 3, 4, 5, 6], 7, [1, 2, 3, 4, 5, 6], 6);
+    });
+
+    test("당첨 번호가 3개가 일치하는 경우", () => {
+      testMatchCount([1, 2, 3, 4, 5, 6], 7, [1, 2, 3, 10, 11, 12], 3);
+    });
+
+    test("당첨 번호가 모두 다른 경우", () => {
+      testMatchCount([1, 2, 3, 4, 5, 6], 7, [10, 11, 12, 13, 14, 15], 0);
+    });
+  });
+
+  describe("보너스 번호 일치 여부", () => {
+    test("보너스 번호가 있는 경우", () => {
+      testBonusMatch([1, 2, 3, 4, 5, 6], 7, [7, 10, 11, 12, 13, 14], true);
+    });
+
+    test("보너스 번호가 없는 경우", () => {
+      testBonusMatch([1, 2, 3, 4, 5, 6], 7, [10, 11, 12, 13, 14, 15], false);
+    });
+  });
+
+  describe("당첨 번호와 보너스 번호 일치 여부", () => {
+    test("5개 일치 + 보너스 일치하는 경우", () => {
+      testMatchCount([1, 2, 3, 4, 5, 6], 7, [1, 2, 3, 4, 5, 7], 5);
+      testBonusMatch([1, 2, 3, 4, 5, 6], 7, [1, 2, 3, 4, 5, 7], true);
     });
   });
 });
