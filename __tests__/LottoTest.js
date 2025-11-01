@@ -23,4 +23,9 @@ describe("로또 클래스 테스트", () => {
     expect(issuedLottos.length).toBe(3);
     issuedLottos.forEach((lotto) => expect(lotto.length).toBe(6));
   });
+
+  test("당첨 번호 중복 또는 개수 오류 시 예외 발생", () => {
+    expect(() => new Lotto([1, 2, 3, 4, 5])).toThrow("[ERROR]");
+    expect(() => new Lotto([1, 2, 3, 4, 5, 5])).toThrow("[ERROR]");
+  });
 });
