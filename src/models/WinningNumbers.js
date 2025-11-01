@@ -1,8 +1,68 @@
+import { ERROR_MESSAGE, LOTTO_RULE } from "../constants";
 class WinningNumbers {
   #winningNumbers;
   #bonusNumber;
 
-  constructor() {}
+  constructor(numberArray, bonusNumber) {
+    this.#validate(numberArray, bonusNumber);
+    this.#winningNumbers = [...numberArray].sort((a, b) => a - b);
+    this.#bonusNumber = bonusNumber;
+  }
+
+  #validate(numberArray, bonusNumber) {
+    this.#validateLength(numberArray);
+    this.#validateRange(numberArray);
+    this.#validateDuplicate(numberArray);
+    this.#validateBonusRange(bonusNumber);
+    this.#validateBonusDuplicate(numberArray, bonusNumber);
+  }
+
+  #validateLength(numberArray) {
+    if (numberArray.length !== LOTTO_RULE.LOTTO_LENGTH) {
+      throw new Error(ERROR_MESSAGE.INVALID_WINNING_NUMBERS_LENGTH);
+    }
+  }
+
+  #validateRange(numberArray) {
+    if (
+      numberArray.some(
+        (num) =>
+          num < LOTTO_RULE.RANDOM_NUMBER_MIN ||
+          num > LOTTO_RULE.RANDOM_NUMBER_MAX
+      )
+    ) {
+      throw new Error(ERROR_MESSAGE.INVALID_WINNING_NUMBERS_RANGE);
+    }
+  }
+
+  #validateDuplicate(numberArray) {
+    if (new Set(numberArray).size !== numberArray.length) {
+      throw new Error(ERROR_MESSAGE.DUPLICATE_WINNING_NUMBERS);
+    }
+  }
+
+  #validateBonusRange(bonusNumber) {
+    if (
+      bonusNumber < LOTTO_RULE.RANDOM_NUMBER_MIN ||
+      bonusNumber > LOTTO_RULE.RANDOM_NUMBER_MAX
+    ) {
+      throw new Error(ERROR_MESSAGE.INVALID_BONUS_NUMBER_RANGE);
+    }
+  }
+
+  #validateBonusDuplicate(numberArray, bonusNumber) {
+    if (numberArray.includes(bonusNumber)) {
+      throw new Error(ERROR_MESSAGE.DUPLICATE_BONUS_NUMBER);
+    }
+  }
+
+  getWinningNumbers() {
+    return this.#winningNumbers;
+  }
+
+  getBonusNumber() {
+    return this.#bonusNumber;
+  }
 }
 
 export default WinningNumbers;
