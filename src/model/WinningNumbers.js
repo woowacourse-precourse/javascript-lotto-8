@@ -14,6 +14,10 @@ class WinningNumbers {
   static of(numbers) {
     return new WinningNumbers(numbers);
   }
+
+  has(number) {
+    return this.#numbers.includes(number);
+  }
 }
 
 export default WinningNumbers;
