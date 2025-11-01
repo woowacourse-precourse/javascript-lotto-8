@@ -25,7 +25,16 @@ class Lotto {
       );
       ISSUED_LOTTOS.push(RANDOM_LOTTO);
     }
+
+    this.printCreatedLottoNumber(ISSUED_LOTTOS);
+
     return ISSUED_LOTTOS;
+  }
+
+  static printCreatedLottoNumber(ISSUED_LOTTOS) {
+    ISSUED_LOTTOS.forEach((LOTTO) => {
+      MissionUtils.Console.print(LOTTO)
+    })
   }
 
   checkLottoResult(ISSUED_LOTTOS, BONUS_NUMBER) {
