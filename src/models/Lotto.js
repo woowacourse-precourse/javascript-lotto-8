@@ -36,6 +36,10 @@ class Lotto {
       throw new Error(ERROR_MESSAGE.INVALID_LOTTO_NUMBERS_RANGE);
     }
   }
+
+  getNumbers() {
+    return this.#numbers;
+  }
 }
 
 export default Lotto;
