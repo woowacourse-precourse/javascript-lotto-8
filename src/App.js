@@ -13,7 +13,20 @@ class App {
     const LOTTO_COUNT = PURCHASE_AMOUNT / 1000;
     const ISSUED_LOTTOS = Lotto.createLottoNumber(LOTTO_COUNT);
 
-    console.log(ISSUED_LOTTOS);
+    console.log(`${LOTTO_COUNT}개를 구매했습니다.`, ...ISSUED_LOTTOS);
+
+    const INPUT_CORRECT_NUMBER = await MissionUtils.Console.readLineAsync(
+      "당첨 번호를 입력해 주세요."
+    );
+    const CORRECT_NUMBER = INPUT_CORRECT_NUMBER.split(',')
+    const lotto = new Lotto(CORRECT_NUMBER)
+
+    const INPUT_BONUS_NUMBER = await MissionUtils.Console.readLineAsync(
+      "보너스 번호를 입력해 주세요."
+    );
+
+    
+
   }
 }
 
