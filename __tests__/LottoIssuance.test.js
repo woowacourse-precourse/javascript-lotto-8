@@ -1,4 +1,4 @@
-import Lotto from '../src/Lotto';
+import Lotto from '../src/Lotto.js';
 import { MissionUtils } from '@woowacourse/mission-utils';
 
 const mockRandoms = (numbers) => {
@@ -17,7 +17,7 @@ describe('로또 테스트', () => {
   });
 
   test('로또 클래스에 랜덤으로 입력한 값을 기준으로 생성한다.', () => {
-    mockRandoms([8, 21, 23, 41, 42, 43]);
+    mockRandoms([[8, 21, 23, 41, 42, 43]]);
     const lotto = new Lotto();
     const numbers = lotto.getNumbers();
 
