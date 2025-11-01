@@ -8,6 +8,11 @@ class LottoController {
       OutputView.printEmptyLine();
       const lottoTicket = new LottoTicket(purchaseAmount);
 
+      OutputView.printIssueLottoTicket(
+        lottoTicket.getTicketCount(),
+        lottoTicket.getTicket()
+      );
+
       const winningNumbersArray = await InputView.readWinningNumbers();
       OutputView.printEmptyLine();
       const bonusNumber = await InputView.readBonusNumber();
