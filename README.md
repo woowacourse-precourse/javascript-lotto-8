@@ -90,8 +90,8 @@ README.md
 - [x] 상수/에러 메시지/constants.js 작성 및 연결
 
 ### 🎫 Lotto 모델 (로또 1장 도메인)
-- [ ] Lotto 클래스: 번호 6개 유효성/불변성 검증
-- [ ] getNumbers 메서드(배열 반환, 방어적 복사 등)
+- [x] Lotto 클래스: 번호 6개 유효성/불변성 검증
+- [x] getNumbers 메서드(배열 반환, 방어적 복사 등)
 
 ### 🎫 LottoTicket/Factory (티켓/생성 패턴)
 - [ ] LottoTicket: Lotto 인스턴스 래핑
