@@ -44,7 +44,7 @@ class Lotto {
   checkLottoResult(ISSUED_LOTTOS, BONUS_NUMBER) {
     const COMPARE_RESULT = ISSUED_LOTTOS.map((LOTTO) => {
       let compareLotto = this.compareLotto(LOTTO);
-      if ((compareLotto == 5) & this.compareBonus(LOTTO, BONUS_NUMBER)) {
+      if ((compareLotto == 5) && this.compareBonus(LOTTO, BONUS_NUMBER)) {
         compareLotto = "bonus";
       }
       return compareLotto;
@@ -96,7 +96,11 @@ class Lotto {
       );
     });
 
-    MissionUtils.Console.print(`총 수익률은 ${((calculatedReturnRate / PURCHASE_AMOUNT) * 100).toFixed(1)}%입니다.`);
+    MissionUtils.Console.print(
+      `총 수익률은 ${((calculatedReturnRate / PURCHASE_AMOUNT) * 100).toFixed(
+        1
+      )}%입니다.`
+    );
   }
 }
 
