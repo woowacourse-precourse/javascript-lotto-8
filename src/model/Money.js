@@ -1,3 +1,5 @@
+import { LOTTO } from '../constant';
+
 class Money {
   #amount;
 
@@ -12,6 +14,10 @@ class Money {
   // Money 객체 생성을 위한 팩토리 메서드
   static of(amount) {
     return new Money(amount);
+  }
+
+  countOf() {
+    return this.#amount / LOTTO.PRICE;
   }
 }
 
