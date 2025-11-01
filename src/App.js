@@ -27,7 +27,12 @@ class App {
     const INPUT_BONUS_NUMBER = await MissionUtils.Console.readLineAsync(
       "보너스 번호를 입력해 주세요."
     );
+    if (Number(INPUT_BONUS_NUMBER) == isNaN) {
+      throw new Error("[ERROR] : 보너스 번호를 정확히 입력해야 합니다.");
+    }
+    const BONUS_NUMBER = Number(INPUT_BONUS_NUMBER);
 
+    const COMPARE_RESULT = lotto.checkLottoResult(ISSUED_LOTTOS, BONUS_NUMBER);
     
 
   }
