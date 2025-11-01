@@ -102,8 +102,8 @@ README.md
 - [x] 등수별 집계/수익률 계산(ResultCalculator): 통계 집계 및 전체 수익률(소수점 둘째자리 반올림) 계산
 
 ### 🔍 Validator (입력·검증)
-- [ ] 구입 금액, 번호, 보너스, 유효성별 Validator 함수 모듈
-- [ ] 예외 메시지/테스트 포함
+- [x] 구입 금액, 번호, 보너스, 유효성별 Validator 함수 모듈
+- [x] 예외 메시지/테스트 포함
 
 ### 🖥️ ConsoleView (입출력/뷰)
 - [ ] readLine, print 등 콘솔 입력/출력 메서드 작성
