@@ -63,6 +63,14 @@ class WinningNumbers {
   getBonusNumber() {
     return this.#bonusNumber;
   }
+
+  countMatch(lotto) {
+    return lotto.filter((num) => this.#winningNumbers.includes(num)).length;
+  }
+
+  hasBonusMatch(lotto) {
+    return lotto.includes(this.#bonusNumber);
+  }
 }
 
 export default WinningNumbers;
