@@ -37,7 +37,7 @@ class Lotto {
 
   static printCreatedLottoNumber(ISSUED_LOTTOS) {
     ISSUED_LOTTOS.forEach((LOTTO) => {
-      MissionUtils.Console.print(LOTTO)
+      MissionUtils.Console.print(`[${LOTTO.join(', ')}]`)
     })
   }
 
