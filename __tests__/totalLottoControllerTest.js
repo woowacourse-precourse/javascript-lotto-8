@@ -37,7 +37,6 @@ describe("totalLottoController 테스트", () => {
       [6,5,4,3,2,1],
       [16,15,14,13,12,11]
     ]
-    const mockFunction = printLottos;
 
     MissionUtils.Random.pickUniqueNumbersInRange = jest
       .fn()
