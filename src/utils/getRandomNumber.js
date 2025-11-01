@@ -1,5 +1,5 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import { LOTTO_RULE } from "../constants";
+import { LOTTO_RULE } from "../constants/index.js";
 
 const getRandomNumber = () => {
   return MissionUtils.Random.pickUniqueNumbersInRange(

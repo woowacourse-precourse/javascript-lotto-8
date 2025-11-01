@@ -1,3 +1,3 @@
-import InputView from "./InputView";
-import OutputView from "./OutputView";
+import InputView from "./InputView.js";
+import OutputView from "./OutputView.js";
 export { InputView, OutputView };

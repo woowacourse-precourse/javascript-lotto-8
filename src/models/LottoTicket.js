@@ -1,6 +1,6 @@
-import { ERROR_MESSAGE, LOTTO_RULE } from "../constants";
-import { getRandomNumber } from "../utils";
-import Lotto from "./Lotto";
+import { ERROR_MESSAGE, LOTTO_RULE } from "../constants/index.js";
+import { getRandomNumber } from "../utils/index.js";
+import { Lotto } from "./index.js";
 
 class LottoTicket {
   #ticket;

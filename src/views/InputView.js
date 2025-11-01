@@ -1,5 +1,5 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import { INTRO_MESSAGE } from "../constants";
+import { INTRO_MESSAGE } from "../constants/index.js";
 
 const InputView = {
   async readAmount() {

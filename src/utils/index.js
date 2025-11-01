@@ -1,4 +1,4 @@
-import getRandomNumber from "./getRandomNumber";
-import calculateRank from "./calculateRank";
-import calculateReturnOnInvestment from "./calculateReturnOnInvestment";
+import getRandomNumber from "./getRandomNumber.js";
+import calculateRank from "./calculateRank.js";
+import calculateReturnOnInvestment from "./calculateReturnOnInvestment.js";
 export { getRandomNumber, calculateRank, calculateReturnOnInvestment };

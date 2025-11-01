@@ -1,4 +1,4 @@
-import { ERROR_MESSAGE, LOTTO_RULE } from "../constants";
+import { ERROR_MESSAGE, LOTTO_RULE } from "../constants/index.js";
 class WinningNumbers {
   #winningNumbers;
   #bonusNumber;
