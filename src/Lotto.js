@@ -1,12 +1,11 @@
 import LottoValidator from './models/LottoValidator';
-import Validator from './models/LottoValidator';
 
 class Lotto {
   #numbers;
 
   constructor(numbers) {
     this.#validate(numbers);
-    this.#numbers = numbers;
+    this.#numbers = [...numbers].sort((a, b) => a - b);
   }
 
   #validate(numbers) {
@@ -19,6 +18,9 @@ class Lotto {
   // getNumbers() ?!
   // contains(n) 포함여부
   // countMatches(numbers)
+  getNumbers() {
+    return [...this.#numbers];
+  }
 }
 
 export default Lotto;
