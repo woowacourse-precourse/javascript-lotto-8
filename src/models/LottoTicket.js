@@ -1,4 +1,4 @@
-import { ERROR_MESSAGE } from "../constants";
+import { ERROR_MESSAGE, LOTTO_RULE } from "../constants";
 import { getRandomNumber } from "../utils";
 import Lotto from "./Lotto";
 
@@ -30,19 +30,27 @@ class LottoTicket {
 
   #validateAmount(amount) {
     const numAmount = Number(amount);
-    if (numAmount % 1000 !== 0) {
+    if (numAmount % LOTTO_RULE.LOTTO_UNIT !== 0) {
       throw new Error(ERROR_MESSAGE.INVALID_PURCHASE_AMOUNT_UNIT);
     }
   }
 
   #generateTickets(amount) {
-    const count = amount / 1000;
+    const count = amount / LOTTO_RULE.LOTTO_UNIT;
     return Array.from({ length: count }, () => this.#createLotto());
   }
 
   #createLotto() {
     const numbers = getRandomNumber();
     return new Lotto(numbers);
+  }
+
+  getTicket() {
+    return this.#ticket;
+  }
+
+  getTicketCount() {
+    return this.#ticket.length;
   }
 }
 
