@@ -40,4 +40,20 @@ describe("로또 클래스 테스트", () => {
     expect(result).toEqual([3, "bonus", 6]);
   });
 
+  test("수익률과 각 등수 출력 확인", () => {
+    const lotto = new Lotto([1,2,3,4,5,6]);
+    const compareResult = [3, "bonus", 6];
+  
+    const printSpy = jest.spyOn(MissionUtils.Console, "print").mockImplementation(() => {});
+  
+    lotto.printResult(compareResult, 3000);
+  
+    expect(printSpy).toHaveBeenCalledWith(expect.stringContaining("3개 일치"));
+    expect(printSpy).toHaveBeenCalledWith(expect.stringContaining("5개 일치, 보너스 볼 일치"));
+    expect(printSpy).toHaveBeenCalledWith(expect.stringContaining("6개 일치"));
+
+    const calledWith = printSpy.mock.calls.map(args => args[0]);
+    const hasReturnRate = calledWith.some(str => str.includes("총 수익률"));
+    expect(hasReturnRate).toBe(true);
+  });
 });
