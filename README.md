@@ -95,7 +95,7 @@ README.md
 
 ### 🎫 LottoTicket/Factory (티켓/생성 패턴)
 - [x] LottoTicket: Lotto 인스턴스 래핑
-- [ ] TicketFactory: 로또 규칙(1~45, 중복 없는 6개, 오름차순 정렬) 기준의 자동 번호 생성 기능 및 검증 책임
+- [x] TicketFactory: 로또 규칙(1~45, 중복 없는 6개, 오름차순 정렬) 기준의 자동 번호 생성 기능 및 검증 책임
 
 ### 🏆 WinningStrategy (등수 판별/전략 패턴)
 - [ ] WinningStrategy: 각 티켓별 등수 판정(6개/보너스 등 모든 판정 룰)
