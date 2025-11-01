@@ -99,7 +99,7 @@ README.md
 
 ### 🏆 WinningStrategy (등수 판별/전략 패턴)
 - [x] WinningStrategy: 각 티켓별 등수 판정(6개/보너스 등 모든 판정 룰)
-- [ ] 등수별 집계/수익률 계산(ResultCalculator): 통계 집계 및 전체 수익률(소수점 둘째자리 반올림) 계산
+- [x] 등수별 집계/수익률 계산(ResultCalculator): 통계 집계 및 전체 수익률(소수점 둘째자리 반올림) 계산
 
 ### 🔍 Validator (입력·검증)
 - [ ] 구입 금액, 번호, 보너스, 유효성별 Validator 함수 모듈
