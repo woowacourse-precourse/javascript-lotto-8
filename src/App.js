@@ -9,7 +9,9 @@ class App {
 
       if (isNaN(purchaseInput)) throw new Error(`[ERROR] 숫자를 입력해주세요`);
 
-      MissionUtils.Console.print(purchaseInput);
+      let lottoCount = purchaseInput / 1000;
+
+      MissionUtils.Console.print(`\n${lottoCount}개를 구매했습니다.`);
     } catch (error) {
       MissionUtils.Console.print(`ERROR : ${error.message}`);
     }
