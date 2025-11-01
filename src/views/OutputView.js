@@ -15,12 +15,19 @@ const OutputView = {
     this.printEmptyLine();
   },
 
-  printWinningResult() {
-    MissionUtils.Console.print("");
+  printWinningResult(rank) {
+    MissionUtils.Console.print(INTRO_MESSAGE.WINNING_TITLE);
+    MissionUtils.Console.print(INTRO_MESSAGE.RANK_FIFTH(rank.fifth));
+    MissionUtils.Console.print(INTRO_MESSAGE.RANK_FOURTH(rank.fourth));
+    MissionUtils.Console.print(INTRO_MESSAGE.RANK_THIRD(rank.third));
+    MissionUtils.Console.print(INTRO_MESSAGE.RANK_SECOND(rank.second));
+    MissionUtils.Console.print(INTRO_MESSAGE.RANK_FIRST(rank.first));
   },
 
-  printReturnOnInvestment() {
-    MissionUtils.Console.print("");
+  printReturnOnInvestment(returnOnInvestment) {
+    MissionUtils.Console.print(
+      INTRO_MESSAGE.RETURN_ON_INVESTMENT(returnOnInvestment)
+    );
   },
 
   printError(errorMessage) {
