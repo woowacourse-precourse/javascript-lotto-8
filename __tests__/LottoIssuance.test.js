@@ -1,4 +1,5 @@
 import Lotto from '../src/Lotto';
+import { MissionUtils } from '@woowacourse/mission-utils';
 
 const mockRandoms = (numbers) => {
   MissionUtils.Random.pickUniqueNumbersInRange = jest.fn();
