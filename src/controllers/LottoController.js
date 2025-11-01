@@ -1,4 +1,6 @@
 import { LottoTicket, WinningNumbers } from "../models/index.js";
+import calculateRank from "../utils/calculateRank.js";
+import calculateReturnOnInvestment from "../utils/calculateReturnOnInvestment.js";
 import { InputView, OutputView } from "../views/index.js";
 
 class LottoController {
@@ -22,6 +24,14 @@ class LottoController {
         winningNumbersArray,
         bonusNumber
       );
+
+      const result = calculateRank(lottoTicket, winningNumbers);
+      const returnOnInvestment = calculateReturnOnInvestment(
+        result,
+        Number(purchaseAmount)
+      );
+      OutputView.printWinningResult(result);
+      OutputView.printReturnOnInvestment(returnOnInvestment);
     } catch (error) {
       OutputView.printError(error.message);
       throw error;
