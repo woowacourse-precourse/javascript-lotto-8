@@ -2,12 +2,12 @@ import { ERROR_MESSAGE } from "../constants";
 import { getRandomNumber } from "../utils";
 import Lotto from "./Lotto";
 
-class LottoTickets {
-  #tickets;
+class LottoTicket {
+  #ticket;
 
   constructor(amount) {
     this.#validate(amount);
-    this.#tickets = this.#generateTickets(amount);
+    this.#ticket = this.#generateTickets(amount);
   }
 
   #validate(amount) {
@@ -46,4 +46,4 @@ class LottoTickets {
   }
 }
 
-export default LottoTickets;
+export default LottoTicket;

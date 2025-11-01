@@ -1,4 +1,4 @@
 import Lotto from "./Lotto";
-import LottoTickets from "./LottoTickets";
+import LottoTicket from "./LottoTicket";
 import WinningNumbers from "./WinningNumbers";
-export { Lotto, LottoTickets, WinningNumbers };
+export { Lotto, LottoTicket, WinningNumbers };
