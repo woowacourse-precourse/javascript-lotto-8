@@ -16,7 +16,7 @@ class OutputView {
       `3개 일치 (${LOTTO_CONFIG.FIFTH_PRIZE_AMOUNT.toLocaleString()}원) - ${winningCounts[4]}개`
     );
     Console.print(
-      `4개 일치 (${LOTTO_CONFIG.FORTH_PRIZE_AMOUNT.toLocaleString()}원) - ${winningCounts[3]}개`
+      `4개 일치 (${LOTTO_CONFIG.FOURTH_PRIZE_AMOUNT.toLocaleString()}원) - ${winningCounts[3]}개`
     );
     Console.print(
       `5개 일치 (${LOTTO_CONFIG.THIRD_PRIZE_AMOUNT.toLocaleString()}원) - ${winningCounts[2]}개`
