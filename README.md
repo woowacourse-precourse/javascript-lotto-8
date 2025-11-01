@@ -94,7 +94,7 @@ README.md
 - [x] getNumbers 메서드(배열 반환, 방어적 복사 등)
 
 ### 🎫 LottoTicket/Factory (티켓/생성 패턴)
-- [ ] LottoTicket: Lotto 인스턴스 래핑
+- [x] LottoTicket: Lotto 인스턴스 래핑
 - [ ] TicketFactory: 로또 규칙(1~45, 중복 없는 6개, 오름차순 정렬) 기준의 자동 번호 생성 기능 및 검증 책임
 
 ### 🏆 WinningStrategy (등수 판별/전략 패턴)
