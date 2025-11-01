@@ -119,8 +119,8 @@ README.md
 - [x] EventObserver: observer 등록/통계 알림, 이벤트 연결
 
 ### 🎯 Application 진입점/통합
-- [ ] App.js에서 의존성 주입 및 실행
-- [ ] 모든 기능 통합/최종 실행
+- [x] App.js에서 의존성 주입 및 실행
+- [x] 모든 기능 통합/최종 실행
 
 ***
 
