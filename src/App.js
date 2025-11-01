@@ -18,8 +18,11 @@ class App {
     const INPUT_CORRECT_NUMBER = await MissionUtils.Console.readLineAsync(
       "당첨 번호를 입력해 주세요."
     );
-    const CORRECT_NUMBER = INPUT_CORRECT_NUMBER.split(',')
-    const lotto = new Lotto(CORRECT_NUMBER)
+    const CORRECT_NUMBER = INPUT_CORRECT_NUMBER.split(",");
+    CORRECT_NUMBER.forEach((value, i) => {
+      CORRECT_NUMBER[i] = Number(value);
+    })
+    const lotto = new Lotto(CORRECT_NUMBER);
 
     const INPUT_BONUS_NUMBER = await MissionUtils.Console.readLineAsync(
       "보너스 번호를 입력해 주세요."
