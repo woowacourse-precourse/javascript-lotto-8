@@ -33,7 +33,7 @@ class App {
 
     const COMPARE_RESULT = lotto.checkLottoResult(ISSUED_LOTTOS, BONUS_NUMBER);
 
-    
+    lotto.printResult(COMPARE_RESULT, PURCHASE_AMOUNT);
   }
 }
 

@@ -9,7 +9,7 @@ class Lotto {
   }
 
   #validate(numbers) {
-    const DUPLICATE_EXAMINATION = new Set(numbers)
+    const DUPLICATE_EXAMINATION = new Set(numbers);
     if (numbers.length !== 6) {
       throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
     }
@@ -37,8 +37,8 @@ class Lotto {
 
   static printCreatedLottoNumber(ISSUED_LOTTOS) {
     ISSUED_LOTTOS.forEach((LOTTO) => {
-      MissionUtils.Console.print(`[${LOTTO.join(', ')}]`)
-    })
+      MissionUtils.Console.print(`[${LOTTO.join(", ")}]`);
+    });
   }
 
   checkLottoResult(ISSUED_LOTTOS, BONUS_NUMBER) {
@@ -61,7 +61,7 @@ class Lotto {
     return LOTTO.includes(BONUS_NUMBER);
   }
 
-  printResult(COMPARE_RESULT) {
+  printResult(COMPARE_RESULT, PURCHASE_AMOUNT) {
     const LOTTO_PRIZES = [
       { match: 3, prize: 5000 },
       { match: 4, prize: 50000 },
@@ -70,20 +70,33 @@ class Lotto {
       { match: 6, prize: 2000000000 },
     ];
 
-    const counts = {};
-    COMPARE_RESULT.forEach(value => counts[value] = (counts[value] || 0) + 1);
+    const COUNTS = {};
+    let calculatedReturnRate = 0;
+    COMPARE_RESULT.forEach(
+      (value) => (COUNTS[value] = (COUNTS[value] || 0) + 1)
+    );
 
     LOTTO_PRIZES.forEach(({ match, prize }, i) => {
-      if(i == 3) {
+      calculatedReturnRate += (COUNTS[match] || 0) * prize;
+    });
+
+    LOTTO_PRIZES.forEach(({ match, prize }, i) => {
+      if (i == 3) {
         return MissionUtils.Console.print(
-          `5개 일치, 보너스 볼 일치 (${prize.toLocaleString()}원) - ${counts[match] || 0}개`
+          `5개 일치, 보너스 볼 일치 (${prize.toLocaleString()}원) - ${
+            COUNTS[match] || 0
+          }개`
         );
       }
 
       MissionUtils.Console.print(
-        `${match}개 일치 (${prize.toLocaleString()}원) - ${counts[match] || 0}개`
+        `${match}개 일치 (${prize.toLocaleString()}원) - ${
+          COUNTS[match] || 0
+        }개`
       );
     });
+
+    MissionUtils.Console.print(`총 수익률은 ${((calculatedReturnRate / PURCHASE_AMOUNT) * 100).toFixed(1)}%입니다.`);
   }
 }
 
