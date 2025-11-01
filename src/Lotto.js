@@ -30,9 +30,9 @@ class Lotto {
 
   checkLottoResult(ISSUED_LOTTOS, BONUS_NUMBER) {
     const COMPARE_RESULT = ISSUED_LOTTOS.map((LOTTO) => {
-      const compareLotto = this.compareLotto(LOTTO);
+      let compareLotto = this.compareLotto(LOTTO);
       if ((compareLotto == 5) & this.compareBonus(LOTTO, BONUS_NUMBER)) {
-        compareLotto += 1;
+        compareLotto = "bonus";
       }
       return compareLotto;
     });
