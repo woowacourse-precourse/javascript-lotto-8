@@ -28,7 +28,21 @@ class Lotto {
     return ISSUED_LOTTOS;
   }
 
-  
+  checkLottoResult(ISSUED_LOTTOS, BONUS_NUMBER) {
+    const COMPARE_RESULT = ISSUED_LOTTOS.map((LOTTO) => {
+      const compareLotto = this.compareLotto(LOTTO);
+      if ((compareLotto == 5) & this.compareBonus(LOTTO, BONUS_NUMBER)) {
+        compareLotto += 1;
+      }
+      return compareLotto;
+    });
+    return COMPARE_RESULT;
+  }
+
+  compareLotto(LOTTO) {
+    const numberSet = new Set(this.#numbers);
+    return LOTTO.filter((num) => numberSet.has(num)).length;
+  }
 }
 
 export default Lotto;
