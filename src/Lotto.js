@@ -43,6 +43,10 @@ class Lotto {
     const numberSet = new Set(this.#numbers);
     return LOTTO.filter((num) => numberSet.has(num)).length;
   }
+
+  compareBonus(LOTTO, BONUS_NUMBER) {
+    return LOTTO.includes(BONUS_NUMBER);
+  }
 }
 
 export default Lotto;
