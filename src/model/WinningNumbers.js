@@ -1,7 +1,7 @@
 import {
   isValidLottoLength,
   isEveryPositiveInteger,
-  isValidLottoNumberRange,
+  isEveryInRange,
 } from '../utils/validate.js';
 
 class WinningNumbers {
@@ -26,7 +26,7 @@ class WinningNumbers {
   static #validate(numbers) {
     if (!isValidLottoLength(numbers)) throw new Error('[ERROR]');
     if (!isEveryPositiveInteger(numbers)) throw new Error('[ERROR]');
-    if (!isValidLottoNumberRange(numbers)) throw new Error('[ERROR]');
+    if (!isEveryInRange(numbers)) throw new Error('[ERROR]');
   }
 
   matchCount(lotto) {

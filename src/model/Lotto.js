@@ -1,7 +1,7 @@
 import {
   isDuplicate,
+  isEveryInRange,
   isValidLottoLength,
-  isValidLottoNumberRange,
 } from '../utils/validate';
 
 export default class Lotto {
@@ -31,7 +31,7 @@ export default class Lotto {
 
   static #validateLottoNumber(numbers) {
     if (!isValidLottoLength(numbers)) throw new Error('[ERROR]');
-    if (!isValidLottoNumberRange(numbers)) throw new Error('[ERROR]');
+    if (!isEveryInRange(numbers)) throw new Error('[ERROR]');
     if (isDuplicate(numbers)) throw new Error('[ERROR]');
   }
 }

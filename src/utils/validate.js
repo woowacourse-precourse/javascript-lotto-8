@@ -2,7 +2,7 @@ import { LOTTO } from '../constant/index.js';
 
 export const isValidLottoLength = (numbers) => numbers.length === LOTTO.LENGTH;
 
-export const isValidLottoNumberRange = (numbers) =>
+export const isEveryInRange = (numbers) =>
   numbers.every(
     (value) => value >= LOTTO.RANGE_MIN && value <= LOTTO.RANGE_MAX
   );
@@ -19,3 +19,5 @@ export const isDivided = (value, divisor) => {
   const number = Number(value);
   return number % divisor === 0;
 };
+
+export const isEveryPositiveInteger = (value) => value.every(isPositiveInteger);
