@@ -11,6 +11,7 @@ class App {
     }
 
     const LOTTO_COUNT = PURCHASE_AMOUNT / 1000;
+    MissionUtils.Console.print(`${LOTTO_COUNT}개를 구매했습니다.`);
     const ISSUED_LOTTOS = Lotto.createLottoNumber(LOTTO_COUNT);
 
     console.log(`${LOTTO_COUNT}개를 구매했습니다.`, ...ISSUED_LOTTOS);
