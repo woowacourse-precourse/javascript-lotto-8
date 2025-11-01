@@ -1,3 +1,5 @@
+import { MissionUtils } from "@woowacourse/mission-utils";
+
 class Lotto {
   #numbers;
 
@@ -13,7 +15,7 @@ class Lotto {
   }
 
   // TODO: 추가 기능 구현
-  createLottoNumber(lottoCount) {
+  static createLottoNumber(lottoCount) {
     const ISSUED_LOTTOS = [];
     for (let i = 0; i < lottoCount; i++) {
       const RANDOM_LOTTO = MissionUtils.Random.pickUniqueNumbersInRange(
