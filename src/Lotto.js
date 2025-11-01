@@ -21,6 +21,10 @@ class Lotto {
   getNumbers() {
     return [...this.#numbers];
   }
+
+  contains(n) {
+    return this.#numbers.includes(n);
+  }
 }
 
 export default Lotto;
