@@ -1,4 +1,5 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
+import Game from '../src/Game.js';
 
 const mockRandoms = (numbers) => {
   MissionUtils.Random.pickUniqueNumbersInRange = jest.fn();
@@ -20,9 +21,9 @@ describe('로또 테스트', () => {
       [1, 3, 5, 14, 22, 45],
     ];
     mockRandoms(numbersData);
-    const lottoes = new Game(8000);
-    const numbersList = [];
-    numbersList.push(lottoes.map((lotto) => lotto.getNumbers()));
+    const game = new Game(8000);
+    const lottoes = game.getLottoes();
+    const numbersList = lottoes.map((lotto) => (lotto.getNumbers()));
 
     expect(numbersList).toEqual(numbersData);
   });
