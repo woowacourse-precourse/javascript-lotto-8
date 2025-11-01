@@ -13,8 +13,8 @@ const testInvalidWinningNumbers = (numbers, bonusNumber, errorMessage) => {
   }).toThrow(errorMessage);
 };
 
-const VALID_NUMBERS = [1, 2, 3, 4, 5, 6];
-const VALID_BONUS = 8;
+const VALID_NUMBERS = [2, 3, 4, 5, 6, 7];
+const VALID_BONUS = 15;
 
 describe("당첨 번호 클래스 테스트", () => {
   describe("당첨 번호 길이 검증", () => {
