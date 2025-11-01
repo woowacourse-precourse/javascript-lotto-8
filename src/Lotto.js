@@ -47,6 +47,31 @@ class Lotto {
   compareBonus(LOTTO, BONUS_NUMBER) {
     return LOTTO.includes(BONUS_NUMBER);
   }
+
+  printResult(COMPARE_RESULT) {
+    const LOTTO_PRIZES = [
+      { match: 3, prize: 5000 },
+      { match: 4, prize: 50000 },
+      { match: 5, prize: 1500000 },
+      { match: "bonus", prize: 30000000 },
+      { match: 6, prize: 2000000000 },
+    ];
+
+    const counts = {};
+    COMPARE_RESULT.forEach(value => counts[value] = (counts[value] || 0) + 1);
+
+    LOTTO_PRIZES.forEach(({ match, prize }, i) => {
+      if(i == 3) {
+        return MissionUtils.Console.print(
+          `5개 일치, 보너스 볼 일치 (${prize.toLocaleString()}원) - ${counts[match] || 0}개`
+        );
+      }
+
+      MissionUtils.Console.print(
+        `${match}개 일치 (${prize.toLocaleString()}원) - ${counts[match] || 0}개`
+      );
+    });
+  }
 }
 
 export default Lotto;
