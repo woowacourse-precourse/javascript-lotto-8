@@ -15,6 +15,10 @@ class WinningNumbers {
     return new WinningNumbers(numbers);
   }
 
+  matchCount(lotto) {
+    return lotto.calculateMatchCount(this.#numbers);
+  }
+
   has(number) {
     return this.#numbers.includes(number);
   }
