@@ -20,11 +20,7 @@ class Lotto {
   }
 
   #randomPicker() {
-    let numbers = [];
-    for (let i = 0; i < 6; i += 1) {
-      numbers.push(Random.pickUniqueNumbersInRange(1, 45, 6));
-    }
-
+    const numbers = Random.pickUniqueNumbersInRange(1, 45, 6);
     return numbers;
   }
 }
