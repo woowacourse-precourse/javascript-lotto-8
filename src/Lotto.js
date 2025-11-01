@@ -14,16 +14,24 @@ class Lotto {
     LottoValidator.assertNumbers(numbers);
   }
 
-  // TODO: 추가 기능 구현
-  // getNumbers() ?!
-  // contains(n) 포함여부
-  // countMatches(numbers)
   getNumbers() {
     return [...this.#numbers];
   }
 
   contains(n) {
     return this.#numbers.includes(n);
+  }
+
+  countMatches(numbers) {
+    let result = 0;
+
+    numbers.forEach((number) => {
+      if (this.contains(number)) {
+        result += 1;
+      }
+    });
+
+    return result;
   }
 }
 
