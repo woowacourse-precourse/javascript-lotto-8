@@ -190,6 +190,24 @@ describe("당첨 번호 클래스 테스트", () => {
     });
   });
 
+  describe("번호 숫자 검증", () => {
+    test("당첨 번호에 특수 문자가 있는 경우", () => {
+      testInvalidWinningNumbers(
+        [1, 2, 3, 4, 5, "#"],
+        VALID_BONUS,
+        ERROR_MESSAGE.INVALID_WINNING_NUMBERS_TYPE
+      );
+    });
+
+    test("보너스 번호에 특수 문자가 있는 경우", () => {
+      testInvalidWinningNumbers(
+        VALID_NUMBERS,
+        "#",
+        ERROR_MESSAGE.INVALID_BONUS_NUMBER_TYPE
+      );
+    });
+  });
+
   describe("당첨 번호 일치 개수 확인", () => {
     test("당첨 번호가 모두 일치하는 경우", () => {
       testMatchCount([1, 2, 3, 4, 5, 6], 7, [1, 2, 3, 4, 5, 6], 6);
