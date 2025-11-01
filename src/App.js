@@ -14,8 +14,6 @@ class App {
     MissionUtils.Console.print(`${LOTTO_COUNT}개를 구매했습니다.`);
     const ISSUED_LOTTOS = Lotto.createLottoNumber(LOTTO_COUNT);
 
-    console.log(`${LOTTO_COUNT}개를 구매했습니다.`, ...ISSUED_LOTTOS);
-
     const INPUT_CORRECT_NUMBER = await MissionUtils.Console.readLineAsync(
       "당첨 번호를 입력해 주세요."
     );
@@ -28,14 +26,14 @@ class App {
     const INPUT_BONUS_NUMBER = await MissionUtils.Console.readLineAsync(
       "보너스 번호를 입력해 주세요."
     );
-    if (Number(INPUT_BONUS_NUMBER) == isNaN) {
+    if (isNaN(INPUT_BONUS_NUMBER)) {
       throw new Error("[ERROR] : 보너스 번호를 정확히 입력해야 합니다.");
     }
     const BONUS_NUMBER = Number(INPUT_BONUS_NUMBER);
 
     const COMPARE_RESULT = lotto.checkLottoResult(ISSUED_LOTTOS, BONUS_NUMBER);
-    
 
+    
   }
 }
 
