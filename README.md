@@ -116,7 +116,7 @@ README.md
 - [ ] 결과(등수, 수익률) 계산 및 출력
 
 ### 🧩 Observer (통계/알림 확장)
-- [ ] EventObserver: observer 등록/통계 알림, 이벤트 연결
+- [x] EventObserver: observer 등록/통계 알림, 이벤트 연결
 
 ### 🎯 Application 진입점/통합
 - [ ] App.js에서 의존성 주입 및 실행
