@@ -10,11 +10,19 @@ class WinningNumbers {
   }
 
   #validate(numberArray, bonusNumber) {
+    this.#validateNumberType(numberArray);
     this.#validateLength(numberArray);
     this.#validateRange(numberArray);
     this.#validateDuplicate(numberArray);
+    this.#validateBonusNumberType(bonusNumber);
     this.#validateBonusRange(bonusNumber);
     this.#validateBonusDuplicate(numberArray, bonusNumber);
+  }
+
+  #validateNumberType(numberArray) {
+    if (numberArray.some((num) => String(Number(num)) !== String(num))) {
+      throw new Error(ERROR_MESSAGE.INVALID_WINNING_NUMBERS_TYPE);
+    }
   }
 
   #validateLength(numberArray) {
@@ -38,6 +46,12 @@ class WinningNumbers {
   #validateDuplicate(numberArray) {
     if (new Set(numberArray).size !== numberArray.length) {
       throw new Error(ERROR_MESSAGE.DUPLICATE_WINNING_NUMBERS);
+    }
+  }
+
+  #validateBonusNumberType(bonusNumber) {
+    if (String(Number(bonusNumber)) !== String(bonusNumber)) {
+      throw new Error(ERROR_MESSAGE.INVALID_BONUS_NUMBER_TYPE);
     }
   }
 
