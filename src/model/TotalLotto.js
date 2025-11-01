@@ -1,7 +1,7 @@
 export default class TotalLotto {
   #totalNumber;  
   #lottos;
-  #lottoResult;
+  #result;
 
   /**
    * @param {Number} money 
@@ -9,6 +9,7 @@ export default class TotalLotto {
   constructor(money) {
     this.#validate(money);
     this.#totalNumber = Number(money/1000);
+    this.#result = {1:0, 2:0, 3:0, 4:0, 5:0};
   }
 
   /**
@@ -37,5 +38,13 @@ export default class TotalLotto {
   getLottos() {
     const nums = Array.from(this.#lottos);
     return nums;
+  }
+
+  updateResult(rank) {
+    this.#result[rank]++;
+  }
+
+  getResult() {
+    return this.#result;
   }
 }
