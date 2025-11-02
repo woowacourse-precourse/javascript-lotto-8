@@ -6,7 +6,7 @@ class Lotto {
 
   constructor(numbers) {
     this.#validate(numbers);
-    this.#numbers = numbers;
+    this.#numbers = [...numbers].sort((a, b) => a - b);
   }
 
   getNumbers() {
@@ -14,11 +14,7 @@ class Lotto {
   }
 
   #validate(numbers) {
-    try {
-      validateNumbersArray(numbers, "로또 번호");
-    } catch (e) {
-      throw LottoError(e?.message || "값을 입력해 주세요.");
-    }
+    validateNumbersArray(numbers, "로또 번호");
   }
 }
 

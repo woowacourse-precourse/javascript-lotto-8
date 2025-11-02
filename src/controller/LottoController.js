@@ -40,9 +40,9 @@ class LottoController {
     const amount = await this.#askAmount();
 
     const lottoCount = PurchaseCalculator(amount);
-    await OutputLottoNumber(lottoCount);
+    OutputLottoNumber(lottoCount);
     const generateLotto = LottoGenerator(lottoCount);
-    await OutputLottoValue(lottoCount, generateLotto);
+    OutputLottoValue(lottoCount, generateLotto);
 
     const winningNumbers = await this.#askWinningNumbers();
 
@@ -72,8 +72,8 @@ class LottoController {
     const totalPrize = calculateTotalPrize(totalRank);
     const profitRate = ProfitCalculator(totalPrize, amount);
 
-    await OutputStatistics(totalRank);
-    await OutputProfit(profitRate);
+    OutputStatistics(totalRank);
+    OutputProfit(profitRate);
   }
 
   async #askAmount() {
@@ -91,27 +91,19 @@ class LottoController {
 
   async #askWinningNumbers() {
     while (true) {
-      try {
-        const winRaw = await InputWinningValue();
-        const wins = parseWinningInput(winRaw);
-        validateNumbersArray(wins, "당첨 번호");
-        return wins;
-      } catch (e) {
-        Console.print(e.message);
-      }
+      const winRaw = await InputWinningValue();
+      const wins = parseWinningInput(winRaw);
+      validateNumbersArray(wins, "당첨 번호");
+      return wins;
     }
   }
 
   async #askBonus(winningNumbers) {
     while (true) {
-      try {
-        const bonusRaw = await InputBonusValue();
-        const bonus = parseBonusInput(bonusRaw);
-        validateBonus(bonus, winningNumbers);
-        return bonus;
-      } catch (e) {
-        Console.print(e.message);
-      }
+      const bonusRaw = await InputBonusValue();
+      const bonus = parseBonusInput(bonusRaw);
+      validateBonus(bonus, winningNumbers);
+      return bonus;
     }
   }
 }
