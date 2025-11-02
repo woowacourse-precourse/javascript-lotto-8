@@ -210,6 +210,9 @@
   - purchaseInput(사용자 로또 구매금액) : `InputView.readPurchaseInput()`;
   - winningNumbersInput(로또 당첨 번호) : `InputView.readWinningNumbersInput()`;
   - bonusNumberInput(로또 보너스 당첨 번호) : `InputView.readBonusNumberInput()`;
+- Validator class
+  - purchaseInput(사용자 로또 구매 금액)
+    - 값 비어있는지 여부 판별 `!purchaseInput.trim()`
 
 ## 테스트 사항
 
