@@ -1,6 +1,7 @@
 import { Console } from '@woowacourse/mission-utils';
 import PurchaseAmount from './domain/PurchaseAmount.js';
 import LottoGenerator from './utils/LottoGenerator.js';
+import WinningNumbers from './domain/WinningNumbers.js';
 import { MESSAGE } from './constants/message.js';
 
 class App {
@@ -14,6 +15,12 @@ class App {
     lottos.forEach((lotto) =>
       Console.print(`[${lotto.getNumbers().join(', ')}]`),
     );
+
+    const winningInput = await Console.readLineAsync(
+      MESSAGE.INPUT_WINNING_NUMBERS,
+    );
+    const winningNumbers = new WinningNumbers(winningInput);
+    Console.print(`당첨 번호: [${winningNumbers.getNumbers().join(', ')}]`);
   }
 }
 

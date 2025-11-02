@@ -15,4 +15,28 @@ const validatePurchaseAmount = (input) => {
   return amount;
 };
 
-export default validatePurchaseAmount;
+const validateWinningNumbers = (input) => {
+  const numbers = input.split(',').map((num) => Number(num.trim()));
+
+  if (numbers.length !== 6) {
+    throw new Error(ERROR.INVALID_WINNING_COUNT);
+  }
+
+  if (numbers.some((num) => Number.isNaN(num))) {
+    throw new Error(ERROR.NOT_A_NUMBER);
+  }
+
+  const isOutOfRange = numbers.some((num) => num < 1 || num > 45);
+  if (isOutOfRange) {
+    throw new Error(ERROR.INVALID_NUMBER_RANGE);
+  }
+
+  const hasDuplicates = new Set(numbers).size !== numbers.length;
+  if (hasDuplicates) {
+    throw new Error(ERROR.DUPLICATED_NUMBER);
+  }
+
+  return numbers;
+};
+
+export { validatePurchaseAmount, validateWinningNumbers };

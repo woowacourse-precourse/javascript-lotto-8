@@ -1,4 +1,4 @@
-import validatePurchaseAmount from '../utils/validator.js';
+import { validatePurchaseAmount } from '../utils/validator.js';
 import { LOTTO } from '../constants/lotto.js';
 
 class PurchaseAmount {
