@@ -13,7 +13,7 @@ function issueLotto() {
 }
 
 function issueLottos(purchaseAmount) {
-  validatePurchaseAmount(Number(purchaseAmount));
+  validatePurchaseAmount(purchaseAmount);
   const issuedLottos = [];
   const issuesNumbers = purchaseAmount / LOTTO_CONFIG.PER_LOTTO_PRICE;
   for (let _ = 0; _ < issuesNumbers; _ += 1) {
