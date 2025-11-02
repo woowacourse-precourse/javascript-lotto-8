@@ -15,6 +15,7 @@ import {
 import {
   OutputLottoNumber,
   OutputLottoValue,
+  OutputStatistics,
 } from "./view/OutputView.js";
 import { calculateTotalPrize } from "./service/PrizeCalculate.js";
 
@@ -47,7 +48,9 @@ class App {
       checkBonusMatch
     );
 
-    const total = calculateTotalPrize(totalRank);
+    const totalPrize = calculateTotalPrize(totalRank);
+
+    OutputStatistics(totalRank);
   }
 }
 

@@ -19,7 +19,7 @@
 - [x] 보너스 번호 일치 확인(Result.js)
 - [x] 당첨 등수 계산(Rank.js)
 - [x] 당첨 금액 계산 (Prize.js)
-- [ ] 당첨 내역 출력 (OutputView.js)
+- [x] 당첨 내역 출력 (OutputView.js)
 
 - [x] 총 상금 계산(PrizeCalculate.js )
 - [ ] 수익률 계산( 로또 수익 - 구입 금액) / \*100 (ProfitCalculator.js)

@@ -1,4 +1,3 @@
-import { Console } from "@woowacourse/mission-utils";
 import { PRIZE } from "./Prize.js";
 
 export function calculateTotalPrize(totalRank) {
@@ -9,6 +8,5 @@ export function calculateTotalPrize(totalRank) {
   total += totalRank.FOURTH * PRIZE.FOURTH;
   total += totalRank.FIFTH * PRIZE.FIFTH;
 
-  Console.print(total);
   return total;
 }

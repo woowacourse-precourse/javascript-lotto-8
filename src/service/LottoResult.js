@@ -1,5 +1,3 @@
-import { Console } from "@woowacourse/mission-utils";
-
 export function CompareVaules(
   generateLotto,
   splitWinngValue
@@ -8,7 +6,6 @@ export function CompareVaules(
     const compareVaules = lotto.filter((num) =>
       splitWinngValue.includes(num)
     );
-    Console.print(compareVaules);
     return compareVaules;
   });
   return LottoResults;
@@ -21,14 +18,12 @@ export function CompareCount(compareVaules) {
   ) {
     const counts = compareVaules.map((arr, idx) => {
       const len = arr.length;
-      Console.print(len);
       return len;
     });
     return counts;
   }
 
   const compareCount = compareVaules.length;
-  Console.print(compareCount);
   return compareCount;
 }
 

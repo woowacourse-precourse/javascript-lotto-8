@@ -1,5 +1,3 @@
-import { Console } from "@woowacourse/mission-utils";
-
 export function Rank(compareCount, checkBonusMatch) {
   if (compareCount === 6) return "FIRST";
   if (compareCount === 5 && checkBonusMatch)
