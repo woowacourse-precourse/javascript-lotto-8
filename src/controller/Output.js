@@ -18,7 +18,7 @@ class Output {
     MissionUtils.Console.print(PRINT.STATISTICS_TITLE);
 
     for (let i = 5; i >= 1; i--) {
-      MissionUtils.Console.print(RANK[i]);
+      MissionUtils.Console.print(`${RANK[i]} - ${rank[i]}개`);
     }
   }
 

@@ -1,4 +1,6 @@
+import LottoDraw from '../entity/LottoDraw.js';
 import LottoIssuer from '../entity/LottoIssuer.js';
+import LottoResult from '../entity/LottoResult.js';
 import Input from './Input.js';
 import Output from './Output.js';
 
@@ -19,6 +21,8 @@ class GameController {
 
     const drawNumbers = await this.getDrawNumbers();
     const bonusNumber = await this.getBonusNumber();
+
+    this.showResult(drawNumbers, bonusNumber, lottos, amount);
   }
 
   async getPurchaseAmount() {
@@ -56,6 +60,14 @@ class GameController {
     } catch (error) {
       this.#output.printError(error.message);
     }
+  }
+
+  showResult(drawNumbers, bonusNumber, lottos, amount) {
+    const lottoDraw = new LottoDraw(drawNumbers, bonusNumber);
+    const result = new LottoResult(lottos, lottoDraw);
+
+    this.#output.printStatistics(result.getRank());
+    this.#output.printProfitRate(result.calculateProfit(amount));
   }
 }
 

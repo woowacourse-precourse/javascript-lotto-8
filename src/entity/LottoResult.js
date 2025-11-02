@@ -47,7 +47,7 @@ class LottoResult {
   }
 
   calculateProfit(purchaseAmount) {
-    const total = this.getPrize;
+    const total = this.getPrize();
     const rate = (total / purchaseAmount) * 100;
     return Math.round(rate * 10) / 10;
   }
@@ -56,3 +56,5 @@ class LottoResult {
     return this.rank;
   }
 }
+
+export default LottoResult;
