@@ -1,3 +1,5 @@
+import LottoConstants from '../../domain/constants/LottoConstants';
+
 export default class InputValidator {
   static LOTTO_PRICE = 1000;
 
@@ -52,7 +54,7 @@ export default class InputValidator {
       throw new Error('[ERROR] 당첨 번호 형식이 올바르지 않습니다.');
     }
 
-    if (numbers.length !== 6) {
+    if (numbers.length !== LottoConstants.NUMBERS_COUNT) {
       throw new Error('[ERROR] 당첨 번호는 6개여야 합니다.');
     }
 

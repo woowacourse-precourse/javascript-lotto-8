@@ -1,3 +1,5 @@
+import LottoConstants from './constants/LottoConstants';
+
 class Lotto {
   #numbers;
 
@@ -30,7 +32,7 @@ class Lotto {
    * @throws {Error} 번호가 6개가 아닌 경우
    */
   #validateCount(numbers) {
-    if (numbers.length !== 6) {
+    if (numbers.length !== LottoConstants.NUMBERS_COUNT) {
       throw new Error('[ERROR] 로또 번호는 6개여야 합니다.');
     }
   }
@@ -44,7 +46,10 @@ class Lotto {
    */
   #validateRange(numbers) {
     const validRange = numbers.every(
-      (num) => Number.isInteger(num) && num >= 1 && num <= 45
+      (num) =>
+        Number.isInteger(num) &&
+        num >= LottoConstants.MIN_NUMBER &&
+        num <= LottoConstants.MAX_NUMBER
     );
     if (!validRange) {
       throw new Error('[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.');

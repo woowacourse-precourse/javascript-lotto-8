@@ -1,11 +1,8 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
 import Lotto from '../domain/Lotto.js';
+import LottoConstants from '../domain/constants/LottoConstants.js';
 
 export default class LottoMachine {
-  static MIN_NUMBER = 1;
-  static MAX_NUMBER = 45;
-  static NUMBERS_COUNT = 6;
-
   /**
    * 로또 한 장을 발행합니다.
    * 랜덤으로 생성된 6개의 번호로 Lotto 인스턴스를 만듭니다.
@@ -13,9 +10,9 @@ export default class LottoMachine {
    */
   static publishOne() {
     const randomNumbers = MissionUtils.Random.pickUniqueNumbersInRange(
-      this.MIN_NUMBER,
-      this.MAX_NUMBER,
-      this.NUMBERS_COUNT
+      LottoConstants.MIN_NUMBER,
+      LottoConstants.MAX_NUMBER,
+      LottoConstants.NUMBERS_COUNT
     );
     return new Lotto(randomNumbers);
   }

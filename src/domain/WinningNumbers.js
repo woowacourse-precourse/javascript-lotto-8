@@ -1,4 +1,5 @@
 import Lotto from './Lotto.js';
+import LottoConstants from './constants/LottoConstants.js';
 
 class WinningNumbers {
   #winningLotto;
@@ -36,7 +37,11 @@ class WinningNumbers {
    * @throws {Error} 범위를 벗어난 경우
    */
   #validateBonusRange(bonusNumber) {
-    if (!Number.isInteger(bonusNumber) || bonusNumber < 1 || bonusNumber > 45) {
+    if (
+      !Number.isInteger(bonusNumber) ||
+      bonusNumber < LottoConstants.MIN_NUMBER ||
+      bonusNumber > LottoConstants.MAX_NUMBER
+    ) {
       throw new Error('[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.');
     }
   }
