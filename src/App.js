@@ -30,12 +30,13 @@ class App {
       const winningNumbers = winningNumbersInput
         .split(",")
         .map((winningNumber) => Number(winningNumber));
-      MissionUtils.Console.print(winningNumbers.join(","));
 
       const bonusNumberInput = await MissionUtils.Console.readLineAsync(
         "\n보너스 번호를 입력해 주세요.\n"
       );
-      MissionUtils.Console.print(bonusNumberInput);
+
+      MissionUtils.Console.print("\n당첨 통계");
+      MissionUtils.Console.print("---");
     } catch (error) {
       MissionUtils.Console.print(`ERROR : ${error.message}`);
     }
