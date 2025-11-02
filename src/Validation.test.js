@@ -38,3 +38,44 @@ describe('구입 금액 유효성 검사 (validatePurchaseAmount)', () => {
     expect(() => Validation.validatePurchaseAmount(input)).toThrow(ERROR_MESSAGES.notInThousands);
   });
 });
+
+describe('당첨 번호 유효성 검사 (validateWinningNumbers)', () => {
+  // 1. 성공 케이스
+  test('유효한 6개의 숫자가 쉼표로 구분되어 입력되면, 숫자 배열을 반환한다.', () => {
+    const input = '1,2,3,4,5,6';
+    expect(Validation.validateWinningNumbers(input)).toEqual([1, 2, 3, 4, 5, 6]);
+  });
+
+  // 2. 예외: 번호 개수가 6개가 아닌 경우
+  test('번호가 6개가 아니면 에러를 발생시킨다.', () => {
+    const input = '1,2,3,4,5';
+    expect(() => Validation.validateWinningNumbers(input)).toThrow(ERROR_MESSAGES.invalidWinningLength);
+  });
+
+  // 3. 예외: 숫자가 아닌 값이 포함된 경우
+  test('숫자가 아닌 값이 포함되면 에러를 발생시킨다.', () => {
+    const input = '1,2,3,4,5,abc';
+    expect(() => Validation.validateWinningNumbers(input)).toThrow(ERROR_MESSAGES.invalidWinningNumber);
+  });
+
+  // 4. 예외: 공백이 포함된 경우
+  test('쉼표만 연속으로 입력되거나(공백) 하면 에러를 발생시킨다.', () => {
+    const input = '1,2,3,,5,6'; // 공백은 0이 됨 (map(Number) -> 0)
+    expect(() => Validation.validateWinningNumbers(input)).toThrow(ERROR_MESSAGES.invalidWinningNumber);
+  });
+
+  // 5. 예외: 번호가 1~45 범위를 벗어난 경우
+  test('번호가 1~45 범위를 벗어나면 에러를 발생시킨다.', () => {
+    const inputOver = '1,2,3,4,5,46';
+    const inputUnder = '-1,1,2,3,4,5';
+
+    expect(() => Validation.validateWinningNumbers(inputOver)).toThrow(ERROR_MESSAGES.invalidWinningRange);
+    expect(() => Validation.validateWinningNumbers(inputUnder)).toThrow(ERROR_MESSAGES.invalidWinningRange);
+  });
+
+  // 6. 예외: 번호가 중복된 경우
+  test('번호에 중복된 숫자가 있으면 에러를 발생시킨다.', () => {
+    const input = '1,2,3,4,5,5';
+    expect(() => Validation.validateWinningNumbers(input)).toThrow(ERROR_MESSAGES.duplicateWinningNumbers);
+  });
+});
