@@ -21,10 +21,27 @@ const assertNoDuplicate = (arr) => {
     }
 };
 
-const toStrictIntegerInRange = (token, numberErr, rangeErr) => {
-    const n = toStrictInteger(token, numberErr);
-    assertInRange(n, rangeErr);
-    return n;
+export const validatePurchaseAmount = (input) => {
+    const trimmed = input.trim();
+    if (trimmed === '') {
+        throw new Error(ERROR_MESSAGES.AMOUNT_NOT_NUMBER);
+    }
+
+    const amount = Number(trimmed);
+    if (Number.isNaN(amount)) {
+        throw new Error(ERROR_MESSAGES.AMOUNT_NOT_NUMBER);
+    }
+    if (!Number.isInteger(amount)) {
+        throw new Error(ERROR_MESSAGES.AMOUNT_NOT_INTEGER);
+    }
+    if (amount <= 0) {
+        throw new Error(ERROR_MESSAGES.AMOUNT_NOT_POSITIVE);
+    }
+    if (amount % RULES.PRICE_PER_TICKET !== 0) {
+        throw new Error(ERROR_MESSAGES.AMOUNT_NOT_THOUSANDS);
+    }
+
+    return amount;
 };
 
 export const parseWinningNumbers = (input) => {
@@ -35,7 +52,11 @@ export const parseWinningNumbers = (input) => {
     if (tokens.some((t) => t === '')) {
         throw new Error(ERROR_MESSAGES.NUMBER_EMPTY_TOKEN);
     }
-    const numbers = tokens.map((t) => toStrictIntegerInRange(t, ERROR_MESSAGES.NUMBER_NOT_NUMBER, ERROR_MESSAGES.NUMBER_OUT_OF_RANGE));
+    const numbers = tokens.map((t) => {
+        const n = toStrictInteger(t, ERROR_MESSAGES.NUMBER_NOT_NUMBER);
+        assertInRange(n, ERROR_MESSAGES.NUMBER_OUT_OF_RANGE);
+        return n;
+    });
     assertNoDuplicate(numbers);
     return numbers;
 };
