@@ -12,10 +12,15 @@ export const MESSAGE = Object.freeze({
   },
   STATISTICS_TITLE: '당첨 통계',
   SEPARATOR: '---',
-  MATCH_RESULT: (count, prize, winnerCount) =>
-    `${count}개 일치 (${prize.toLocaleString()}원) - ${winnerCount}개`,
-  BONUS_MATCH_RESULT: (prize, winnerCount) =>
-    `5개 일치, 보너스 볼 일치 (${prize.toLocaleString()}원) - ${winnerCount}개`,
+  LABEL: Object.freeze({
+    3: '3개 일치',
+    4: '4개 일치',
+    5: '5개 일치',
+    5.5: '5개 일치, 보너스 볼 일치',
+    6: '6개 일치',
+  }),
+  RESULT_LINE: (label, prize, count) =>
+    `${label} (${prize.toLocaleString()}원) - ${count}개`,
   PROFIT_RATE: (rate) => `총 수익률은 ${rate}%입니다.`,
 });
 
@@ -24,11 +29,12 @@ export const RULE = Object.freeze({
   LOTTO_NUMBER_COUNT: 6,
   LOTTO_NUMBER_MIN: 1,
   LOTTO_NUMBER_MAX: 45,
+  RESULT_ORDER: Object.freeze(['3', '4', '5', '5.5', '6']),
   PRIZE_TABLE: Object.freeze({
     3: 5000,
     4: 50000,
     5: 1500000,
-    5.5: 30000000, // 5개 + 보너스
+    5.5: 30000000,
     6: 2000000000,
   }),
 });

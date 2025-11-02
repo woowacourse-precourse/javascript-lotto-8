@@ -1,5 +1,5 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
-import { MESSAGE } from '../utils/constants.js';
+import { MESSAGE, RULE } from '../utils/constants.js';
 
 class OutputView {
   static print(message) {
@@ -13,6 +13,20 @@ class OutputView {
   static printLottos(lottos) {
     lottos.forEach((lotto) => {
       this.print(MESSAGE.LOTTO(lotto));
+    });
+  }
+
+  static printResult(resultStats) {
+    this.print(MESSAGE.NEW_LINE);
+    this.print(MESSAGE.STATISTICS_TITLE);
+    this.print(MESSAGE.SEPARATOR);
+
+    RULE.RESULT_ORDER.forEach((key) => {
+      const label = MESSAGE.LABEL[key];
+      const prize = RULE.PRIZE_TABLE[key];
+      const count = resultStats[key];
+
+      this.print(MESSAGE.RESULT_LINE(label, prize, count));
     });
   }
 }
