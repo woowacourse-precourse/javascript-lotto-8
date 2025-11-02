@@ -1,0 +1,30 @@
+jest.mock("@woowacourse/mission-utils");
+
+import { Console } from "@woowacourse/mission-utils";
+import IOService from "../src/IOService.js";
+
+describe("IOService 클래스 테스트", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  describe("getPurchaseAmountInput 메서드 테스트", () => {
+    test("'구입금액을 입력해 주세요.' 문구를 출력하고, 사용자의 입력을 반환한다.", async () => {
+      Console.readLineAsync.mockResolvedValue("5000");
+
+      await IOService.getPurchaseAmountInput();
+
+      expect(Console.readLineAsync).toHaveBeenCalledWith(
+        "구입금액을 입력해 주세요.\n",
+      );
+    });
+
+    test("사용자가 입력한 금액을 반환한다.", async () => {
+      Console.readLineAsync.mockResolvedValue("8000");
+
+      const result = await IOService.getPurchaseAmountInput();
+
+      expect(result).toBe("8000");
+    });
+  });
+});
