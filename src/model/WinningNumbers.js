@@ -3,6 +3,7 @@ import {
   isValidLottoLength,
   isEveryPositiveInteger,
   isEveryInRange,
+  isDuplicate,
 } from '../utils/validate.js';
 
 class WinningNumbers {
@@ -28,6 +29,7 @@ class WinningNumbers {
     if (!isValidLottoLength(numbers)) throw new Error('[ERROR]');
     if (!isEveryPositiveInteger(numbers)) throw new Error('[ERROR]');
     if (!isEveryInRange(numbers)) throw new Error('[ERROR]');
+    if (isDuplicate(numbers)) throw new Error('[ERROR]');
   }
 
   matchCount(lotto) {

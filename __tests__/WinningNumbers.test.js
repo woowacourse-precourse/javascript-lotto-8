@@ -40,5 +40,9 @@ describe('WinningNumbers 클래스 테스트', () => {
     test('숫자가 아닌 값이 포함되어 있으면 예외가 발생한다.', () => {
       expect(() => WinningNumbers.of('1,2,3,4,5,a')).toThrow('[ERROR]');
     });
+
+    test('중복되는 값이 있다면 예외가 발생한다.', () => {
+      expect(() => WinningNumbers.of('1,2,3,4,5,5')).toThrow('[ERROR]');
+    });
   });
 });
