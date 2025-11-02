@@ -1,12 +1,11 @@
-import { Console } from "@woowacourse/mission-utils";
 import { LottoGenerator } from "./service/LottoGenerator.js";
 import { PurchaseCalculator } from "./service/PurchaseCalculator.js";
-import { Rank } from "./service/Rank.js";
+import { totalRanks } from "./service/Rank.js";
 import {
   CheckBonusMatch,
   CompareCount,
   CompareVaules,
-} from "./service/Result.js";
+} from "./service/LottoResult.js";
 import {
   InputAmountValue,
   InputBonusValue,
@@ -17,6 +16,7 @@ import {
   OutputLottoNumber,
   OutputLottoValue,
 } from "./view/OutputView.js";
+import { calculateTotalPrize } from "./service/PrizeCalculate.js";
 
 class App {
   async run() {
@@ -42,8 +42,12 @@ class App {
       bonusValue
     );
 
-    const rank = Rank(compareCount, checkBonusMatch);
-    Console.print(rank);
+    const totalRank = totalRanks(
+      compareCount,
+      checkBonusMatch
+    );
+
+    const total = calculateTotalPrize(totalRank);
   }
 }
 

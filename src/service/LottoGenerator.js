@@ -1,7 +1,4 @@
-import {
-  Console,
-  Random,
-} from "@woowacourse/mission-utils";
+import { Random } from "@woowacourse/mission-utils";
 
 export function LottoGenerator(lottoNumber) {
   const generateLotto = [];
