@@ -1,7 +1,8 @@
 import Lotto from './Lotto.js';
 
 class Game {
-    #lottoes = []
+    #lottoes = [];
+    #money;
     #result = {
         '3개 일치': 0,
         '4개 일치': 0,
@@ -10,8 +11,17 @@ class Game {
         '6개 일치': 0,
     };
 
+    static #prize = {
+        '3개 일치': 5000,
+        '4개 일치': 50000,
+        '5개 일치': 1500000,
+        '5개 일치, 보너스 볼 일치': 30000000,
+        '6개 일치': 2000000000,
+    };
+
     constructor(money) {
-        const gameCount = money / 1000;
+        this.#money = money;
+        const gameCount = this.#money / 1000;
 
         for (let i = 0; i < gameCount; i += 1) {
             const lotto = new Lotto();
@@ -29,6 +39,17 @@ class Game {
         this.#getRank(mainNumbers, bonusNumber);
 
         return this.#result;
+    }
+
+    getPercent(rank) {
+        const keys = Object.keys(rank);
+        let prizeSum = 0;
+        keys.forEach(key => {
+            prizeSum += rank[key] * Game.#prize[key];
+        })
+
+        const percent = ((prizeSum / this.#money) * 100).toFixed(1);
+        return percent;
     }
 
     #getRank(mainNumbers, bonusNumber) {
