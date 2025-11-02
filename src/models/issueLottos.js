@@ -14,12 +14,8 @@ function issueLotto() {
 
 function issueLottos(purchaseAmount) {
   validatePurchaseAmount(purchaseAmount);
-  const issuedLottos = [];
   const lottoCount = purchaseAmount / LOTTO_CONFIG.PER_LOTTO_PRICE;
-  for (let _ = 0; _ < lottoCount; _ += 1) {
-    issuedLottos.push(issueLotto());
-  }
-  return issuedLottos;
+  return Array.from({ length: lottoCount }, () => issueLotto());
 }
 
 export default issueLottos;
