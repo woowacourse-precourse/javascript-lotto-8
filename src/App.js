@@ -12,10 +12,8 @@ class App {
       OutputView.printLottoCount(lottoCount);
 
       const lottoArray = LottoController.generateLottos(lottoCount);
+      OutputView.printLottoInfo(lottoArray);
 
-      for (let lotto of lottoArray) {
-        MissionUtils.Console.print(`[${lotto.getNumbers().join(", ")}]`);
-      }
       const winningNumbersInput = await InputView.readWinningNumbersInput();
 
       const winningNumbers = winningNumbersInput

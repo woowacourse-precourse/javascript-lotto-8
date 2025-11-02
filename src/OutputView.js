@@ -7,4 +7,9 @@ export default class OutputView {
       `\n${lottoCount}${OUTPUT_MESSAGE.PURCHASE_LOTTO_COUNT_OUTPUT}`
     );
   }
+
+  static printLottoInfo(lottoArray) {
+    for (let lotto of lottoArray)
+      MissionUtils.Console.print(`[${lotto.getNumbers().join(", ")}]`);
+  }
 }

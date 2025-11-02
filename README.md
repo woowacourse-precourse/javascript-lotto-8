@@ -224,7 +224,8 @@
   - sortLottoRandomNumbers(generateLottoRandomNumbers로 반환된 랜덤 값을 정렬시킴) : `LottoController.sortLottoRandomNumbers(rawRandomNumbers)`
   - generateLottos : 숫자에 맞춰 로또를 생성해서 반환함
 - OutputView class
-  - printLottoCount : `OutputView.printLottoCount(lottoCount);`
+  - printLottoCount : `OutputView.printLottoCount(lottoCount);` : 몇장 구매했는지 출력
+  - printLottoInfo : `OutputView.printLottoInfo(lottoArray)` : 한장의 정보를 출력
 
 ## 테스트 사항
 
