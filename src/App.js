@@ -32,6 +32,10 @@ class App {
       // 통계 및 수익률 계산
       const statistics = this.#lottoGame.calculateStatistics();
       const profitRate = this.#lottoGame.calculateProfitRate(statistics, purchaseAmount);
+
+      OutputView.printStatisticsHeader();
+      OutputView.printStatistics(statistics);
+      OutputView.printProfitRate(profitRate);
     } catch (err) {
       Console.print(err.message);
     }

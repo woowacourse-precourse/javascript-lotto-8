@@ -41,3 +41,11 @@ export const WINNING_PRIZES = Object.freeze({
 
 // 등수 키 순서 (출력용)
 export const RANK_KEYS = Object.freeze(['FIFTH', 'FOURTH', 'THIRD', 'SECOND', 'FIRST']);
+
+export const STATISTICS_MESSAGES = Object.freeze({
+  FIFTH: `3개 일치 (${WINNING_PRIZES.FIFTH.toLocaleString('ko-KR')}원)`,
+  FOURTH: `4개 일치 (${WINNING_PRIZES.FOURTH.toLocaleString('ko-KR')}원)`,
+  THIRD: `5개 일치 (${WINNING_PRIZES.THIRD.toLocaleString('ko-KR')}원)`,
+  SECOND: `5개 일치, 보너스 볼 일치 (${WINNING_PRIZES.SECOND.toLocaleString('ko-KR')}원)`,
+  FIRST: `6개 일치 (${WINNING_PRIZES.FIRST.toLocaleString('ko-KR')}원)`,
+});
