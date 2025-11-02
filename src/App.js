@@ -24,6 +24,13 @@ class App {
       for (let lotto of lottoArray) {
         MissionUtils.Console.print(`[${lotto.getNumbers().join(", ")}]`);
       }
+      const winningNumbersInput = await MissionUtils.Console.readLineAsync(
+        "\n당첨 번호를 입력해 주세요.\n"
+      );
+      const winningNumbers = winningNumbersInput
+        .split(",")
+        .map((winningNumber) => Number(winningNumber));
+      MissionUtils.Console.print(winningNumbers.join(","));
     } catch (error) {
       MissionUtils.Console.print(`ERROR : ${error.message}`);
     }
