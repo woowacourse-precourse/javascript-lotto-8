@@ -14,6 +14,13 @@ class IOService {
       Console.print(`[${lotto.getNumbers().join(", ")}]`);
     });
   }
+
+  // 당첨 번호 입력 받기
+  static async getWinningNumbersInput() {
+    const winningNumbersInput =
+      await Console.readLineAsync("당첨 번호를 입력해 주세요.\n");
+    return winningNumbersInput;
+  }
 }
 
 export default IOService;
