@@ -1,5 +1,6 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
 import Lotto from '../model/Lotto.js';
+import { LOTTO } from '../constant/index.js';
 
 class LottoService {
   #money;
@@ -14,7 +15,11 @@ class LottoService {
   }
 
   static #createLotto() {
-    const random = MissionUtils.Random.pickUniqueNumbersInRange(1, 45, 6);
+    const random = MissionUtils.Random.pickUniqueNumbersInRange(
+      LOTTO.RANGE_MIN,
+      LOTTO.RANGE_MAX,
+      LOTTO.LENGTH
+    );
     return Lotto.of(random);
   }
 }
