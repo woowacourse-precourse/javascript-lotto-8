@@ -21,6 +21,12 @@ class IOService {
       await Console.readLineAsync("당첨 번호를 입력해 주세요.\n");
     return winningNumbersInput;
   }
+
+  static async getBonusNumberInput() {
+    const bonusNumberInput =
+      await Console.readLineAsync("보너스 번호를 입력해 주세요.\n");
+    return bonusNumberInput;
+  }
 }
 
 export default IOService;
