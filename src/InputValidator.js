@@ -21,6 +21,10 @@ export function parsePrice(inputPrice) {
 }
 
 export function parseWinNums(inputWinNum) {
+  if (inputWinNum == null || inputWinNum.trim() === "") {
+    throw new Error("[ERROR] " + WIN_NUMS_ERRORS.EMPTY);
+  }
+
   const rawNums = inputWinNum.split(",").map((num) => num.trim());
 
   if (rawNums.length !== 6) {
@@ -44,7 +48,7 @@ export function parseWinNums(inputWinNum) {
   if (new Set(winNums).size !== winNums.length) {
     throw new Error("[ERROR] " + WIN_NUMS_ERRORS.DUPLICATE);
   }
-
+  
   return winNums;
 }
 
