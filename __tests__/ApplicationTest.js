@@ -24,6 +24,12 @@ const getLogSpy = () => {
   return logSpy;
 };
 
+const expectLogsContain = (logSpy, logs) => {
+  logs.forEach((log) => {
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(log));
+  });
+};
+
 const runApp = async (inputs, randoms = []) => {
   mockQuestions(inputs);
   if (randoms.length > 0) {
@@ -33,10 +39,19 @@ const runApp = async (inputs, randoms = []) => {
   await app.run();
 };
 
-const expectLogsContain = (logSpy, logs) => {
-  logs.forEach((log) => {
-    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(log));
-  });
+const runException = async (inputType, invalidInput) => {
+  const RANDOM_NUMBERS_TO_END = [1, 2, 3, 4, 5, 6];
+
+  let inputs;
+  if (inputType === 'purchase') {
+    inputs = [invalidInput, '1000', '1,2,3,4,5,6', '7'];
+  } else if (inputType === 'winning') {
+    inputs = ['1000', invalidInput, '1,2,3,4,5,6', '7'];
+  } else if (inputType === 'bonus') {
+    inputs = ['1000', '1,2,3,4,5,6', invalidInput, '7'];
+  }
+
+  await runApp(inputs, [RANDOM_NUMBERS_TO_END]);
 };
 
 describe('로또 통합 테스트', () => {
@@ -115,26 +130,42 @@ describe('로또 통합 테스트', () => {
     });
   });
 
-  describe('정상 동작 시나리오', () => {
-    test('여러 로또를 구매하고 다양한 등수에 당첨된 결과를 출력한다', async () => {
-      const inputs = ['5000', '1,2,3,4,5,6', '7'];
-      const logs = [
-        '5개를 구매했습니다.',
-        `6개 일치 (${LOTTO_CONFIG.FIRST_PRIZE_AMOUNT.toLocaleString()}원) - 0개`,
-        `5개 일치, 보너스 볼 일치 (${LOTTO_CONFIG.SECOND_PRIZE_AMOUNT.toLocaleString()}원) - 1개`,
-        `5개 일치 (${LOTTO_CONFIG.THIRD_PRIZE_AMOUNT.toLocaleString()}원) - 0개`,
-        `4개 일치 (${LOTTO_CONFIG.FOURTH_PRIZE_AMOUNT.toLocaleString()}원) - 0개`,
-        `3개 일치 (${LOTTO_CONFIG.FIFTH_PRIZE_AMOUNT.toLocaleString()}원) - 2개`,
-      ];
+  describe('여러 로또를 구매하고 다양한 등수에 당첨된 결과를 출력한다', () => {
+    test('기능 테스트', async () => {
       const logSpy = getLogSpy();
 
-      await runApp(inputs, [
-        [1, 2, 3, 4, 6, 7],
-        [1, 2, 3, 8, 9, 10],
-        [1, 2, 3, 11, 12, 13],
-        [14, 15, 16, 17, 18, 19],
-        [20, 21, 22, 23, 24, 25],
+      mockRandoms([
+        [8, 21, 23, 41, 42, 43],
+        [3, 5, 11, 16, 32, 38],
+        [7, 11, 16, 35, 36, 44],
+        [1, 8, 11, 31, 41, 42],
+        [13, 14, 16, 38, 42, 45],
+        [7, 11, 30, 40, 42, 43],
+        [2, 13, 22, 32, 38, 45],
+        [1, 3, 5, 14, 22, 45],
       ]);
+      mockQuestions(['8000', '1,2,3,4,5,6', '7']);
+
+      const app = new App();
+      await app.run();
+
+      const logs = [
+        '8개를 구매했습니다.',
+        '[8, 21, 23, 41, 42, 43]',
+        '[3, 5, 11, 16, 32, 38]',
+        '[7, 11, 16, 35, 36, 44]',
+        '[1, 8, 11, 31, 41, 42]',
+        '[13, 14, 16, 38, 42, 45]',
+        '[7, 11, 30, 40, 42, 43]',
+        '[2, 13, 22, 32, 38, 45]',
+        '[1, 3, 5, 14, 22, 45]',
+        '3개 일치 (5,000원) - 1개',
+        '4개 일치 (50,000원) - 0개',
+        '5개 일치 (1,500,000원) - 0개',
+        '5개 일치, 보너스 볼 일치 (30,000,000원) - 0개',
+        '6개 일치 (2,000,000,000원) - 0개',
+        '총 수익률은 62.5%입니다.',
+      ];
 
       expectLogsContain(logSpy, logs);
     });
@@ -154,12 +185,11 @@ describe('로또 통합 테스트', () => {
           errorMessage: ERROR_MESSAGES.PURCHASE_AMOUNT_INPUT_NOT_NUMERIC,
         },
       ])('구매 금액이 $description 예외가 발생한다', async ({ invalidInput, errorMessage }) => {
-        const inputs = [invalidInput];
         const logSpy = getLogSpy();
 
-        await runApp(inputs, [[1, 2, 3, 4, 5, 6]]);
+        await runException('purchase', invalidInput);
 
-        expectLogsContain(logSpy, [errorMessage]);
+        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(errorMessage));
       });
     });
 
@@ -186,22 +216,33 @@ describe('로또 통합 테스트', () => {
           errorMessage: ERROR_MESSAGES.WINNING_NUMBERS_INPUT_INVALID,
         },
       ])('당첨 번호가 $description 예외가 발생한다', async ({ invalidInput, errorMessage }) => {
-        const inputs = ['1000', invalidInput];
         const logSpy = getLogSpy();
 
-        await runApp(inputs, [[1, 2, 3, 4, 5, 6]]);
+        await runException('winning', invalidInput);
 
-        expectLogsContain(logSpy, [errorMessage]);
+        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(errorMessage));
       });
     });
 
-    test('보너스 번호가 비어있을 때 예외가 발생한다', async () => {
-      const inputs = ['1000', '1,2,3,4,5,6', ''];
-      const logSpy = getLogSpy();
+    describe('보너스 번호 예외 처리', () => {
+      test.each([
+        {
+          description: '비어있을 때',
+          invalidInput: '',
+          errorMessage: ERROR_MESSAGES.BONUS_NUMBER_INPUT_EMPTY,
+        },
+        {
+          description: '숫자가 아닐 때',
+          invalidInput: 'a',
+          errorMessage: ERROR_MESSAGES.BONUS_NUMBER_NOT_NUMERIC,
+        },
+      ])('보너스 번호가 $description 예외가 발생한다', async ({ invalidInput, errorMessage }) => {
+        const logSpy = getLogSpy();
 
-      await runApp(inputs, [[1, 2, 3, 4, 5, 6]]);
+        await runException('bonus', invalidInput);
 
-      expectLogsContain(logSpy, [ERROR_MESSAGES.BONUS_NUMBER_INPUT_EMPTY]);
+        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(errorMessage));
+      });
     });
   });
 });
