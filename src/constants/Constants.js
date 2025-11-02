@@ -3,7 +3,15 @@ export const ERROR = {
 };
 
 export const PROMPT = {
-  PURCHASE_AMOUT: '구입금액을 입력해 주세요.',
-  DRAW_NUMBER: '당첨 번호를 입력해 주세요.',
-  BONUS_NUMBER: '보너스 번호를 입력해 주세요.',
+  PURCHASE_AMOUT: '구입금액을 입력해 주세요.\n',
+  DRAW_NUMBER: '\n당첨 번호를 입력해 주세요.\n',
+  BONUS_NUMBER: '\n보너스 번호를 입력해 주세요.\n',
+};
+
+export const PRINT = {
+  PURCHASE_AMOUT: (count) => `\n${count}개를 구매했습니다.`,
+  PROFIT_RATE: (rate) => `총 수익률은 ${rate}%입니다.`,
+  STATISTICS_TITLE: '\n당첨 통계\n---',
+  RANK_RESULT: (match, prize, count) =>
+    `${match}개 일치 (${prize.toLocaleString()}원) - ${count}개`,
 };
