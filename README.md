@@ -221,6 +221,7 @@
   - winningNumbersInput(당첨 번호 부분)
     - 입력된 부분에 비어 있는 부분이 있는지 여부 판별 : `Validator.validateWinningNumberNotEmpty()`
     - 당첨 번호 정수 여부 판별 : `Validator.validateWinningNumberIsNumber()`
+    - 당첨 번호 개수 여부 판별 : `Validator.validateWinningNumbersCount()`
 - LottoController class
   - calculateLottoCount(사용자 구매 로또 장수) : `LottoController.calculateLottoCount(purchaseInput)` : 입력 금액 토대로 몇 장 구매했는지 반환
   - generateLottoRandomNumbers(로또 한장에 랜덤한 번호값) : `LottoController.generateLottoRandomNumbers()` : 한장에 랜덤한 번호를 반환

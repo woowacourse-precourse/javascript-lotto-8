@@ -54,9 +54,15 @@ export default class Validator {
     return numbers;
   }
 
+  static validateWinningNumbersCount(numbers) {
+    if (numbers.length !== 6)
+      throw new Error("[ERROR] 당첨 번호의 개수가 6개가 아닙니다.");
+  }
+
   static validWinningNumbersInput(winningNumbersInput) {
     const parts = this.validateWinningNumberNotEmpty(winningNumbersInput);
     const numbers = this.validateWinningNumberIsNumber(parts);
+    this.validateWinningNumbersCount(numbers);
     return winningNumbersInput;
   }
 }
