@@ -2,14 +2,16 @@ import { Console } from '@woowacourse/mission-utils';
 
 import EventObserver from '../model/EventObserver.js';
 import LottoTicket from '../model/LottoTicket.js';
-import ResultCalculator from '../service/ResultCalculator.js';
 import TicketFactory from '../model/TicketFactory.js';
+import ResultCalculator from '../service/ResultCalculator.js';
 import { validateAmount, validateBonus, validateLottoNumbers } from '../service/Validator.js';
 import { printBonusNumberGuide, printPurchaseAmountGuide, printResult, printTickets, printWinningNumbersGuide } from '../view/ConsoleView.js';
 
 class LotteryController {
   #tickets;
   #observer;
+  #main;
+  #bonus
 
   constructor({tickets = null, observer = null} = {}) {
     this.#tickets = tickets;
@@ -35,13 +37,19 @@ class LotteryController {
     const main = parts.map(n => Number(n.trim()));
     Console.print('\n');
     validateLottoNumbers(main);
+    this.#main = main;
 
+    return { main };
+  }
+
+  async inputBonusNumber(readLineAsync) {
     printBonusNumberGuide();
     const bonus = Number(await readLineAsync('> '));
     Console.print('\n');
-    validateBonus(bonus, main);
+    validateBonus(bonus, this.#main);
+    this.#bonus = bonus;
 
-    return {main, bonus};
+    return { bonus };
   }
 
   get tickets() {

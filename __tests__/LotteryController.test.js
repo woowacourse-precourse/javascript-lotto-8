@@ -26,13 +26,15 @@ describe('LotteryController (생성자 DI 패턴)', () => {
     expect(controller.tickets.getTickets().length).toBe(3);
   });
 
-  it('당첨 번호, 보너스 정상 입력시 통과', async () => {
-    const mockReadLineAsync = jest.fn()
-                                  .mockResolvedValueOnce('1,2,3,4,5,6')  // main
-                                  .mockResolvedValueOnce('7');  // bonus
+  it('당첨 번호 입력/보너스 입력 정상시 통과', async () => {
+    const mockWinningNumbers = jest.fn().mockResolvedValue('1,2,3,4,5,6');
+    const mockBonusNumber = jest.fn().mockResolvedValue('7');
 
-    await expect(controller.inputWinningNumbers(mockReadLineAsync))
-        .resolves.toEqual({main: [1, 2, 3, 4, 5, 6], bonus: 7});
+    const {main} = await controller.inputWinningNumbers(mockWinningNumbers);
+    expect(main).toEqual([1, 2, 3, 4, 5, 6]);
+
+    const {bonus} = await controller.inputBonusNumber(mockBonusNumber, main);
+    expect(bonus).toBe(7);
   });
 
   it('showResult에서 observer 알림/콜백이 정상 호출된다', () => {
@@ -51,10 +53,8 @@ describe('LotteryController (생성자 DI 패턴)', () => {
         .rejects.toThrow();
     await expect(controller.inputWinningNumbers(async () => '1,2,3'))
         .rejects.toThrow();
-    await expect(
-        controller.inputWinningNumbers(jest.fn()
-                                           .mockResolvedValueOnce('1,2,3,4,5,6')
-                                           .mockResolvedValueOnce('6')))
-        .rejects.toThrow();
+    await expect(controller.inputBonusNumber(async () => '6', [
+      1, 2, 3, 4, 5, 6
+    ])).rejects.toThrow();
   });
 });

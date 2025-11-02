@@ -12,7 +12,8 @@ class App {
 
   async run() {
     await this.purchaseAndIssueLoop();
-    const {main, bonus} = await this.inputWinningNumbersLoop();
+    const { main } = await this.inputWinningNumbersLoop();
+    const { bonus } = await this.inputBonusNumberLoop(main);
     this.#controller.showResult(main, bonus);
   }
 
@@ -31,6 +32,16 @@ class App {
     } catch (e) {
       printError(e.message);
       return await this.inputWinningNumbersLoop();
+    }
+  }
+
+  async inputBonusNumberLoop(main) {
+    try {
+      return await this.#controller.inputBonusNumber(
+          Console.readLineAsync, main);
+    } catch (e) {
+      printError(e.message);
+      return await this.inputBonusNumberLoop(main);
     }
   }
 }
