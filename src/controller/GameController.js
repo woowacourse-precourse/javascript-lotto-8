@@ -16,6 +16,9 @@ class GameController {
   async run() {
     const amount = await this.getPurchaseAmount();
     const lottos = this.issueLottos(amount);
+
+    const drawNumbers = await this.getDrawNumbers();
+    const bonusNumber = await this.getBonusNumber();
   }
 
   async getPurchaseAmount() {
@@ -33,6 +36,26 @@ class GameController {
     this.#output.printLottos(lottos);
 
     return lottos;
+  }
+
+  async getDrawNumbers() {
+    try {
+      const input = await this.#input.readDrawNumbers();
+      //validator 예정
+      return input;
+    } catch (error) {
+      this.#output.printError(error.message);
+    }
+  }
+
+  async getBonusNumber() {
+    try {
+      const input = await this.#input.readBonusNumber();
+      //validator
+      return input;
+    } catch (error) {
+      this.#output.printError(error.message);
+    }
   }
 }
 
