@@ -14,11 +14,16 @@ class App {
 
   async run() {
     try {
+      // 구입 금액
       const purchaseAmount = await this.#getValidPurchaseAmount();
 
+      // 로또 발행
       this.#lottoGame.buyLottos(purchaseAmount);
       const lottos = this.#lottoGame.getLottos();
       OutputView.printIssuedLottos(lottos);
+
+      // 당첨 번호
+      const winningNumbers = await this.#getValidWinningNumbers();
     } catch (err) {
       Console.print(err.message);
     }
@@ -34,6 +39,22 @@ class App {
         const amountInput = await InputView.readPurchaseAmount();
         const validAmount = Validation.validatePurchaseAmount(amountInput);
         return validAmount;
+      } catch (error) {
+        Console.print(error.message);
+      }
+    }
+  }
+
+  /**
+   * 유효한 당첨 번호를 입력받을 때까지 반복합니다.
+   * @returns {Promise<number[]>} 유효성 검사를 통과한 당첨 번호 배열
+   */
+  async #getValidWinningNumbers() {
+    while (true) {
+      try {
+        const numbersInput = await InputView.readWinningNumbers();
+        const validNumbers = Validation.validateWinningNumbers(numbersInput);
+        return validNumbers;
       } catch (error) {
         Console.print(error.message);
       }

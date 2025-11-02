@@ -1,5 +1,6 @@
 export const PROMPTS = Object.freeze({
   purchaseAmount: '구입금액을 입력해 주세요.\n',
+  winningNumbers: '\n당첨 번호를 입력해 주세요.\n',
 });
 
 export const LOTTO_SETTINGS = Object.freeze({
@@ -17,4 +18,9 @@ export const ERROR_MESSAGES = Object.freeze({
   invalidLottoLength: `[ERROR] 로또 번호는 ${LOTTO_SETTINGS.numberCount}개여야 합니다.`,
   duplicateLottoNumbers: '[ERROR] 로또 번호는 중복될 수 없습니다.',
   invalidLottoRange: `[ERROR] 로또 번호는 ${LOTTO_SETTINGS.minNumber}부터 ${LOTTO_SETTINGS.maxNumber} 사이의 숫자여야 합니다.`,
+
+  invalidWinningLength: `[ERROR] 당첨 번호는 ${LOTTO_SETTINGS.numberCount}개여야 합니다.`,
+  invalidWinningNumber: '[ERROR] 당첨 번호는 유효한 숫자여야 합니다.',
+  duplicateWinningNumbers: '[ERROR] 당첨 번호는 중복될 수 없습니다.',
+  invalidWinningRange: `[ERROR] 당첨 번호는 ${LOTTO_SETTINGS.minNumber}부터 ${LOTTO_SETTINGS.maxNumber} 사이의 숫자여야 합니다.`,
 });
