@@ -10,9 +10,26 @@ class Lotto {
     if (numbers.length !== 6) {
       throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
     }
+    const numSet = new Set();
+    for (const number of numbers) {
+      if (number == null || isNaN(number)) {
+        throw new Error("[ERROR] 로또 번호는 비어있을 수 없습니다.");
+      }
+      if (number < 1 || number > 45) {
+        throw new Error("[ERROR] 로또 번호는 1~45 사이여야 합니다.");
+      }
+      if (numSet.has(number)) {
+        throw new Error("[ERROR] 로또 번호에 중복된 숫자가 있습니다.");
+      }
+
+      numSet.add(number);
+    }
   }
 
   // TODO: 추가 기능 구현
+  getNumbers() {
+    return this.#numbers;
+  }
 }
 
 export default Lotto;

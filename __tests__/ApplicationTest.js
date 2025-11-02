@@ -1,6 +1,47 @@
 import App from "../src/App.js";
 import { MissionUtils } from "@woowacourse/mission-utils";
 
+test("입력 금액이 1000원이 아닌경우", async () => {
+  const app = new App();
+  mockQuestions(["1500"]);
+
+  await expect(app.run()).rejects.toThrow("[ERROR]");
+});
+
+describe("getLottoCount 단위 테스트", () => {
+  test("입력 금액이 5000원일 경우 5개를 반환한다.", () => {
+    const app = new App();
+    const result = app.getLottoCount(5000);
+    expect(result).toBe(5);
+  });
+
+  test("입력 금액이 3000원일 경우 3개를 반환한다.", () => {
+    const app = new App();
+    const result = app.getLottoCount(3000);
+    expect(result).toBe(3);
+  });
+});
+
+describe("getLotto 함수 테스트", () => {
+  test("로또 2개 생성 시 각각의 번호 배열이 반환된다.", () => {
+    const app = new App();
+
+    MissionUtils.Random.pickUniqueNumbersInRange = jest
+      .fn()
+      .mockReturnValueOnce([1, 2, 3, 4, 5, 6])
+      .mockReturnValueOnce([7, 8, 9, 10, 11, 12]);
+
+    const result = app.getLotto(2);
+
+    const expected = [
+      [1, 2, 3, 4, 5, 6],
+      [7, 8, 9, 10, 11, 12],
+    ];
+
+    expect(result).toEqual(expected);
+  });
+});
+
 const mockQuestions = (inputs) => {
   MissionUtils.Console.readLineAsync = jest.fn();
 
