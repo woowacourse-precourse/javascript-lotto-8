@@ -1,9 +1,19 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
 
 class Output {
-  static async printLottos(lottos) {
+  static printLottos(lottos) {
     MissionUtils.Console.print(`\n${lottos.length}개를 구매했습니다.`);
     MissionUtils.Console.print(`${lottos.join('\n')}`);
+  }
+
+  static printSummary(summary) {
+    MissionUtils.Console.print('\n당첨 통계\n');
+    MissionUtils.Console.print('\n---\n');
+    MissionUtils.Console.print(summary.join('\n'));
+  }
+
+  static printProfit(profit) {
+    MissionUtils.Console.print(`총 수익률은 ${profit}%입니다.`);
   }
 }
 
