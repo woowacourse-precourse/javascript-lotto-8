@@ -1,3 +1,5 @@
+import { Random } from "@woowacourse/mission-utils";
+
 class Lotto {
   #numbers;
 
@@ -12,7 +14,7 @@ class Lotto {
     }
   }
 
-  // TODO: 추가 기능 구현
+  // 조건 처리 1 - 로또 번호 발생
 }
 
 export default Lotto;
