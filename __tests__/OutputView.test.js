@@ -1,11 +1,5 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
-
-const mockRandoms = (numbers) => {
-  MissionUtils.Random.pickUniqueNumbersInRange = jest.fn();
-  numbers.reduce((acc, number) => {
-    return acc.mockReturnValueOnce(number);
-  }, MissionUtils.Random.pickUniqueNumbersInRange);
-};
+import OutputView from '../src/OutputView';
 
 const getLogSpy = () => {
   const logSpy = jest.spyOn(MissionUtils.Console, "print");
@@ -59,11 +53,11 @@ describe('출력 테스트', () => {
             '총 수익률은 62.5%입니다.',
         ];
         const result = {
-            '3': 1,
-            '4': 0,
-            '5': 0,
-            '5-1': 0,
-            '6': 0,
+            '3개 일치': 1,
+            '4개 일치': 0,
+            '5개 일치': 0,
+            '5개 일치, 보너스 볼 일치': 0,
+            '6개 일치': 0,
         };
         const percent = 62.5;
         OutputView.printResult(result, percent);
