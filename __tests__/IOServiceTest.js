@@ -91,4 +91,40 @@ describe("IOService 클래스 테스트", () => {
       expect(result).toBe("8");
     });
   });
+
+  describe("displayWinningResult 메서드 테스트", () => {
+    test("당첨 통계와 각 등수별 당첨 개수를 출력한다.", () => {
+      const winningResult = {
+        3: 5,
+        4: 2,
+        5: 1,
+        "5+bonus": 0,
+        6: 0,
+      };
+
+      IOService.displayWinningResult(winningResult);
+
+      expect(Console.print).toHaveBeenNthCalledWith(1, "\n당첨 통계\n---");
+      expect(Console.print).toHaveBeenNthCalledWith(
+        2,
+        "3개 일치 (5,000원) - 5개",
+      );
+      expect(Console.print).toHaveBeenNthCalledWith(
+        3,
+        "4개 일치 (50,000원) - 2개",
+      );
+      expect(Console.print).toHaveBeenNthCalledWith(
+        4,
+        "5개 일치 (1,500,000원) - 1개",
+      );
+      expect(Console.print).toHaveBeenNthCalledWith(
+        5,
+        "5개 일치, 보너스 볼 일치 (30,000,000원) - 0개",
+      );
+      expect(Console.print).toHaveBeenNthCalledWith(
+        6,
+        "6개 일치 (2,000,000,000원) - 0개",
+      );
+    });
+  });
 });
