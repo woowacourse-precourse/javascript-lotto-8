@@ -6,8 +6,6 @@ export const RANK = {
     FIFTH:  { match: 3, prize: 5000,         label: "3개 일치 (5,000원)" },
 };
 
-export const PRICE = 1000;
-
 export const RANGE = {
     MIN: 1,
     MAX: 45,

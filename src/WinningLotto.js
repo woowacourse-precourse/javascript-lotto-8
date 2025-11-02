@@ -6,22 +6,16 @@ class WinningLotto {
         this.bonusNumber = bonusNumber;
     }
 
-    getWinningNumbers() {
-        return this.winningNumbers;
-    }
-
-    getBonusNumber() {
-        return this.bonusNumber;
-    }
-
     compare(lotto) {
-        const lottoNumbers = lotto.getNumbers();
-        const matchCount = lottoNumbers.filter((num) =>
-            this.winningNumbers.includes(num)
-        ).length;
+        const matchCount = lotto
+            .getNumbers()
+            .filter((num) => this.winningNumbers.includes(num)).length;
 
-        const hasBonus = lottoNumbers.includes(this.bonusNumber);
+        const hasBonus = lotto.getNumbers().includes(this.bonusNumber);
+        return this.#findRank(matchCount, hasBonus);
+    }
 
+    #findRank(matchCount, hasBonus) {
         if (matchCount === RANK.FIRST.match) return RANK.FIRST;
         if (matchCount === RANK.SECOND.match && hasBonus) return RANK.SECOND;
         if (matchCount === RANK.THIRD.match && !hasBonus) return RANK.THIRD;

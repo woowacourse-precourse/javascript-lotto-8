@@ -5,23 +5,16 @@ class Result {
         this.lottos = lottos;
         this.winningLotto = winningLotto;
         this.purchaseAmount = purchaseAmount;
-        this.results = this.calculateResults();
+        this.results = this.#calculateResults();
     }
 
-    calculateResults() {
-        const result = {
-            [RANK.FIRST.label]: 0,
-            [RANK.SECOND.label]: 0,
-            [RANK.THIRD.label]: 0,
-            [RANK.FOURTH.label]: 0,
-            [RANK.FIFTH.label]: 0,
-        };
-
+    #calculateResults() {
+        const result = Object.fromEntries(Object.values(RANK).map((r) => [r.label, 0]));
         this.lottos.forEach((lotto) => {
             const rank = this.winningLotto.compare(lotto);
-            if (rank) result[rank.label] += 1;
+            if (!rank) return;
+            result[rank.label] += 1;
         });
-
         return result;
     }
 
@@ -33,8 +26,8 @@ class Result {
     }
 
     getProfitRate() {
-        const earnings = this.getEarnings();
-        return ((earnings / this.purchaseAmount) * 100).toFixed(1);
+        const rate = (this.getEarnings() / this.purchaseAmount) * 100;
+        return rate.toFixed(1);
     }
 
     getResults() {
