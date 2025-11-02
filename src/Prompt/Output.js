@@ -9,6 +9,12 @@ class OutputPrompt {
     printLotto(lottoArray) {
         Console.print(lottoArray);
     }
+
+    printWinningHistory(history) {
+        for(let i = 0; i < 5; i++) {
+            Console.print(`${MESSAGE.WINNING_HISTORY[i]} - ${history[i]}개`);
+        }
+    }
 }
 
 export default OutputPrompt;
