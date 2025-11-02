@@ -15,6 +15,15 @@ class Parser {
     });
     return result;
   }
+
+  static parseBonusNumber(input) {
+    const result = parseInt(input, 10);
+    if (Number.isNaN(result))
+      throw new Error("[ERROR] 보너스 번호는 숫자형 문자열이어야 합니다.");
+    if (result < 1 || result > 45)
+      throw new Error("[ERROR] 보너스 번호는 1~45 범위 내의 숫자여야 합니다.");
+    return result;
+  }
 }
 
 export default Parser;
