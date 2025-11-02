@@ -1,12 +1,12 @@
 import InputParser from '../../../src/utils/InputParser';
 
-describe('InputParser클래스 parseAmount', () => {
+describe('InputParser클래스 parseNumber', () => {
   test('입력값을 숫자로 변환해야 한다.', () => {
     // given
     const input = '  5  ';
 
     // when
-    const result = InputParser.parseAmount(input);
+    const result = InputParser.parseNumber(input);
 
     // then
     expect(result).toEqual(5);
@@ -17,7 +17,7 @@ describe('InputParser클래스 parseAmount', () => {
     const input = '  A ';
 
     // when & then
-    expect(() => InputParser.parseAmount(input)).not.toThrow();
+    expect(() => InputParser.parseNumber(input)).not.toThrow();
   });
 
   test('입력값이 숫자가 아니면 NaN을 반환한다.', () => {
@@ -25,7 +25,7 @@ describe('InputParser클래스 parseAmount', () => {
     const input = 'A';
 
     // when
-    const result = InputParser.parseAmount(input);
+    const result = InputParser.parseNumber(input);
 
     // then
     expect(result).toBeNaN();
@@ -36,7 +36,7 @@ describe('InputParser클래스 parseAmount', () => {
     const input = '   ';
 
     // when
-    const result = InputParser.parseAmount(input);
+    const result = InputParser.parseNumber(input);
 
     // then
     expect(result).toBeNaN();
@@ -47,7 +47,7 @@ describe('InputParser클래스 parseAmount', () => {
     const input = '-1000';
 
     // when
-    const result = InputParser.parseAmount(input);
+    const result = InputParser.parseNumber(input);
 
     // then
     expect(result).toEqual(-1000);

@@ -3,7 +3,7 @@ class InputParser {
     return input.trim();
   }
 
-  static parseAmount(input) {
+  static parseNumber(input) {
     const trimmedInput = this.sanitize(input);
 
     // Number('') => 0
@@ -17,11 +17,12 @@ class InputParser {
   static parseNumbers(input) {
     const trimmedInput = this.sanitize(input);
 
-    if (trimmedInput === '') {
-      return [];
-    }
-
-    return trimmedInput.split(',').map((item) => Number(item.trim()));
+    return trimmedInput.split(',').map((item) => {
+      if (item === '') {
+        return NaN;
+      }
+      return Number(item.trim());
+    });
   }
 }
 

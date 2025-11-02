@@ -28,6 +28,6 @@ describe('InputParser 클래스 - parseNumbers', () => {
   test('빈 문자열이 입력되면 빈 배열을 반환해야 한다.', () => {
     const input = '';
     const result = InputParser.parseNumbers(input);
-    expect(result).toEqual([]);
+    expect(result).toEqual([NaN]);
   });
 });
