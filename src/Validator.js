@@ -9,9 +9,15 @@ export default class Validator {
       throw new Error("[ERROR] 구매 금액이 숫자가 아닙니다.");
   }
 
+  static validateIsInteger(purchaseInput) {
+    if (!Number.isInteger(Number(purchaseInput)))
+      throw new Error("[ERROR] 구매 금액이 정수가 아닙니다.");
+  }
+
   static validPurchaseInput(purchaseInput) {
     this.validateNotEmpty(purchaseInput);
     this.validateIsNumber(purchaseInput);
+    this.validateIsInteger(purchaseInput);
 
     return purchaseInput;
   }
