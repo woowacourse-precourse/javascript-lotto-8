@@ -4,11 +4,19 @@ import { parseBonusNum, parsePrice, parseWinNums } from "./InputValidator.js";
 
 class App {
   async run() {
-    let inputPrice = await MissionUtils.Console.readLineAsync(
-      "구입금액을 입력해 주세요. \n"
-    );
+    let lottoPrice;
+    while (true) {
+      try {
+        const inputPrice = await MissionUtils.Console.readLineAsync(
+          "구입금액을 입력해 주세요. \n"
+        );
+        lottoPrice = parsePrice(inputPrice);
+        break;
+      } catch (error) {
+        MissionUtils.Console.print(error.message);
+      }
+    }
 
-    const lottoPrice = parsePrice(inputPrice);
     const lottoCount = lottoPrice / 1000;
     const lottos = [];
 
@@ -27,15 +35,31 @@ class App {
       MissionUtils.Console.print(formattedNumbers);
     }
 
-    let inputWinNum = await MissionUtils.Console.readLineAsync(
-      "\n당첨 번호를 입력해 주세요. \n"
-    );
-    const winNums = parseWinNums(inputWinNum);
+    let winNums;
+    while (true) {
+      try {
+        const inputWinNum = await MissionUtils.Console.readLineAsync(
+          "\n당첨 번호를 입력해 주세요. \n"
+        );
+        winNums = parseWinNums(inputWinNum);
+        break;
+      } catch (error) {
+        MissionUtils.Console.print(error.message);
+      }
+    }
 
-    let inputBonus = await MissionUtils.Console.readLineAsync(
-      "\n보너스 번호를 입력해 주세요. \n"
-    );
-    const bonusNumber = parseBonusNum(inputBonus, winNums);
+    let bonusNumber;
+    while (true) {
+      try {
+        const inputBonus = await MissionUtils.Console.readLineAsync(
+          "\n보너스 번호를 입력해 주세요. \n"
+        );
+        bonusNumber = parseBonusNum(inputBonus, winNums);
+        break;
+      } catch (error) {
+        MissionUtils.Console.print(error.message);
+      }
+    }
 
     const winStandard = [
       { match: 3, bonus: false, prize: 5000, count: 0 },
