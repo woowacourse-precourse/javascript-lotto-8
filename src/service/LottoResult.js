@@ -1,12 +1,12 @@
-export function CompareVaules(
+export function CompareValues(
   generateLotto,
   winningNumber
 ) {
   const winningArrays = generateLotto.map((lotto, idx) => {
-    const compareVaules = lotto.filter((num) =>
+    const CompareValues = lotto.filter((num) =>
       winningNumber.includes(num)
     );
-    return compareVaules;
+    return CompareValues;
   });
   return winningArrays;
 }

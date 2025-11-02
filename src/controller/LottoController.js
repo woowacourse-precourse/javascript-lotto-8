@@ -1,3 +1,5 @@
+import { Console } from "@woowacourse/mission-utils";
+
 import { LottoGenerator } from "../service/LottoGenerator.js";
 import { PurchaseCalculator } from "../service/PurchaseCalculator.js";
 import { totalRanks } from "../service/Rank.js";
@@ -5,16 +7,14 @@ import { totalRanks } from "../service/Rank.js";
 import {
   CheckBonusResult,
   CompareCount,
-  CompareVaules,
+  CompareValues,
 } from "../service/LottoResult.js";
 
 import {
   InputAmountValue,
   InputBonusValue,
   InputWinningValue,
-  SplitWinningValue,
 } from "../view/InputView.js";
-
 import {
   OutputLottoNumber,
   OutputLottoValue,
@@ -25,30 +25,44 @@ import {
 import { calculateTotalPrize } from "../service/PrizeCalculate.js";
 import { ProfitCalculator } from "../service/ProfitCalculator.js";
 
+import {
+  parseAmount,
+  validateAmount,
+  parseWinningInput,
+  parseBonusInput,
+  validateNumbersArray,
+  validateBonus,
+} from "../validate/Validator.js";
+import Winning from "../model/Winning.js";
+
 class LottoController {
   async run() {
-    const amountValue = await InputAmountValue();
+    const amount = await this.#askAmount();
 
-    const lottoCount = PurchaseCalculator(amountValue);
-    OutputLottoNumber(lottoCount);
-
+    const lottoCount = PurchaseCalculator(amount);
+    await OutputLottoNumber(lottoCount);
     const generateLotto = LottoGenerator(lottoCount);
-    OutputLottoValue(lottoCount, generateLotto);
+    await OutputLottoValue(lottoCount, generateLotto);
 
-    const winningInput = await InputWinningValue();
-    const bounusNumber = await InputBonusValue();
-    const winningNumber = await SplitWinningValue(
-      winningInput
+    const winningNumbers = await this.#askWinningNumbers();
+
+    const bonusNumber = await this.#askBonus(
+      winningNumbers
     );
 
-    const winningArrays = CompareVaules(
+    const winning = new Winning(
+      winningNumbers,
+      bonusNumber
+    );
+
+    const winningArrays = CompareValues(
       generateLotto,
-      winningNumber
+      winning.getNumbers()
     );
     const winningCounts = CompareCount(winningArrays);
     const bonusResult = CheckBonusResult(
       generateLotto,
-      bounusNumber
+      winning.getBonus()
     );
 
     const totalRank = totalRanks(
@@ -56,13 +70,49 @@ class LottoController {
       bonusResult
     );
     const totalPrize = calculateTotalPrize(totalRank);
-    const profitRate = ProfitCalculator(
-      totalPrize,
-      amountValue
-    );
+    const profitRate = ProfitCalculator(totalPrize, amount);
 
-    OutputStatistics(totalRank);
-    OutputProfit(profitRate);
+    await OutputStatistics(totalRank);
+    await OutputProfit(profitRate);
+  }
+
+  async #askAmount() {
+    while (true) {
+      try {
+        const raw = await InputAmountValue();
+        const parsed = parseAmount(raw);
+        validateAmount(parsed);
+        return parsed;
+      } catch (e) {
+        Console.print(e.message);
+      }
+    }
+  }
+
+  async #askWinningNumbers() {
+    while (true) {
+      try {
+        const winRaw = await InputWinningValue();
+        const wins = parseWinningInput(winRaw);
+        validateNumbersArray(wins, "당첨 번호");
+        return wins;
+      } catch (e) {
+        Console.print(e.message);
+      }
+    }
+  }
+
+  async #askBonus(winningNumbers) {
+    while (true) {
+      try {
+        const bonusRaw = await InputBonusValue();
+        const bonus = parseBonusInput(bonusRaw);
+        validateBonus(bonus, winningNumbers);
+        return bonus;
+      } catch (e) {
+        Console.print(e.message);
+      }
+    }
   }
 }
 
