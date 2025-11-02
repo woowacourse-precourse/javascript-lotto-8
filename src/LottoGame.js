@@ -1,6 +1,6 @@
 import { Random } from '@woowacourse/mission-utils';
 
-import { LOTTO_SETTINGS } from './Constants.js';
+import { LOTTO_SETTINGS, RANK_KEYS, WINNING_PRIZES } from './Constants.js';
 import Lotto from './Lotto.js';
 
 class LottoGame {
@@ -87,6 +87,52 @@ class LottoGame {
     if (matchCount === 3) return 'FIFTH';
 
     return 'NONE';
+  }
+
+  /**
+   * 구매한 모든 로또의 당첨 통계를 계산합니다.
+   * @returns {object} - 등수별 당첨 횟수 객체 (예: { FIFTH: 1, ... })
+   */
+  calculateStatistics() {
+    const statistics = {};
+    RANK_KEYS.forEach((key) => {
+      statistics[key] = 0;
+    });
+    statistics['NONE'] = 0;
+
+    // 구매한 모든 로또를 순회하며 등수 판별 및 횟수 증가
+    this.#lottos.forEach((lotto) => {
+      const rank = this._getRank(lotto);
+      statistics[rank] += 1;
+    });
+
+    return statistics;
+  }
+
+  /**
+   * 당첨 통계와 구입 금액을 바탕으로 총 수익률을 계산합니다.
+   * @param {object} statistics - 당첨 통계 객체
+   * @param {number} purchaseAmount - 총 구입 금액
+   * @returns {number} - 소수점 둘째 자리에서 반올림된 수익률 (숫자)
+   */
+  calculateProfitRate(statistics, purchaseAmount) {
+    // 총 당첨금 계산
+    let totalWinnings = 0;
+    RANK_KEYS.forEach((rank) => {
+      const count = statistics[rank];
+      const prize = WINNING_PRIZES[rank];
+      totalWinnings += count * prize;
+    });
+
+    if (totalWinnings === 0) {
+      return 0; // 0으로 나누는 것을 방지 (수익률 0%)
+    }
+
+    // 수익률 계산 (백분율)
+    const profitRate = (totalWinnings / purchaseAmount) * 100;
+
+    // 소수점 둘째 자리에서 반올림
+    return Math.round(profitRate * 10) / 10;
   }
 }
 

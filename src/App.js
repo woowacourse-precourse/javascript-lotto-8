@@ -28,6 +28,10 @@ class App {
       // 보너스 번호 입력
       const bonusNumber = await this.#getValidBonusNumber(winningNumbers);
       this.#lottoGame.setBonusNumber(bonusNumber);
+
+      // 통계 및 수익률 계산
+      const statistics = this.#lottoGame.calculateStatistics();
+      const profitRate = this.#lottoGame.calculateProfitRate(statistics, purchaseAmount);
     } catch (err) {
       Console.print(err.message);
     }
