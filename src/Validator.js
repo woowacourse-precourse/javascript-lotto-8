@@ -59,6 +59,11 @@ export default class Validator {
       throw new Error("[ERROR] 당첨 번호의 개수가 6개가 아닙니다.");
   }
 
+  static validateWinningNumbersRange(numbers) {
+    if (numbers.some((number) => number < 1 || number > 45))
+      throw new Error("[ERROR] 당첨 번호의 범위가 잘못되었습니다.");
+  }
+
   static validWinningNumbersInput(winningNumbersInput) {
     const parts = this.validateWinningNumberNotEmpty(winningNumbersInput);
     const numbers = this.validateWinningNumberIsNumber(parts);
