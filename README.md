@@ -216,6 +216,7 @@
     - 숫자 여부 판별 : `Validator.validateIsNumber()`
     - 정수 여부 판별 : `Validator.validateIsInteger()`
     - 양수 여부 판별 : `Validator.validatePositive()`
+    - 1000원 단위 여부 판별 : `Validator.validateThousandUnit()`
 
 ## 테스트 사항
 

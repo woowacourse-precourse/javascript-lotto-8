@@ -19,11 +19,17 @@ export default class Validator {
       throw new Error("[ERROR] 구매 금액이 양수가 아닙니다.");
   }
 
+  static validateThousandUnit(purchaseInput) {
+    if (Number(purchaseInput) % 1000 !== 0)
+      throw new Error("[ERROR] 구매 금액을 1000원 단위로 입력해주세요.");
+  }
+
   static validPurchaseInput(purchaseInput) {
     this.validateNotEmpty(purchaseInput);
     this.validateIsNumber(purchaseInput);
     this.validateIsInteger(purchaseInput);
     this.validatePositive(purchaseInput);
+    this.validateThousandUnit(purchaseInput);
 
     return purchaseInput;
   }
