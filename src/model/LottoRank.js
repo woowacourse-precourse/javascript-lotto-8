@@ -32,6 +32,14 @@ class LottoRank {
       LottoRank.#RANKS.find((rank) => rank.matchCount === matchCount) || null
     );
   }
+
+  static createEmptySummary() {
+    return this.#RANKS.map(({ label, reward }) => ({
+      label,
+      reward,
+      count: 0,
+    }));
+  }
 }
 
 export default LottoRank;
