@@ -13,6 +13,18 @@ class RewardService {
     this.#summary = this.#initSummary(lottos);
   }
 
+  getSummary() {
+    return this.#summary;
+  }
+
+  getProfit(totalAmount) {
+    const totalReward = this.#summary.reduce(
+      (acc, rank) => acc + rank.reward * rank.count,
+      0
+    );
+    return ((totalReward / totalAmount) * 100).toFixed(1);
+  }
+
   // 등수별 통계 반환
   #initSummary(lottos) {
     const summary = LottoRank.createEmptySummary();
