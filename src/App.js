@@ -1,12 +1,24 @@
 import { Console } from '@woowacourse/mission-utils';
 
 import InputView from './InputView.js';
+import OutputView from './OutputView.js';
 import Validation from './Validation.js';
+import LottoGame from './LottoGame.js';
 
 class App {
+  #lottoGame;
+
+  constructor() {
+    this.#lottoGame = new LottoGame();
+  }
+
   async run() {
     try {
       const purchaseAmount = await this.#getValidPurchaseAmount();
+
+      this.#lottoGame.buyLottos(purchaseAmount);
+      const lottos = this.#lottoGame.getLottos();
+      OutputView.printIssuedLottos(lottos);
     } catch (err) {
       Console.print(err.message);
     }
