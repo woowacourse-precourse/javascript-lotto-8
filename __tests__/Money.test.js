@@ -1,5 +1,5 @@
 import Money from '../src/model/Money.js';
-import { LOTTO } from '../src/constant/index.js';
+import { ERROR_MESSAGE, LOTTO } from '../src/constant/index.js';
 
 describe('Money 클래스 테스트', () => {
   describe('기능 테스트', () => {
@@ -21,18 +21,24 @@ describe('Money 클래스 테스트', () => {
 
   describe('예외 테스트', () => {
     test('금액이 0이거나 음수면 예외가 발생한다.', () => {
-      expect(() => Money.of('0')).toThrow('[ERROR]');
-      expect(() => Money.of(-1000)).toThrow('[ERROR]');
+      const msg = ERROR_MESSAGE.INVALID_NUMBER_TYPE;
+
+      expect(() => Money.of('0')).toThrow(msg);
+      expect(() => Money.of(-1000)).toThrow(msg);
     });
 
     test('금액이 정수가 아니면 예외가 발생한다.', () => {
-      expect(() => Money.of(1000.5)).toThrow('[ERROR]');
-      expect(() => Money.of('500.3')).toThrow('[ERROR]');
+      const msg = ERROR_MESSAGE.INVALID_NUMBER_TYPE;
+
+      expect(() => Money.of(1000.5)).toThrow(msg);
+      expect(() => Money.of('500.3')).toThrow(msg);
     });
 
     test('로또 가격(1000원)으로 나누어 떨어지지 않으면 예외가 발생한다.', () => {
-      expect(() => Money.of(2500)).toThrow('[ERROR]');
-      expect(() => Money.of(999)).toThrow('[ERROR]');
+      const msg = ERROR_MESSAGE.NOT_DIVISIBLE_PRICE;
+
+      expect(() => Money.of(2500)).toThrow(msg);
+      expect(() => Money.of(999)).toThrow(msg);
     });
   });
 });

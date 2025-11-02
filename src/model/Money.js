@@ -1,4 +1,4 @@
-import { LOTTO } from '../constant/index.js';
+import { ERROR_MESSAGE, LOTTO } from '../constant/index.js';
 import { isDivided, isPositiveInteger } from '../utils/validate.js';
 
 class Money {
@@ -19,8 +19,10 @@ class Money {
   }
 
   static #validateAmount(amount) {
-    if (!isPositiveInteger(amount)) throw new Error('[ERROR]');
-    if (!isDivided(amount, LOTTO.PRICE)) throw new Error('[ERROR]');
+    if (!isPositiveInteger(amount))
+      throw new Error(ERROR_MESSAGE.INVALID_NUMBER_TYPE);
+    if (!isDivided(amount, LOTTO.PRICE))
+      throw new Error(ERROR_MESSAGE.NOT_DIVISIBLE_PRICE);
   }
 
   countOf() {

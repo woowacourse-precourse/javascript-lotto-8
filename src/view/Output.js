@@ -1,4 +1,5 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
+import { ERROR_MESSAGE } from '../constant/index.js';
 
 class Output {
   static printLottos(lottos) {
@@ -7,8 +8,7 @@ class Output {
   }
 
   static printSummary(summary) {
-    MissionUtils.Console.print('\n당첨 통계\n');
-    MissionUtils.Console.print('\n---\n');
+    MissionUtils.Console.print('\n당첨 통계\n---');
     MissionUtils.Console.print(summary.join('\n'));
   }
 
@@ -17,7 +17,7 @@ class Output {
   }
 
   static printError(message) {
-    MissionUtils.Console.print(`[ERROR] ${message}`);
+    MissionUtils.Console.print(`${ERROR_MESSAGE.PREFIX} ${message}`);
   }
 }
 

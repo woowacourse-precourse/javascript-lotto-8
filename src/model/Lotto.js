@@ -1,3 +1,4 @@
+import { ERROR_MESSAGE } from '../constant/index.js';
 import {
   isDuplicate,
   isEveryInRange,
@@ -30,8 +31,9 @@ export default class Lotto {
   }
 
   static #validateLottoNumber(numbers) {
-    if (!isValidLottoLength(numbers)) throw new Error('[ERROR]');
-    if (!isEveryInRange(numbers)) throw new Error('[ERROR]');
-    if (isDuplicate(numbers)) throw new Error('[ERROR]');
+    if (!isValidLottoLength(numbers))
+      throw new Error(ERROR_MESSAGE.INVALID_LOTTO_LENGTH);
+    if (!isEveryInRange(numbers)) throw new Error(ERROR_MESSAGE.OUT_OF_RANGE);
+    if (isDuplicate(numbers)) throw new Error(ERROR_MESSAGE.DUPLICATE_NUMBER);
   }
 }

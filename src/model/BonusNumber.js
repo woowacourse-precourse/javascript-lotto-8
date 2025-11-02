@@ -1,3 +1,4 @@
+import { ERROR_MESSAGE } from '../constant/index.js';
 import { isInRange, isPositiveInteger } from '../utils/validate.js';
 
 class BonusNumber {
@@ -19,9 +20,11 @@ class BonusNumber {
   }
 
   static #validate(number, WinningNumbers) {
-    if (!isPositiveInteger(number)) throw new Error('[ERROR]');
-    if (!isInRange(number)) throw new Error('[ERROR]');
-    if (WinningNumbers.has(number)) throw new Error('[ERROR]');
+    if (!isPositiveInteger(number))
+      throw new Error(ERROR_MESSAGE.INVALID_NUMBER_TYPE);
+    if (!isInRange(number)) throw new Error(ERROR_MESSAGE.OUT_OF_RANGE);
+    if (WinningNumbers.has(number))
+      throw new Error(ERROR_MESSAGE.DUPLICATE_WITH_WINNING_NUMBER);
   }
 
   isIncludeLotto(lotto) {

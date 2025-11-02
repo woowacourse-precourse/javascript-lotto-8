@@ -1,5 +1,6 @@
 import WinningNumbers from '../src/model/WinningNumbers.js';
 import Lotto from '../src/model/Lotto.js';
+import { ERROR_MESSAGE } from '../src/constant/index.js';
 
 describe('WinningNumbers 클래스 테스트', () => {
   describe('기능 테스트', () => {
@@ -23,26 +24,36 @@ describe('WinningNumbers 클래스 테스트', () => {
 
   describe('예외 테스트', () => {
     test('당첨 번호의 개수가 6개가 아니면 예외가 발생한다.', () => {
-      expect(() => WinningNumbers.of('1,2,3,4,5')).toThrow('[ERROR]');
-      expect(() => WinningNumbers.of('1,2,3,4,5,6,7')).toThrow('[ERROR]');
+      const msg = ERROR_MESSAGE.INVALID_LOTTO_LENGTH;
+
+      expect(() => WinningNumbers.of('1,2,3,4,5')).toThrow(msg);
+      expect(() => WinningNumbers.of('1,2,3,4,5,6,7')).toThrow(msg);
     });
 
     test('양의 정수가 아닌 번호가 있으면 예외가 발생한다.', () => {
-      expect(() => WinningNumbers.of('1,2,3,4,5,0')).toThrow('[ERROR]');
-      expect(() => WinningNumbers.of('-1,2,3,4,5,6')).toThrow('[ERROR]');
-      expect(() => WinningNumbers.of('1,2,3.5,4,5,6')).toThrow('[ERROR]');
+      const msg = ERROR_MESSAGE.INVALID_NUMBER_TYPE;
+
+      expect(() => WinningNumbers.of('1,2,3,4,5,0')).toThrow(msg);
+      expect(() => WinningNumbers.of('-1,2,3,4,5,6')).toThrow(msg);
+      expect(() => WinningNumbers.of('1,2,3.5,4,5,6')).toThrow(msg);
     });
 
     test('번호가 1~45 범위를 벗어나면 예외가 발생한다.', () => {
-      expect(() => WinningNumbers.of('1,2,3,4,5,46')).toThrow('[ERROR]');
+      const msg = ERROR_MESSAGE.OUT_OF_RANGE;
+
+      expect(() => WinningNumbers.of('1,2,3,4,5,46')).toThrow(msg);
     });
 
     test('숫자가 아닌 값이 포함되어 있으면 예외가 발생한다.', () => {
-      expect(() => WinningNumbers.of('1,2,3,4,5,a')).toThrow('[ERROR]');
+      const msg = ERROR_MESSAGE.INVALID_NUMBER_TYPE;
+
+      expect(() => WinningNumbers.of('1,2,3,4,5,a')).toThrow(msg);
     });
 
     test('중복되는 값이 있다면 예외가 발생한다.', () => {
-      expect(() => WinningNumbers.of('1,2,3,4,5,5')).toThrow('[ERROR]');
+      const msg = ERROR_MESSAGE.DUPLICATE_NUMBER;
+
+      expect(() => WinningNumbers.of('1,2,3,4,5,5')).toThrow(msg);
     });
   });
 });
