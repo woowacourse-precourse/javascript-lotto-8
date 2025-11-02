@@ -25,7 +25,7 @@ export default class Validator {
   }
 
   static validateMinimum(purchaseInput) {
-    if (Number(purchaseInput) <= 1000)
+    if (Number(purchaseInput) < 1000)
       throw new Error("[ERROR] 로또를 한장도 살 수 없습니다.");
   }
 
@@ -64,10 +64,18 @@ export default class Validator {
       throw new Error("[ERROR] 당첨 번호의 범위가 잘못되었습니다.");
   }
 
+  static validateWinningNumbersNoDuplicate(numbers) {
+    if (new Set(numbers).size !== numbers.length)
+      throw new Error("[ERROR] 당첨 번호가 중복되어있습니다.");
+  }
+
   static validWinningNumbersInput(winningNumbersInput) {
     const parts = this.validateWinningNumberNotEmpty(winningNumbersInput);
     const numbers = this.validateWinningNumberIsNumber(parts);
     this.validateWinningNumbersCount(numbers);
-    return winningNumbersInput;
+    this.validateWinningNumbersRange(numbers);
+    this.validateWinningNumbersNoDuplicate(numbers);
+
+    return numbers;
   }
 }
