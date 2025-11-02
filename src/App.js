@@ -1,13 +1,19 @@
 import { Console } from '@woowacourse/mission-utils';
 import PurchaseAmount from './domain/PurchaseAmount.js';
-import MESSAGE from './constants/message.js';
+import LottoGenerator from './utils/LottoGenerator.js';
+import { MESSAGE } from './constants/message.js';
 
 class App {
-  // App.js
   async run() {
     const input = await Console.readLineAsync(MESSAGE.INPUT_PURCHASE_AMOUNT);
     const purchaseAmount = new PurchaseAmount(input);
+
+    const lottos = LottoGenerator.generate(purchaseAmount.getLottoCount());
+
     Console.print(MESSAGE.PURCHASE_RESULT(purchaseAmount.getLottoCount()));
+    lottos.forEach((lotto) =>
+      Console.print(`[${lotto.getNumbers().join(', ')}]`),
+    );
   }
 }
 
