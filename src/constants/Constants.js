@@ -4,6 +4,9 @@ export const ERROR = {
   NOT_A_NUMBER: '[ERROR] 입력값이 숫자가 아닙니다.',
   NEGATIVE_NUMBER: '[ERROR] 양수를 입력해 주세요.',
   INVALID_UNIT: '[ERROR] 금액은 1000단위로 입력 가능합니다.',
+  INVALID_NUMBER_LENGTH: '[ERROR] 당첨 번호는 6자리여야 합니다.',
+  NOT_UNIQUE: '[ERROR] 중복된 숫자가 있습니다.',
+  INVALID_RANGE: '[ERROR] 범위 내에 존재하는 숫자가 아닙니다.',
 };
 
 export const PROMPT = {
