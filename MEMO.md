@@ -60,3 +60,18 @@
     }
   }
   ```
+
+- 구현중 랜덤 번호를 생성하는 부분은 따로 분리 시켰는데 이는 LottoController.js에 맞다고 판단하여 RandomNumberGenerator를 삭제하기로 결정
+
+  ```js
+  import { MissionUtils } from "@woowacourse/mission-utils";
+  import { LOTTO_RANGE_NUMBER } from "./constants.js";
+
+  export const GenerateRandomNumbers = () => {
+    return MissionUtils.Random.pickUniqueNumbersInRange(
+      LOTTO_RANGE_NUMBER.MIN,
+      LOTTO_RANGE_NUMBER.MAX,
+      LOTTO_RANGE_NUMBER.LOTTO_NUMBER_COUNT
+    ).sort((a, b) => a - b);
+  };
+  ```

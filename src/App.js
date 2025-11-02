@@ -1,5 +1,4 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import { GenerateRandomNumbers } from "./RandomNumberGenerator.js";
 import Lotto from "./Lotto.js";
 import { RANK_MONEY } from "./constants.js";
 import InputView from "./InputView.js";
