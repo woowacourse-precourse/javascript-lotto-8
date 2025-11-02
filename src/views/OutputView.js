@@ -29,6 +29,12 @@ class OutputView {
       this.print(MESSAGE.RESULT_LINE(label, prize, count));
     });
   }
+
+  static printProfitRate(rate) {
+    const formattedRate = rate.toFixed(1);
+
+    this.print(MESSAGE.PROFIT_RATE(formattedRate));
+  }
 }
 
 export default OutputView;
