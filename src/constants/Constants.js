@@ -1,5 +1,9 @@
 export const ERROR = {
   INVALID_LOTTO_COUNT: '[ERROR] 로또 번호는 6개여야 합니다.',
+  EMPTY_INPUT: '[ERROR] 입력값이 존재하지 않습니다.',
+  NOT_A_NUMBER: '[ERROR] 입력값이 숫자가 아닙니다.',
+  NEGATIVE_NUMBER: '[ERROR] 양수를 입력해 주세요.',
+  INVALID_UNIT: '[ERROR] 금액은 1000단위로 입력 가능합니다.',
 };
 
 export const PROMPT = {
