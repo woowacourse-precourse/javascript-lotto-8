@@ -1,5 +1,6 @@
 import WinningStatistics from './WinningStatistics.js';
 import LOTTO_CONFIG from '../constants/lottoConfig.js';
+import RANK from '../constants/rank.js';
 
 describe('WinningStatistics', () => {
   let statistics;
@@ -11,34 +12,37 @@ describe('WinningStatistics', () => {
 
   describe('생성자', () => {
     test('구매 금액으로 통계 객체를 생성한다', () => {
-      expect(statistics.getWinningCounts()).toEqual([0, 0, 0, 0, 0]);
+      const counts = statistics.getWinningCounts();
+      expect(counts.get(RANK.FIRST)).toBe(0);
+      expect(counts.get(RANK.SECOND)).toBe(0);
+      expect(counts.get(RANK.THIRD)).toBe(0);
+      expect(counts.get(RANK.FOURTH)).toBe(0);
+      expect(counts.get(RANK.FIFTH)).toBe(0);
       expect(statistics.getEarningRate()).toBe(0);
     });
   });
 
   describe('addResult 메서드', () => {
     test.each([
-      { description: '6개 일치', matchCount: 6, bonus: false, rank: '1등', countIndex: 0 },
+      { description: '6개 일치', matchCount: 6, bonus: false, rank: RANK.FIRST },
       {
         description: '5개 일치 및 보너스 일치',
         matchCount: 5,
         bonus: true,
-        rank: '2등',
-        countIndex: 1,
+        rank: RANK.SECOND,
       },
       {
         description: '5개 일치 및 보너스 불일치',
         matchCount: 5,
         bonus: false,
-        rank: '3등',
-        countIndex: 2,
+        rank: RANK.THIRD,
       },
-      { description: '4개 일치', matchCount: 4, bonus: false, rank: '4등', countIndex: 3 },
-      { description: '3개 일치', matchCount: 3, bonus: false, rank: '5등', countIndex: 4 },
-    ])('$description 시 $rank 카운트가 증가한다', ({ matchCount, bonus, countIndex }) => {
+      { description: '4개 일치', matchCount: 4, bonus: false, rank: RANK.FOURTH },
+      { description: '3개 일치', matchCount: 3, bonus: false, rank: RANK.FIFTH },
+    ])('$description 시 해당 등수 카운트가 증가한다', ({ matchCount, bonus, rank }) => {
       statistics.addResult(matchCount, bonus);
 
-      expect(statistics.getWinningCounts()[countIndex]).toBe(1);
+      expect(statistics.getWinningCounts().get(rank)).toBe(1);
     });
 
     test('2개 이하 일치 결과는 카운트되지 않는다', () => {
@@ -46,7 +50,12 @@ describe('WinningStatistics', () => {
       statistics.addResult(1, false);
       statistics.addResult(0, false);
 
-      expect(statistics.getWinningCounts()).toEqual([0, 0, 0, 0, 0]);
+      const counts = statistics.getWinningCounts();
+      expect(counts.get(RANK.FIRST)).toBe(0);
+      expect(counts.get(RANK.SECOND)).toBe(0);
+      expect(counts.get(RANK.THIRD)).toBe(0);
+      expect(counts.get(RANK.FOURTH)).toBe(0);
+      expect(counts.get(RANK.FIFTH)).toBe(0);
     });
   });
 

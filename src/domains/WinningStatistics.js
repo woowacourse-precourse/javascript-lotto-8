@@ -1,4 +1,5 @@
 import LOTTO_CONFIG from '../constants/lottoConfig.js';
+import RANK from '../constants/rank.js';
 
 class WinningStatistics {
   #winningCounts;
@@ -6,40 +7,46 @@ class WinningStatistics {
   #purchaseAmount;
 
   constructor(purchaseAmount) {
-    this.#winningCounts = new Array(5).fill(0);
+    this.#winningCounts = new Map([
+      [RANK.FIRST, 0],
+      [RANK.SECOND, 0],
+      [RANK.THIRD, 0],
+      [RANK.FOURTH, 0],
+      [RANK.FIFTH, 0],
+    ]);
     this.#totalEarnings = 0;
     this.#purchaseAmount = purchaseAmount;
   }
 
   addResult(matchingCount, bonusMatched) {
     const rank = this.#calculateRank(matchingCount, bonusMatched);
-    if (rank === null) return;
-    this.#winningCounts[rank] += 1;
+    if (rank === RANK.NONE) return;
+    this.#winningCounts.set(rank, this.#winningCounts.get(rank) + 1);
     this.#totalEarnings += this.#getPrizeAmount(rank);
   }
 
   #calculateRank(matchingCount, bonusMatched) {
-    if (matchingCount === 6) return 0;
-    if (matchingCount === 5 && bonusMatched) return 1;
-    if (matchingCount === 5) return 2;
-    if (matchingCount === 4) return 3;
-    if (matchingCount === 3) return 4;
-    return null;
+    if (matchingCount === 6) return RANK.FIRST;
+    if (matchingCount === 5 && bonusMatched) return RANK.SECOND;
+    if (matchingCount === 5) return RANK.THIRD;
+    if (matchingCount === 4) return RANK.FOURTH;
+    if (matchingCount === 3) return RANK.FIFTH;
+    return RANK.NONE;
   }
 
   #getPrizeAmount(rank) {
-    const PRIZES = [
-      LOTTO_CONFIG.FIRST_PRIZE_AMOUNT,
-      LOTTO_CONFIG.SECOND_PRIZE_AMOUNT,
-      LOTTO_CONFIG.THIRD_PRIZE_AMOUNT,
-      LOTTO_CONFIG.FOURTH_PRIZE_AMOUNT,
-      LOTTO_CONFIG.FIFTH_PRIZE_AMOUNT,
-    ];
+    const PRIZES = {
+      [RANK.FIRST]: LOTTO_CONFIG.FIRST_PRIZE_AMOUNT,
+      [RANK.SECOND]: LOTTO_CONFIG.SECOND_PRIZE_AMOUNT,
+      [RANK.THIRD]: LOTTO_CONFIG.THIRD_PRIZE_AMOUNT,
+      [RANK.FOURTH]: LOTTO_CONFIG.FOURTH_PRIZE_AMOUNT,
+      [RANK.FIFTH]: LOTTO_CONFIG.FIFTH_PRIZE_AMOUNT,
+    };
     return PRIZES[rank];
   }
 
   getWinningCounts() {
-    return this.#winningCounts;
+    return new Map(this.#winningCounts);
   }
 
   getEarningRate() {

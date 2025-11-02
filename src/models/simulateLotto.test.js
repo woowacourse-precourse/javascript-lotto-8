@@ -2,6 +2,7 @@ import Lotto from '../Lotto.js';
 import WinningNumbers from '../domains/WinningNumbers.js';
 import simulateLotto from './simulateLotto.js';
 import LOTTO_CONFIG from '../constants/lottoConfig.js';
+import RANK from '../constants/rank.js';
 
 describe('simulateLotto', () => {
   test('당첨 로또가 없으면 모든 카운트가 0이고 수익률이 0이다', () => {
@@ -10,8 +11,13 @@ describe('simulateLotto', () => {
     const purchaseAmount = 2000;
 
     const result = simulateLotto(winningNumbers, issuedLottos, purchaseAmount);
+    const counts = result.winningCounts;
 
-    expect(result.winningCounts).toEqual([0, 0, 0, 0, 0]);
+    expect(counts.get(RANK.FIRST)).toBe(0);
+    expect(counts.get(RANK.SECOND)).toBe(0);
+    expect(counts.get(RANK.THIRD)).toBe(0);
+    expect(counts.get(RANK.FOURTH)).toBe(0);
+    expect(counts.get(RANK.FIFTH)).toBe(0);
     expect(result.earningRate).toBe(0);
   });
 
@@ -19,34 +25,34 @@ describe('simulateLotto', () => {
     {
       rank: '5등',
       lottoNumbers: [1, 2, 3, 8, 9, 10],
-      countIndex: 4,
+      rankKey: RANK.FIFTH,
       prize: LOTTO_CONFIG.FIFTH_PRIZE_AMOUNT,
     },
     {
       rank: '4등',
       lottoNumbers: [1, 2, 3, 4, 8, 9],
-      countIndex: 3,
+      rankKey: RANK.FOURTH,
       prize: LOTTO_CONFIG.FOURTH_PRIZE_AMOUNT,
     },
     {
       rank: '3등',
       lottoNumbers: [1, 2, 3, 4, 5, 8],
-      countIndex: 2,
+      rankKey: RANK.THIRD,
       prize: LOTTO_CONFIG.THIRD_PRIZE_AMOUNT,
     },
     {
       rank: '2등',
       lottoNumbers: [1, 2, 3, 4, 5, 7],
-      countIndex: 1,
+      rankKey: RANK.SECOND,
       prize: LOTTO_CONFIG.SECOND_PRIZE_AMOUNT,
     },
     {
       rank: '1등',
       lottoNumbers: [1, 2, 3, 4, 5, 6],
-      countIndex: 0,
+      rankKey: RANK.FIRST,
       prize: LOTTO_CONFIG.FIRST_PRIZE_AMOUNT,
     },
-  ])('$rank 당첨 시 카운트와 수익률을 올바르게 계산한다', ({ lottoNumbers, countIndex, prize }) => {
+  ])('$rank 당첨 시 카운트와 수익률을 올바르게 계산한다', ({ lottoNumbers, rankKey, prize }) => {
     const winningNumbers = new WinningNumbers([1, 2, 3, 4, 5, 6], 7);
     const issuedLottos = [new Lotto(lottoNumbers)];
     const purchaseAmount = 1000;
@@ -54,7 +60,7 @@ describe('simulateLotto', () => {
     const result = simulateLotto(winningNumbers, issuedLottos, purchaseAmount);
     const expectedRate = (prize / purchaseAmount) * 100;
 
-    expect(result.winningCounts[countIndex]).toBe(1);
+    expect(result.winningCounts.get(rankKey)).toBe(1);
     expect(result.earningRate).toBe(expectedRate);
   });
 
@@ -71,8 +77,8 @@ describe('simulateLotto', () => {
     const expectedEarnings = LOTTO_CONFIG.FIFTH_PRIZE_AMOUNT + LOTTO_CONFIG.FOURTH_PRIZE_AMOUNT;
     const expectedRate = (expectedEarnings / purchaseAmount) * 100;
 
-    expect(result.winningCounts[4]).toBe(1);
-    expect(result.winningCounts[3]).toBe(1);
+    expect(result.winningCounts.get(RANK.FIFTH)).toBe(1);
+    expect(result.winningCounts.get(RANK.FOURTH)).toBe(1);
     expect(result.earningRate).toBe(expectedRate);
   });
 });
