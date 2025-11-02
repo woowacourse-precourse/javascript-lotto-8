@@ -1,14 +1,13 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import { GenerateRandomNumbers } from "./RandomNumberGenerator.js";
 import Lotto from "./Lotto.js";
-import { RANK_MONEY, RANK_ORDER } from "./constants.js";
+import { RANK_MONEY } from "./constants.js";
+import InputView from "./InputView.js";
 
 class App {
   async run() {
     try {
-      const purchaseInput = await MissionUtils.Console.readLineAsync(
-        "구입금액을 입력해 주세요.\n"
-      );
+      const purchaseInput = await InputView.readPurchaseInput();
 
       let lottoCount = purchaseInput / 1000;
 
@@ -34,7 +33,7 @@ class App {
         "\n보너스 번호를 입력해 주세요.\n"
       );
 
-      let winningAmout = 0;
+      let winningAmount = 0;
       const counts = { FIRST: 0, SECOND: 0, THIRD: 0, FOURTH: 0, FIFTH: 0 };
       for (let lotto of lottoArray) {
         const numbers = lotto.getNumbers();
@@ -53,11 +52,11 @@ class App {
 
         if (rank) {
           counts[rank] += 1;
-          winningAmout += RANK_MONEY[rank];
+          winningAmount += RANK_MONEY[rank];
         }
       }
 
-      const returnRate = (winningAmout / (lottoCount * 1000)) * 100;
+      const returnRate = (winningAmount / (lottoCount * 1000)) * 100;
       MissionUtils.Console.print("\n당첨 통계");
       MissionUtils.Console.print("---");
       MissionUtils.Console.print(`3개 일치 (5,000원) - ${counts["FIFTH"]}`);
