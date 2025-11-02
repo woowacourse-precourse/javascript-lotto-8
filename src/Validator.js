@@ -44,7 +44,19 @@ export default class Validator {
     const parts = winningNumbersInput.split(",").map((part) => part.trim());
     if (parts.some((part) => part.length === 0))
       throw new Error("[ERROR] 당첨 번호에 비어있는 부분이 있습니다.");
+    return parts;
   }
 
-  static validWinningNumbersInput(winningNumbersInput) {}
+  static validateWinningNumberIsNumber(parts) {
+    const numbers = parts.map((part) => Number(part));
+    if (numbers.some((number) => !Number.isInteger(number)))
+      throw new Error("[ERROR] 당첨 번호는 정수여야 합니다.");
+    return numbers;
+  }
+
+  static validWinningNumbersInput(winningNumbersInput) {
+    const parts = this.validateWinningNumberNotEmpty(winningNumbersInput);
+    const numbers = this.validateWinningNumberIsNumber(parts);
+    return winningNumbersInput;
+  }
 }
