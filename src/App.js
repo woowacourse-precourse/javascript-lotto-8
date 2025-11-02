@@ -14,18 +14,20 @@ class App {
 
   async run() {
     try {
-      // 구입 금액
+      // 로또 구입
       const purchaseAmount = await this.#getValidPurchaseAmount();
+      this.#lottoGame.buyLottos(purchaseAmount);
 
       // 로또 발행
-      this.#lottoGame.buyLottos(purchaseAmount);
       const lottos = this.#lottoGame.getLottos();
       OutputView.printIssuedLottos(lottos);
 
-      // 당첨 번호
+      // 당첨 번호 입력
       const winningNumbers = await this.#getValidWinningNumbers();
-      // 보너스 번호
+      this.#lottoGame.setWinningLotto(winningNumbers);
+      // 보너스 번호 입력
       const bonusNumber = await this.#getValidBonusNumber(winningNumbers);
+      this.#lottoGame.setBonusNumber(bonusNumber);
     } catch (err) {
       Console.print(err.message);
     }

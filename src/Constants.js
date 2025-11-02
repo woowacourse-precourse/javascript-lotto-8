@@ -29,3 +29,15 @@ export const ERROR_MESSAGES = Object.freeze({
   invalidBonusRange: `[ERROR] 보너스 번호는 ${LOTTO_SETTINGS.minNumber}부터 ${LOTTO_SETTINGS.maxNumber} 사이의 숫자여야 합니다.`,
   duplicateBonusNumber: '[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.',
 });
+
+export const WINNING_PRIZES = Object.freeze({
+  FIRST: 2_000_000_000,
+  SECOND: 30_000_000,
+  THIRD: 1_500_000,
+  FOURTH: 50_000,
+  FIFTH: 5_000,
+  NONE: 0, // 꽝
+});
+
+// 등수 키 순서 (출력용)
+export const RANK_KEYS = Object.freeze(['FIFTH', 'FOURTH', 'THIRD', 'SECOND', 'FIRST']);
