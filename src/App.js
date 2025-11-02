@@ -35,8 +35,24 @@ class App {
         "\n보너스 번호를 입력해 주세요.\n"
       );
 
+      let winningAmout = 0;
+      for (let lotto of lottoArray) {
+        let correctNumber = 0;
+        const numbers = lotto.getNumbers();
+        for (let i = 0; i < winningNumbers.length; i++) {
+          if (numbers.includes(winningNumbers[i])) correctNumber += 1;
+        }
+        if (correctNumber === 6) winningAmout += 2000000000;
+        else if (correctNumber === 5 && numbers.includes(bonusNumberInput))
+          winningAmout += 30000000;
+        else if (correctNumber === 5) winningAmout += 1500000;
+        else if (correctNumber === 4) winningAmout += 50000;
+        else if (correctNumber === 3) winningAmout += 5000;
+      }
+
       MissionUtils.Console.print("\n당첨 통계");
       MissionUtils.Console.print("---");
+      MissionUtils.Console.print(winningAmout);
     } catch (error) {
       MissionUtils.Console.print(`ERROR : ${error.message}`);
     }
