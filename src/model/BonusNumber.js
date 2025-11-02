@@ -14,6 +14,10 @@ class BonusNumber {
   static of(number, WinningNumbers) {
     return new BonusNumber(number, WinningNumbers);
   }
+
+  isInclude(lotto) {
+    return lotto.hasNumber(this.#number);
+  }
 }
 
 export default BonusNumber;
