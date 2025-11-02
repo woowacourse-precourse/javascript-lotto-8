@@ -18,5 +18,6 @@ export const ERROR = Object.freeze({
   RANGE: '[ERROR] 로또 번호는 1~45 사이의 숫자여야 합니다.',
   DUPLICATE: '[ERROR] 중복된 번호입니다.',
   AMOUNT: '[ERROR] 구입 금액은 1000원 단위여야 합니다.',
-  BONUS_DUP: '[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.'
+  BONUS_DUP: '[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.',
+  EMPTY_INPUT: '[ERROR] 입력 값이 비어있습니다.'
 });

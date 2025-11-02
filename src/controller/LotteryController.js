@@ -4,7 +4,7 @@ import EventObserver from '../model/EventObserver.js';
 import LottoTicket from '../model/LottoTicket.js';
 import TicketFactory from '../model/TicketFactory.js';
 import ResultCalculator from '../service/ResultCalculator.js';
-import { validateAmount, validateBonus, validateLottoNumbers } from '../service/Validator.js';
+import { validateAmount, validateBonus, validateEmptyInput, validateLottoNumbers } from '../service/Validator.js';
 import { printBonusNumberGuide, printPurchaseAmountGuide, printResult, printTickets, printWinningNumbersGuide } from '../view/ConsoleView.js';
 
 class LotteryController {
@@ -21,7 +21,9 @@ class LotteryController {
 
   async purchaseAndIssue(readLineAsync) {
     printPurchaseAmountGuide();
-    const amount = Number(await readLineAsync('> '));
+    const input = await readLineAsync('> ');
+    validateEmptyInput(input.trim());
+    const amount = Number(input);
     Console.print('');
     validateAmount(amount);
 
@@ -33,24 +35,30 @@ class LotteryController {
   async inputWinningNumbers(readLineAsync) {
     printWinningNumbersGuide();
     const input = await readLineAsync('> ');
+    validateEmptyInput(input.trim());
     const parts = input.split(',');
-    const main = parts.map(n => Number(n.trim()));
+    const trimParts = parts.map(n => n.trim());
+    const filterEmptyString = trimParts.filter(n => n !== '');
+    const main = filterEmptyString.map(Number);
     Console.print('');
     validateLottoNumbers(main);
     this.#main = main;
 
-    return { main };
+    return {main};
   }
 
   async inputBonusNumber(readLineAsync) {
     printBonusNumberGuide();
-    const bonus = Number(await readLineAsync('> '));
+    const input = await readLineAsync('> ');
+    validateEmptyInput(input.trim());
+    const bonus = Number(input.trim());
     Console.print('');
     validateBonus(bonus, this.#main);
     this.#bonus = bonus;
 
-    return { bonus };
+    return {bonus};
   }
+
 
   get tickets() {
     return this.#tickets;
