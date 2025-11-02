@@ -1,4 +1,4 @@
-import { LOTTO_ERRORS } from "./errorMessages";
+import { LOTTO_ERRORS } from "./errorMessages.js";
 
 class Lotto {
   #numbers;
