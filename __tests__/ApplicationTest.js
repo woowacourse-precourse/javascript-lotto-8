@@ -234,7 +234,7 @@ describe('로또 통합 테스트', () => {
         {
           description: '숫자가 아닐 때',
           invalidInput: 'a',
-          errorMessage: ERROR_MESSAGES.BONUS_NUMBER_NOT_NUMERIC,
+          errorMessage: ERROR_MESSAGES.BONUS_NUMBER_INPUT_NOT_NUMERIC,
         },
       ])('보너스 번호가 $description 예외가 발생한다', async ({ invalidInput, errorMessage }) => {
         const logSpy = getLogSpy();

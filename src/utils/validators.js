@@ -55,7 +55,7 @@ export function validateLottoNumbers(lottoNumbers) {
 
 export function validateBonusNumberInput(input) {
   validateNotEmpty(input, ERROR_MESSAGES.BONUS_NUMBER_INPUT_EMPTY);
-  validateIsNumeric(input, ERROR_MESSAGES.BONUS_NUMBER_NOT_NUMERIC);
+  validateIsNumeric(input, ERROR_MESSAGES.BONUS_NUMBER_INPUT_NOT_NUMERIC);
 }
 
 export function validateBonusNumber(bonusNumber, winningNumbers) {
