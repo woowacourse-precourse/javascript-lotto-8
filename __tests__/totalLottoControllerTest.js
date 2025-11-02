@@ -56,5 +56,8 @@ describe("totalLottoController 테스트", () => {
     expect(spyLog).toHaveBeenCalledWith("[11, 12, 13, 14, 15, 16]");
   });
 
-  // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+  // TODO: cmpTotalLottoWithWinningNumbers 테스트
+
+  // TODO:
+
 });

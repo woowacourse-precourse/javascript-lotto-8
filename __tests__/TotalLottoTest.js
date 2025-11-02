@@ -26,5 +26,13 @@ describe('TotalLotto 클래스 테스트', () => {
   //   }).toThrow('[ERROR] {MAX}원 보다 큰 금액은 안돼.');
   // });
 
+	test('updateResult() 테스트. 등수를 입력했을 때, 제대로 업데이트 되는지 확인', () => {
+		// given
+		const mockTotalLotto = new TotalLotto(2000);
+		mockTotalLotto.updateResult(2);
+		const result = mockTotalLotto.getResult();
+    expect(result).toEqual({1:0, 2:1, 3:0, 4:0, 5:0});
+  });
+
   // TODO: 추가 기능 구현에 따른 테스트 코드 작성
 });

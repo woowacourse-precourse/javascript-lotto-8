@@ -92,6 +92,8 @@ describe("로또 테스트", () => {
   });
 
   test("예외 테스트", async () => {
-    await runException("1000j");
+    await expect(runException("1000j"))
+      .rejects
+      .toThrow("[ERROR] 1000원 단위로 입력하쇼.");
   });
 });
