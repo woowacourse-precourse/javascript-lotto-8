@@ -45,6 +45,8 @@ export const ERROR_MESSAGE = Object.freeze({
   OUT_OF_RANGE: '[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.',
   DUPLICATED_NUMBER: '[ERROR] 로또 번호에 중복된 숫자가 있습니다.',
   INVALID_TYPE: '[ERROR] 숫자가 아닌 값이 포함되어 있습니다.',
+  INVALID_AMOUNT_FORMAT:
+    '[ERROR] 로또 구입 금액은 1,000원 이상의 정수여야 합니다.',
   INVALID_AMOUNT: '[ERROR] 구입 금액은 1,000원 단위의 숫자여야 합니다.',
   BONUS_DUPLICATE: '[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.',
 });
