@@ -10,6 +10,11 @@ class Lotto {
   }
 
   #validate(numbers) {
+    this.#validateLength(numbers);
+    this.#validateUnique(numbers);
+  }
+
+  #validateLength(numbers) {
     if (numbers.length !== LOTTO.NUMBER_COUNT) {
       throw new Error(ERROR.INVALID_LOTTO_COUNT);
     }
@@ -17,6 +22,11 @@ class Lotto {
 
   getNumbers() {
     return this.#numbers;
+  }
+
+  #validateUnique(numbers) {
+    const unique = new Set(numbers);
+    if (unique.size !== numbers.length) throw new Error(ERROR.NOT_UNIQUE);
   }
 }
 

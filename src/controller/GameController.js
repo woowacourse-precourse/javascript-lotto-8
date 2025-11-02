@@ -1,18 +1,26 @@
 import LottoDraw from '../entity/LottoDraw.js';
 import LottoIssuer from '../entity/LottoIssuer.js';
 import LottoResult from '../entity/LottoResult.js';
+import BonusNumberValidator from '../utils/BonusNumberValidator.js';
+import DrawNumberValidator from '../utils/DrawNumberValidator.js';
+import PurChaseValidator from '../utils/PurchaseValidator.js';
 import Input from './Input.js';
 import Output from './Output.js';
 
 class GameController {
   #input;
   #output;
-  #validator;
+  #purchaseValidator;
+  #drawNumberValidator;
+  #bonusNumberValidator;
 
   constructor() {
     this.#input = new Input();
     this.#output = new Output();
     this.issuer = new LottoIssuer();
+    this.#purchaseValidator = new PurChaseValidator();
+    this.#drawNumberValidator = new DrawNumberValidator();
+    this.#bonusNumberValidator = new BonusNumberValidator();
   }
 
   async run() {
@@ -20,7 +28,7 @@ class GameController {
     const lottos = this.issueLottos(amount);
 
     const drawNumbers = await this.getDrawNumbers();
-    const bonusNumber = await this.getBonusNumber();
+    const bonusNumber = await this.getBonusNumber(drawNumbers);
 
     this.showResult(drawNumbers, bonusNumber, lottos, amount);
   }
@@ -28,9 +36,11 @@ class GameController {
   async getPurchaseAmount() {
     try {
       const input = await this.#input.readPurchaseAmount();
+      this.#purchaseValidator.validate(input);
       return input;
     } catch (error) {
       this.#output.printError(error.message);
+      return await this.getPurchaseAmount();
     }
   }
 
@@ -45,20 +55,22 @@ class GameController {
   async getDrawNumbers() {
     try {
       const input = await this.#input.readDrawNumbers();
-      //validator 예정
-      return input;
+      this.#drawNumberValidator.validate(input);
+      return input.map(Number);
     } catch (error) {
       this.#output.printError(error.message);
+      return await this.getDrawNumbers();
     }
   }
 
-  async getBonusNumber() {
+  async getBonusNumber(drawNumbers) {
     try {
       const input = await this.#input.readBonusNumber();
-      //validator
-      return input;
+      this.#bonusNumberValidator.validate(input, drawNumbers);
+      return Number(input);
     } catch (error) {
       this.#output.printError(error.message);
+      return await this.getBonusNumber(drawNumbers);
     }
   }
 
