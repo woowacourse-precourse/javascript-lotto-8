@@ -9,7 +9,7 @@ class BonusNumber {
    * @param {WinningNumber} WinningNumbers
    */
   constructor(number, WinningNumbers) {
-    BonusNumber.#validate(number, WinningNumbers);
+    BonusNumber.#validate(Number(number), WinningNumbers);
     this.#number = Number(number);
   }
 
@@ -24,7 +24,7 @@ class BonusNumber {
     if (WinningNumbers.has(number)) throw new Error('[ERROR]');
   }
 
-  isInclude(lotto) {
+  isIncludeLotto(lotto) {
     return lotto.hasNumber(this.#number);
   }
 }
