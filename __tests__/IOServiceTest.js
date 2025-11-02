@@ -51,4 +51,16 @@ describe("IOService 클래스 테스트", () => {
       );
     });
   });
+
+  describe("getWinningNumbersInput", () => {
+    test("'당첨 번호를 입력해 주세요.'를 출력하고, 사용자의 입력을 반환한다.", async () => {
+      Console.readLineAsync.mockResolvedValue("5000");
+
+      await IOService.getWinningNumbersInput();
+
+      expect(Console.readLineAsync).toHaveBeenCalledWith(
+        "당첨 번호를 입력해 주세요.\n",
+      );
+    });
+  });
 });
