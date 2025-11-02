@@ -5,12 +5,16 @@ export function CompareVaules(
   splitWinngValue,
   bonusValue
 ) {
-  //   Console.print(generateLotto);
-  //   Console.print(splitWinngValue);
   const results = generateLotto.map((lotto) => {
-    const match = lotto.filter((num) =>
+    const compareVaules = lotto.filter((num) =>
       splitWinngValue.includes(num)
     );
-    Console.print(match);
+    return compareVaules;
   });
+  return results;
+}
+
+export function CompareCount(compareVaules) {
+  const compareCount = compareVaules.length;
+  return compareCount;
 }

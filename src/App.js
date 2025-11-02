@@ -1,6 +1,9 @@
 import { LottoGenerator } from "./service/LottoGenerator.js";
 import { PurchaseCalculator } from "./service/PurchaseCalculator.js";
-import { CompareVaules } from "./service/Result.js";
+import {
+  CompareCount,
+  CompareVaules,
+} from "./service/Result.js";
 import {
   InputAmountValue,
   InputBonusValue,
@@ -24,11 +27,13 @@ class App {
     const splitWinngValue = await SplitWinningValue(
       winningValue
     );
-    CompareVaules(
+    const compareVaules = CompareVaules(
       generateLotto,
       splitWinngValue,
       bonusValue
     );
+
+    CompareCount(compareVaules);
   }
 }
 
