@@ -3,6 +3,7 @@ import InputView from "./InputView.js";
 import {Validator} from "./Validator.js";
 import LottoStore from "./LottoStore.js";
 import WinningLotto from "./WinningLotto.js";
+import Result from "./Result.js";
 
 class App {
     async run() {
@@ -18,13 +19,18 @@ class App {
 
             const winningInput = await InputView.readWinningNumbers();
             const winningNumbers = Validator.validateWinningNumbers(winningInput);
-
             const bonusInput = await InputView.readBonusNumber();
             const bonusNumber = Validator.validateBonusNumber(bonusInput, winningNumbers);
 
             const winningLotto = new WinningLotto(winningNumbers, bonusNumber);
-            Console.print(`\n당첨 번호: ${winningLotto.getWinningNumbers().join(", ")}`);
-            Console.print(`보너스 번호: ${winningLotto.getBonusNumber()}`);
+            const result = new Result(lottos, winningLotto, purchaseAmount);
+
+            Console.print("\n당첨 통계\n---");
+            Object.entries(result.getResults()).forEach(([label, count]) => {
+                Console.print(`${label} - ${count}개`);
+            });
+
+            Console.print(`총 수익률은 ${result.getProfitRate()}%입니다.`);
         } catch (error) {
             const message = error.message.startsWith("[ERROR]")
                 ? error.message
