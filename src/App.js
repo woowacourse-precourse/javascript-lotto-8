@@ -18,6 +18,7 @@ import {
   OutputStatistics,
 } from "./view/OutputView.js";
 import { calculateTotalPrize } from "./service/PrizeCalculate.js";
+import { ProfitCalculator } from "./service/ProfitCalculator.js";
 
 class App {
   async run() {
@@ -51,6 +52,8 @@ class App {
     const totalPrize = calculateTotalPrize(totalRank);
 
     OutputStatistics(totalRank);
+
+    ProfitCalculator(totalPrize, amoutValue);
   }
 }
 
