@@ -46,4 +46,88 @@ describe('LottoGame 클래스 로직 테스트', () => {
       expect(lottoGame._getRank(userLotto)).toBe('NONE');
     });
   });
+
+  describe('calculateStatistics (통계 계산)', () => {
+    test('구매한 로또들의 통계를 정확히 집계한다.', () => {
+      // Given: 5등 1장, 꽝 2장 구매
+
+      // _getRank를 모의 함수로 교체
+      jest
+        .spyOn(lottoGame, '_getRank')
+        .mockReturnValueOnce('FIFTH') // 5등
+        .mockReturnValueOnce('NONE') // 꽝
+        .mockReturnValueOnce('NONE'); // 꽝
+
+      lottoGame.buyLottos(3000); // 3장 구매
+
+      // When
+      const statistics = lottoGame.calculateStatistics();
+
+      // Then
+      expect(statistics).toEqual({
+        FIRST: 0,
+        SECOND: 0,
+        THIRD: 0,
+        FOURTH: 0,
+        FIFTH: 1,
+        NONE: 2,
+      });
+    });
+  });
+
+  describe('calculateProfitRate (수익률 계산)', () => {
+    test('구입 금액 8,000원, 5등 1장 당첨 시 수익률 62.5%를 반환한다.', () => {
+      // Given
+      const purchaseAmount = 8000;
+      const statistics = {
+        FIRST: 0,
+        SECOND: 0,
+        THIRD: 0,
+        FOURTH: 0,
+        FIFTH: 1, // 5등 1장 (5,000원)
+      };
+
+      // When
+      const profitRate = lottoGame.calculateProfitRate(statistics, purchaseAmount);
+
+      // Then
+      expect(profitRate).toBe(62.5);
+    });
+
+    test('구입 금액 1,000원, 3등 1장 당첨 시 수익률 150,000.0%를 반환한다.', () => {
+      // Given
+      const purchaseAmount = 1000;
+      const statistics = {
+        FIRST: 0,
+        SECOND: 0,
+        THIRD: 1, // 3등 1장 (1,500,000원)
+        FOURTH: 0,
+        FIFTH: 0,
+      };
+
+      // When
+      const profitRate = lottoGame.calculateProfitRate(statistics, purchaseAmount);
+
+      // Then
+      expect(profitRate).toBe(150000.0);
+    });
+
+    test('당첨금이 0원일 경우 수익률 0%를 반환한다.', () => {
+      // Given
+      const purchaseAmount = 5000;
+      const statistics = {
+        FIRST: 0,
+        SECOND: 0,
+        THIRD: 0,
+        FOURTH: 0,
+        FIFTH: 0,
+      };
+
+      // When
+      const profitRate = lottoGame.calculateProfitRate(statistics, purchaseAmount);
+
+      // Then
+      expect(profitRate).toBe(0);
+    });
+  });
 });
