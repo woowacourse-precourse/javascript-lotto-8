@@ -1,7 +1,9 @@
+import { REWARD_RANK } from "./Constant/Constant.js";
 import Exchanger from "./Exchanger/Exchanger.js";
 import Lotto from "./Lotto.js";
 import InputPrompt from "./Prompt/Input.js";
 import OutputPrompt from "./Prompt/Output.js";
+import Statistics from "./Statistics/Statistics.js";
 
 class App {
   async run() {
@@ -15,13 +17,27 @@ class App {
 
       output.buyLottoNotify(lottoCount);
 
+      const lottos = [];
       for (let i = 0; i < lottoCount; i++) {
         const lotto = new Lotto(exchanger.makeLotto());
-        output.printLotto(lotto.getLottos());
+        const lottoNumber = lotto.getLottos();
+        lottos.push(lottoNumber);
+        output.printLotto(lottoNumber);
       }
 
+      const winningNumbers = await input.winningNumbers();
+      const bonusNumber = await input.bonusNumber();
+      const totalWinningNumber = [...winningNumbers, bonusNumber]; 
+    
+      const statistics = new Statistics(lottos, totalWinningNumber);
+      const history = statistics.allComparision();
+      console.log(history);
+
+      output.printStatisticsNotify();
+      output.printWinningHistory(history);
+
     } catch (error) {
-      throw new Error(error.message);
+      throw new Error(error);
     }
   }
 }

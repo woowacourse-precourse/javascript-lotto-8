@@ -10,6 +10,11 @@ class OutputPrompt {
         Console.print(lottoArray);
     }
 
+    printStatisticsNotify() {
+        Console.print(MESSAGE.WINNING_STATISTICS);
+        Console.print(MESSAGE.DASH_LINE);
+    }
+
     printWinningHistory(history) {
         for(let i = 0; i < 5; i++) {
             Console.print(`${MESSAGE.WINNING_HISTORY[i]} - ${history[i]}개`);

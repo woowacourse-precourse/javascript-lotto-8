@@ -6,8 +6,12 @@ const MESSAGE = {
         "4개 일치 (5,00000원)",
         "5개 일치 (1,500,000원)",
         "5개 일치, 보너스 볼 일치 (30,000,000원)",
-        "3개 일치 (2,000,000,000원)",
+        "6개 일치 (2,000,000,000원)",
     ],
+    DEFINE_WINNING_NUMBER: "\n당첨 번호를 입력해 주세요.\n",
+    DEFINE_BONUS_NUMBER: "\n보너스 번호를 입력해 주세요\n",
+    WINNING_STATISTICS: "\n당첨 통계",
+    DASH_LINE: "---",
 };
 
 export default MESSAGE;
