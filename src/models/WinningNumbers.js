@@ -1,22 +1,34 @@
 import { ERROR_MESSAGE, LOTTO_RULE } from "../constants/index.js";
 class WinningNumbers {
-  #winningNumbers;
-  #bonusNumber;
+  #winningNumbers = null;
+  #bonusNumber = null;
 
   constructor(numberArray, bonusNumber) {
-    this.#validate(numberArray, bonusNumber);
+    if (numberArray !== undefined) this.setWinningNumbers(numberArray);
+    if (bonusNumber !== undefined) this.setBonusNumber(bonusNumber);
+  }
+
+  setWinningNumbers(numberArray) {
+    this.#validateWinningNumbers(numberArray);
     this.#winningNumbers = [...numberArray].sort((a, b) => a - b);
+  }
+
+  setBonusNumber(bonusNumber) {
+    this.#validateBonusNumber(bonusNumber);
     this.#bonusNumber = bonusNumber;
   }
 
-  #validate(numberArray, bonusNumber) {
+  #validateWinningNumbers(numberArray) {
     this.#validateNumberType(numberArray);
     this.#validateLength(numberArray);
     this.#validateRange(numberArray);
     this.#validateDuplicate(numberArray);
+  }
+
+  #validateBonusNumber(bonusNumber) {
     this.#validateBonusNumberType(bonusNumber);
     this.#validateBonusRange(bonusNumber);
-    this.#validateBonusDuplicate(numberArray, bonusNumber);
+    this.#validateBonusDuplicate(this.#winningNumbers, bonusNumber);
   }
 
   #validateNumberType(numberArray) {
@@ -65,6 +77,9 @@ class WinningNumbers {
   }
 
   #validateBonusDuplicate(numberArray, bonusNumber) {
+    if (numberArray === null) {
+      throw new Error(ERROR_MESSAGE.ORDER_WINNING_BEFORE_BONUS);
+    }
     if (numberArray.includes(bonusNumber)) {
       throw new Error(ERROR_MESSAGE.DUPLICATE_BONUS_NUMBER);
     }
