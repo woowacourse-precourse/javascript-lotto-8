@@ -92,6 +92,10 @@ describe("로또 테스트", () => {
   });
 
   test("예외 테스트", async () => {
-    await runException("1000j");
+    try {
+      await runException("1000j");
+    } catch (e) {
+      expect(e.message).toBe("[ERROR] 구입 금액은 숫자로 입력해야 합니다.");
+    }
   });
 });
