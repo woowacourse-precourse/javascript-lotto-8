@@ -14,7 +14,15 @@ class InputParser {
     return Number(trimmedInput);
   }
 
-  static parseNumbers(input) {}
+  static parseNumbers(input) {
+    const trimmedInput = this.sanitize(input);
+
+    if (trimmedInput === '') {
+      return [];
+    }
+
+    return trimmedInput.split(',').map((item) => Number(item.trim()));
+  }
 }
 
 export default InputParser;
