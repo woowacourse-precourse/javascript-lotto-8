@@ -9,6 +9,7 @@ import BonusNumber from '../model/BonusNumber.js';
 import WinningNumbers from '../model/WinningNumbers.js';
 import RewardService from '../service/RewardService.js';
 import { LOTTO } from '../constant/index.js';
+import retry from '../utils/retry.js';
 
 class LottoController {
   #inputView;
@@ -29,9 +30,7 @@ class LottoController {
 
   // 로또 구매
   async handleBuy() {
-    const amount = await this.#inputView.readMoney();
-    const money = Money.of(amount);
-
+    const money = await this.#readValidMoney();
     this.#lottos = new LottoService({ money }).buy();
 
     this.#outputView.printLottos(formatLottosString(this.#lottos));
@@ -39,12 +38,9 @@ class LottoController {
 
   // 로또 개봉
   async scratchOff() {
-    const { winningNumbers, bonusNumber } = await this.#readResultNumbers();
-    const service = new RewardService(
-      winningNumbers,
-      bonusNumber,
-      this.#lottos
-    );
+    const winning = await this.#readValidWinningNumbers();
+    const bonus = await this.#readValidBonusNumber(winning);
+    const service = new RewardService(winning, bonus, this.#lottos);
 
     this.#showSummary(service);
     this.#showProfit(service);
@@ -60,16 +56,32 @@ class LottoController {
     this.#outputView.printProfit(profitFormat(profit));
   }
 
-  async #readResultNumbers() {
-    const winningNumbers = WinningNumbers.of(
-      await this.#inputView.readWinningNumbers()
-    );
-    const bonusNumber = BonusNumber.of(
-      await this.#inputView.readBonusNumber(),
-      winningNumbers
+  async #readValidMoney() {
+    const money = await retry(
+      async () => Money.of(await this.#inputView.readMoney()),
+      (msg) => this.#outputView.printError(msg)
     );
 
-    return { winningNumbers, bonusNumber };
+    return money;
+  }
+
+  async #readValidWinningNumbers() {
+    const winningNumbers = await retry(
+      async () => WinningNumbers.of(await this.#inputView.readWinningNumbers()),
+      (msg) => this.#outputView.printError(msg)
+    );
+
+    return winningNumbers;
+  }
+
+  async #readValidBonusNumber(winningNumbers) {
+    const bonusNumber = await retry(
+      async () =>
+        BonusNumber.of(await this.#inputView.readBonusNumber(), winningNumbers),
+      (msg) => this.#outputView.printError(msg)
+    );
+
+    return bonusNumber;
   }
 }
 

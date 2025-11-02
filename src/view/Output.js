@@ -15,6 +15,10 @@ class Output {
   static printProfit(profit) {
     MissionUtils.Console.print(`총 수익률은 ${profit}%입니다.`);
   }
+
+  static printError(message) {
+    MissionUtils.Console.print(`[ERROR] ${message}`);
+  }
 }
 
 export default Output;
