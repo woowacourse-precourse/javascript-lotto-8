@@ -10,7 +10,7 @@ export async function OutputLottoValue(
   generateLotto
 ) {
   for (let i = 0; i < lottoNumber; i++) {
-    Console.print(generateLotto[0][i]);
+    Console.print(`[ ${generateLotto[i].join(", ")} ]`);
   }
   Console.print("");
 }

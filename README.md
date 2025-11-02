@@ -14,8 +14,9 @@
   - [x] 당첨 번호 쉼표 기준으로 구분 (InputView.js)
 - [x] 보너스 번호 입력 받기(InputView.js)
 
-- [ ] 사용자가 구매한 로또 번호와 당첨 번호 비교 (Result.js)
+- [x] 사용자가 구매한 로또 번호와 당첨 번호 비교 (Result.js)
 - [ ] 각 로또마다 일치 갯수 계산 (Result.js)
+- [ ] 보너스 번호 일치 확인(Result.js)
 - [ ] 당첨 금액 계산 (Prize.js)
 - [ ] 당첨 내역 출력 (OutputView.js)
 

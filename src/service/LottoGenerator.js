@@ -16,5 +16,5 @@ export function LottoGenerator(lottoNumber) {
     generateLotto[i].sort((a, b) => a - b);
   }
 
-  return [generateLotto];
+  return generateLotto;
 }

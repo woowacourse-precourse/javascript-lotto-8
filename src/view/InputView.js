@@ -18,8 +18,9 @@ export async function InputWinningValue() {
 
 export async function SplitWinningValue(winningValue) {
   const splitWinningNumber = winningValue.split(",");
+  const trimwinnerNumber = splitWinningNumber.map(Number);
 
-  return splitWinningNumber;
+  return trimwinnerNumber;
 }
 
 export async function InputBonusValue() {
