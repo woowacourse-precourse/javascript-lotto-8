@@ -28,9 +28,7 @@ class App {
         .split(",")
         .map((winningNumber) => Number(winningNumber));
 
-      const bonusNumberInput = await MissionUtils.Console.readLineAsync(
-        "\n보너스 번호를 입력해 주세요.\n"
-      );
+      const bonusNumberInput = await InputView.readBonusNumberInput();
 
       let winningAmount = 0;
       const counts = { FIRST: 0, SECOND: 0, THIRD: 0, FOURTH: 0, FIFTH: 0 };

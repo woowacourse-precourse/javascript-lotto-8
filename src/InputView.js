@@ -9,4 +9,8 @@ export default class InputView {
   static readWinningNumbersInput() {
     return MissionUtils.Console.readLineAsync(INPUT_MESSAGE.WINNING_NUMBERS);
   }
+
+  static readBonusNumberInput() {
+    return MissionUtils.Console.readLineAsync(INPUT_MESSAGE.BONUS_NUMBER);
+  }
 }
