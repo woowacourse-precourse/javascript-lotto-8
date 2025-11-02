@@ -27,4 +27,28 @@ describe("IOService 클래스 테스트", () => {
       expect(result).toBe("8000");
     });
   });
+
+  describe("displayBoughtLottos 메서드 테스트", () => {
+    test("구매한 로또 개수와 각 로또 번호를 출력한다.", () => {
+      const mockLotto1 = {
+        getNumbers: jest.fn().mockReturnValue([3, 11, 15, 29, 35, 44]),
+      };
+      const mockLotto2 = {
+        getNumbers: jest.fn().mockReturnValue([7, 14, 18, 23, 37, 42]),
+      };
+      const boughtLottos = [mockLotto1, mockLotto2];
+
+      IOService.displayBoughtLottos(boughtLottos);
+
+      expect(Console.print).toHaveBeenNthCalledWith(1, "2개를 구매했습니다.");
+      expect(Console.print).toHaveBeenNthCalledWith(
+        2,
+        "[3, 11, 15, 29, 35, 44]",
+      );
+      expect(Console.print).toHaveBeenNthCalledWith(
+        3,
+        "[7, 14, 18, 23, 37, 42]",
+      );
+    });
+  });
 });
