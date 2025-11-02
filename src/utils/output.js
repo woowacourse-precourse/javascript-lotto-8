@@ -10,22 +10,16 @@ export function printIssuedLottos(lottos) {
 }
 
 export function printWinningDetails(winningCounts, earningRate) {
+  const [first, second, third, fourth, fifth] = winningCounts;
+
   Console.print(PROMPT_MESSAGES.RESULT_HEADER);
+  Console.print(`3개 일치 (${LOTTO_CONFIG.FIFTH_PRIZE_AMOUNT.toLocaleString()}원) - ${fifth}개`);
+  Console.print(`4개 일치 (${LOTTO_CONFIG.FOURTH_PRIZE_AMOUNT.toLocaleString()}원) - ${fourth}개`);
+  Console.print(`5개 일치 (${LOTTO_CONFIG.THIRD_PRIZE_AMOUNT.toLocaleString()}원) - ${third}개`);
   Console.print(
-    `3개 일치 (${LOTTO_CONFIG.FIFTH_PRIZE_AMOUNT.toLocaleString()}원) - ${winningCounts[4]}개`
+    `5개 일치, 보너스 볼 일치 (${LOTTO_CONFIG.SECOND_PRIZE_AMOUNT.toLocaleString()}원) - ${second}개`
   );
-  Console.print(
-    `4개 일치 (${LOTTO_CONFIG.FOURTH_PRIZE_AMOUNT.toLocaleString()}원) - ${winningCounts[3]}개`
-  );
-  Console.print(
-    `5개 일치 (${LOTTO_CONFIG.THIRD_PRIZE_AMOUNT.toLocaleString()}원) - ${winningCounts[2]}개`
-  );
-  Console.print(
-    `5개 일치, 보너스 볼 일치 (${LOTTO_CONFIG.SECOND_PRIZE_AMOUNT.toLocaleString()}원) - ${winningCounts[1]}개`
-  );
-  Console.print(
-    `6개 일치 (${LOTTO_CONFIG.FIRST_PRIZE_AMOUNT.toLocaleString()}원) - ${winningCounts[0]}개`
-  );
+  Console.print(`6개 일치 (${LOTTO_CONFIG.FIRST_PRIZE_AMOUNT.toLocaleString()}원) - ${first}개`);
   Console.print(`총 수익률은 ${earningRate.toLocaleString()}%입니다.`);
 }
 
