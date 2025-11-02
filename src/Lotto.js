@@ -6,6 +6,7 @@ class Lotto {
   constructor(numbers) {
     const finalNumbers = numbers ?? this.#randomPicker();
     this.#validate(finalNumbers);
+    finalNumbers.sort((a, b) => a - b);
     this.#numbers = finalNumbers;
   }
 
