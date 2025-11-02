@@ -1,3 +1,5 @@
+import Validation from './utils/Validation.js';
+
 class Lotto {
   #numbers;
 
@@ -7,12 +9,17 @@ class Lotto {
   }
 
   #validate(numbers) {
-    if (numbers.length !== 6) {
-      throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
-    }
+    Validation.validateLottoNumbers(numbers);
   }
 
-  // TODO: 추가 기능 구현
+  getNumbers() {
+    return this.#numbers;
+  }
+
+  // 오름차순(작은 수 -> 큰 수) 정렬
+  getSortedNumbersString() {
+    return `[${[...this.#numbers].sort((a, b) => a - b).join(', ')}]`;
+  }
 }
 
 export default Lotto;
