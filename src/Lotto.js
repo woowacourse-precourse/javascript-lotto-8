@@ -29,6 +29,10 @@ class Lotto {
       return true;
     });
   }
+
+  getNumbers() {
+    return this.#numbers;
+  }
 }
 
 export default Lotto;
