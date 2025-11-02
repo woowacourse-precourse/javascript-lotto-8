@@ -8,44 +8,51 @@ import {
   validateWinningNumbersInput,
   validateBonusNumberInput,
 } from './utils/validators.js';
+import { parseCommaSeparatedNumbers, parseNumber } from './utils/parsers.js';
 import PROMPT_MESSAGES from './constants/promptMessages.js';
 
 class App {
   async #readPurchaseAmount() {
     const input = await readString(PROMPT_MESSAGES.PURCHASE_AMOUNT_INPUT);
     validatePurchaseAmountInput(input);
-    return Number(input);
+    return parseNumber(input);
   }
 
   async #readWinningNumbers() {
     const input = await readString(PROMPT_MESSAGES.WINNING_NUMBERS_INPUT);
     validateWinningNumbersInput(input);
-    return input;
+    return parseCommaSeparatedNumbers(input);
   }
 
   async #readBonusNumber() {
     const input = await readString(PROMPT_MESSAGES.BONUS_NUMBER_INPUT);
     validateBonusNumberInput(input);
-    return input;
+    return parseNumber(input);
   }
 
-  #parseWinningNumbers(winningNumbers) {
-    return winningNumbers.split(',').map((number) => Number(number.trim()));
+  async #purchaseLottos() {
+    const purchaseAmount = await this.#readPurchaseAmount();
+    const lottos = issueLottos(purchaseAmount);
+    printIssuedLottos(lottos);
+    return { purchaseAmount, lottos };
+  }
+
+  async #getWinningNumbers() {
+    const winningNumbersArray = await this.#readWinningNumbers();
+    const bonusNumber = await this.#readBonusNumber();
+    return new WinningNumbers(winningNumbersArray, bonusNumber);
+  }
+
+  #calculateAndPrintResults(winningNumbers, lottos, purchaseAmount) {
+    const { winningCounts, earningRate } = simulateLotto(winningNumbers, lottos, purchaseAmount);
+    printWinningDetails(winningCounts, earningRate);
   }
 
   async run() {
     try {
-      const purchaseAmount = await this.#readPurchaseAmount();
-      const lottos = issueLottos(purchaseAmount);
-      printIssuedLottos(lottos);
-
-      const winningNumbersArray = this.#parseWinningNumbers(await this.#readWinningNumbers());
-      const bonusNumber = await this.#readBonusNumber();
-      const winningNumbers = new WinningNumbers(winningNumbersArray, Number(bonusNumber));
-
-      const { winningCounts, earningRate } = simulateLotto(winningNumbers, lottos, purchaseAmount);
-
-      printWinningDetails(winningCounts, earningRate);
+      const { purchaseAmount, lottos } = await this.#purchaseLottos();
+      const winningNumbers = await this.#getWinningNumbers();
+      this.#calculateAndPrintResults(winningNumbers, lottos, purchaseAmount);
     } catch (error) {
       printErrorMessage(error.message);
     }
