@@ -6,5 +6,5 @@ export const GenerateRandomNumbers = () => {
     LOTTO_RANGE_NUMBER.MIN,
     LOTTO_RANGE_NUMBER.MAX,
     LOTTO_RANGE_NUMBER.LOTTO_NUMBER_COUNT
-  );
+  ).sort((a, b) => a - b);
 };
