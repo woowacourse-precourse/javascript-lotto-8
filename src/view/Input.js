@@ -6,11 +6,13 @@ class Input {
   }
 
   static async readWinningNumbers() {
-    return MissionUtils.Console.readLineAsync('당첨 번호를 입력해 주세요.\n');
+    return MissionUtils.Console.readLineAsync('\n당첨 번호를 입력해 주세요.\n');
   }
 
   static async readBonusNumber() {
-    return MissionUtils.Console.readLineAsync('보너스 번호를 입력해 주세요.\n');
+    return MissionUtils.Console.readLineAsync(
+      '\n보너스 번호를 입력해 주세요.\n'
+    );
   }
 }
 
