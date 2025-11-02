@@ -14,4 +14,8 @@ export default class LottoController {
       LOTTO_RANGE_NUMBER.LOTTO_NUMBER_COUNT
     );
   }
+
+  static sortLottoRandomNumbers(numbers) {
+    return [...numbers].sort((a, b) => a - b);
+  }
 }
