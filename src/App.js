@@ -22,9 +22,8 @@ class App {
       for (let lotto of lottoArray) {
         MissionUtils.Console.print(`[${lotto.getNumbers().join(", ")}]`);
       }
-      const winningNumbersInput = await MissionUtils.Console.readLineAsync(
-        "\n당첨 번호를 입력해 주세요.\n"
-      );
+      const winningNumbersInput = await InputView.readWinningNumbersInput();
+
       const winningNumbers = winningNumbersInput
         .split(",")
         .map((winningNumber) => Number(winningNumber));

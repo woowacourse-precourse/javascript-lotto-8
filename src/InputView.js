@@ -5,4 +5,8 @@ export default class InputView {
   static readPurchaseInput() {
     return MissionUtils.Console.readLineAsync(INPUT_MESSAGE.PURCHASE_INPUT);
   }
+
+  static readWinningNumbersInput() {
+    return MissionUtils.Console.readLineAsync(INPUT_MESSAGE.WINNING_NUMBERS);
+  }
 }

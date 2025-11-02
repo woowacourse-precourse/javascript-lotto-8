@@ -207,7 +207,8 @@
 ### 분리
 
 - InputView class
-  - purchaseInput(사용자 로또 구매금액 분리) : `InputView.readPurchaseInput()`;
+  - purchaseInput(사용자 로또 구매금액) : `InputView.readPurchaseInput()`;
+  - winningNumbersInput(로또 당첨 번호) : `InputView.readWinningNumbersInput()`;
 
 ## 테스트 사항
 

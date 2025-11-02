@@ -1,3 +1,4 @@
 export const INPUT_MESSAGE = {
   PURCHASE_INPUT: "구입금액을 입력해 주세요.\n",
+  WINNING_NUMBERS: "\n당첨 번호를 입력해 주세요.\n",
 };
