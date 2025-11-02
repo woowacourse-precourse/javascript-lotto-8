@@ -39,4 +39,18 @@ const validateWinningNumbers = (input) => {
   return numbers;
 };
 
-export { validatePurchaseAmount, validateWinningNumbers };
+const validateBonusNumber = (bonusNumber, winningNumbers) => {
+  if (Number.isNaN(bonusNumber)) {
+    throw new Error(ERROR.NOT_A_NUMBER);
+  }
+
+  if (bonusNumber < 1 || bonusNumber > 45) {
+    throw new Error(ERROR.INVALID_NUMBER_RANGE);
+  }
+
+  if (winningNumbers.includes(bonusNumber)) {
+    throw new Error(ERROR.DUPLICATED_BONUS);
+  }
+};
+
+export { validatePurchaseAmount, validateWinningNumbers, validateBonusNumber };

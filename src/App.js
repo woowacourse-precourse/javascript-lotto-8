@@ -2,6 +2,7 @@ import { Console } from '@woowacourse/mission-utils';
 import PurchaseAmount from './domain/PurchaseAmount.js';
 import LottoGenerator from './utils/LottoGenerator.js';
 import WinningNumbers from './domain/WinningNumbers.js';
+import BonusNumber from './domain/BonusNumber.js';
 import { MESSAGE } from './constants/message.js';
 
 class App {
@@ -21,6 +22,13 @@ class App {
     );
     const winningNumbers = new WinningNumbers(winningInput);
     Console.print(`당첨 번호: [${winningNumbers.getNumbers().join(', ')}]`);
+
+    const bonusInput = await Console.readLineAsync(MESSAGE.INPUT_BONUS_NUMBER);
+    const bonusNumber = new BonusNumber(
+      Number(bonusInput),
+      winningNumbers.getNumbers(),
+    );
+    Console.print(`보너스 번호: ${bonusNumber.value}`);
   }
 }
 
