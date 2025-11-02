@@ -1,6 +1,6 @@
 # javascript-lotto-precourse
 
-## > 📝 [Notion 정리 문서](https://amplified-pot-cae.notion.site/Week2-29375c00010a80ad9115c938847997cf?source=copy_link)
+## > 📝 [Notion 정리 문서](https://amplified-pot-cae.notion.site/Week-3-29f75c00010a8095b8a9fe7ea8fdb9f6?source=copy_link)
 
 학습내용, 구현 과정, 리팩토링 정리해놓은 문서입니다.
 
@@ -10,14 +10,14 @@
 
 - [x] 저장소 포크하고 클론
 - [x] README.md에 구현할 기능 목록 정리
-- [ ] Git 커밋 단위 기능 목록단위로 추가하고, 커밋 메시지 작성
-- [ ] indent depth를 3이 넘지 않도록 구현한다.
-- [ ] 3항 연산자를 쓰지 않는다.
-- [ ] 단일 책임 원칙
+- [x] Git 커밋 단위 기능 목록단위로 추가하고, 커밋 메시지 작성
+- [x] indent depth를 3이 넘지 않도록 구현한다.
+- [x] 3항 연산자를 쓰지 않는다.
+- [x] 단일 책임 원칙
 - [ ] Jest를 활용하여 테스트 코드로 확인한다.
 - [ ] 함수의 길이가 15라인을 넘어가지 않도록 한다.
-- [ ] else를 지양한다
-- [ ] 제공된 `Lotto` 클래스를 이용하여 구현한다.
+- [x] else를 지양한다
+- [x] 제공된 `Lotto` 클래스를 이용하여 구현한다.
 - [ ] `Lotto`에 `numbers` 이외의 필드를 추가할 수 없다.
 
 <br>
@@ -95,8 +95,8 @@
 
 ### 에러 처리
 
-- [ ] 잘못된 입력 시 `[ERROR]` 메시지 출력
-- [ ] 에러 발생 시 해당 지점부터 재입력
+- [x] 잘못된 입력 시 `[ERROR]` 메시지 출력
+- [x] 에러 발생 시 해당 지점부터 재입력
 
 ### 프로그램 제어
 
