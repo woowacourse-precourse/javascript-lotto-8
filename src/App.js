@@ -50,9 +50,11 @@ class App {
         else if (correctNumber === 3) winningAmout += 5000;
       }
 
+      const returnRate = (winningAmout / (lottoCount * 1000)) * 100;
       MissionUtils.Console.print("\n당첨 통계");
       MissionUtils.Console.print("---");
       MissionUtils.Console.print(winningAmout);
+      MissionUtils.Console.print(`총 수익률은 ${returnRate}%입니다.`);
     } catch (error) {
       MissionUtils.Console.print(`ERROR : ${error.message}`);
     }
