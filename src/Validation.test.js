@@ -79,3 +79,44 @@ describe('당첨 번호 유효성 검사 (validateWinningNumbers)', () => {
     expect(() => Validation.validateWinningNumbers(input)).toThrow(ERROR_MESSAGES.duplicateWinningNumbers);
   });
 });
+
+describe('보너스 번호 유효성 검사 (validateBonusNumber)', () => {
+  // 테스트용 당첨 번호
+  const winningNumbers = [1, 2, 3, 4, 5, 6];
+
+  // 1. 성공 케이스
+  test('유효한 보너스 번호가 입력되면, 해당 숫자를 반환한다.', () => {
+    const input = '7';
+    expect(Validation.validateBonusNumber(input, winningNumbers)).toBe(7);
+  });
+
+  // 2. 예외: 숫자가 아닌 경우
+  test('숫자가 아닌 값이 입력되면 에러를 발생시킨다.', () => {
+    const input = 'abc';
+    expect(() => Validation.validateBonusNumber(input, winningNumbers)).toThrow(ERROR_MESSAGES.invalidBonusNumber);
+  });
+
+  // 3. 예외: 공백 또는 빈 문자열
+  test('공백이나 빈 문자열이 입력되면 에러를 발생시킨다.', () => {
+    const inputEmpty = '';
+    const inputSpace = ' ';
+
+    expect(() => Validation.validateBonusNumber(inputEmpty, winningNumbers)).toThrow(ERROR_MESSAGES.invalidBonusNumber);
+    expect(() => Validation.validateBonusNumber(inputSpace, winningNumbers)).toThrow(ERROR_MESSAGES.invalidBonusNumber);
+  });
+
+  // 4. 예외: 번호가 1~45 범위를 벗어난 경우
+  test('번호가 1~45 범위를 벗어나면 에러를 발생시킨다.', () => {
+    const inputOver = '46';
+    const inputUnder = '0';
+
+    expect(() => Validation.validateBonusNumber(inputOver, winningNumbers)).toThrow(ERROR_MESSAGES.invalidBonusRange);
+    expect(() => Validation.validateBonusNumber(inputUnder, winningNumbers)).toThrow(ERROR_MESSAGES.invalidBonusNumber); // 0은 invalidBonusNumber로 처리
+  });
+
+  // 5. 예외: 당첨 번호와 중복된 경우
+  test('당첨 번호와 중복된 숫자가 입력되면 에러를 발생시킨다.', () => {
+    const input = '6';
+    expect(() => Validation.validateBonusNumber(input, winningNumbers)).toThrow(ERROR_MESSAGES.duplicateBonusNumber);
+  });
+});
