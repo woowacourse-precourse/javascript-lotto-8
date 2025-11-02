@@ -26,14 +26,20 @@ class Game {
     getResult(main, bonus) {
         const mainNumbers = main.split(',').map(Number);
         const bonusNumber = Number(bonus);
+        this.#getRank(mainNumbers, bonusNumber);
+
+        return this.#result;
+    }
+
+    #getRank(mainNumbers, bonusNumber) {
         this.#lottoes.forEach(lotto => {
             const lottoNumbers = lotto.getNumbers();
-            const count = mainNumbers.filter(number => lottoNumbers.includes(number)).length;
+            const includeList = mainNumbers.filter(number => lottoNumbers.includes(number));
+            const includeCount = includeList.length;
             const correctBonus = lottoNumbers.includes(bonusNumber);
-            const answer = this.#sortRank(count, correctBonus);
-            if (answer !== undefined) this.#result[answer] += 1;
+            const index = this.#sortRank(includeCount, correctBonus);
+            if (index !== undefined) this.#result[index] += 1;
         })
-        return this.#result;
     }
 
     #sortRank(count, correctBonus) {
