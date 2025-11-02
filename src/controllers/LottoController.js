@@ -7,7 +7,6 @@ class LottoController {
   async run() {
     try {
       const purchaseAmount = await InputView.readAmount();
-      OutputView.printEmptyLine();
       const lottoTicket = new LottoTicket(purchaseAmount);
 
       OutputView.printIssueLottoTicket(
@@ -16,9 +15,7 @@ class LottoController {
       );
 
       const winningNumbersArray = await InputView.readWinningNumbers();
-      OutputView.printEmptyLine();
       const bonusNumber = await InputView.readBonusNumber();
-      OutputView.printEmptyLine();
 
       const winningNumbers = new WinningNumbers(
         winningNumbersArray,
