@@ -22,7 +22,7 @@ class LotteryController {
   async purchaseAndIssue(readLineAsync) {
     printPurchaseAmountGuide();
     const amount = Number(await readLineAsync('> '));
-    Console.print('\n');
+    Console.print('');
     validateAmount(amount);
 
     const numbersArr = TicketFactory.generate(amount / 1000);
@@ -35,7 +35,7 @@ class LotteryController {
     const input = await readLineAsync('> ');
     const parts = input.split(',');
     const main = parts.map(n => Number(n.trim()));
-    Console.print('\n');
+    Console.print('');
     validateLottoNumbers(main);
     this.#main = main;
 
@@ -45,7 +45,7 @@ class LotteryController {
   async inputBonusNumber(readLineAsync) {
     printBonusNumberGuide();
     const bonus = Number(await readLineAsync('> '));
-    Console.print('\n');
+    Console.print('');
     validateBonus(bonus, this.#main);
     this.#bonus = bonus;
 
