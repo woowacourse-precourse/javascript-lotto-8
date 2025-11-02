@@ -1,9 +1,8 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import Lotto from "./Lotto.js";
 import { RANK_MONEY } from "./constants.js";
 import InputView from "./InputView.js";
-import LottoController from "./LottoController.js";
 import OutputView from "./OutputView.js";
+import LottoController from "./LottoController.js";
 
 class App {
   async run() {
@@ -12,12 +11,8 @@ class App {
       const lottoCount = LottoController.calculateLottoCount(purchaseInput);
       OutputView.printLottoCount(lottoCount);
 
-      const lottoArray = [];
-      for (let i = 0; i < lottoCount; i++) {
-        const numbers = GenerateRandomNumbers();
-        const lotto = new Lotto(numbers);
-        lottoArray.push(lotto);
-      }
+      const lottoArray = LottoController.generateRandomNumbers(lottoCount);
+
       for (let lotto of lottoArray) {
         MissionUtils.Console.print(`[${lotto.getNumbers().join(", ")}]`);
       }

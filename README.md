@@ -219,6 +219,7 @@
     - 1000원 단위 여부 판별 : `Validator.validateThousandUnit()`
 - LottoController class
   - calculateLottoCount(사용자 구매 로또 장수) : `LottoController.calculateLottoCount(purchaseInput)` : 입력 금액 토대로 몇 장 구매했는지 반환
+  - generateLottoRandomNumbers(로또 한장에 랜덤한 번호값) : `LottoController.generateLottoRandomNumbers()` : 한장에 랜덤한 번호를 반환
 - OutputView class
   - printLottoCount : `OutputView.printLottoCount(lottoCount);`
 
