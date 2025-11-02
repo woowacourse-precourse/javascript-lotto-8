@@ -1,4 +1,4 @@
-import { validateNumber } from "./util/validateNumber.js";
+import { validateNumber } from "./utils/validateNumber.js";
 
 export function catchAmountError(inputs) {
   const amount = Number(inputs.trim());
