@@ -6,6 +6,7 @@ export function validateUnique(inputs) {
       return number === winningNumbers[index + 1];
     })
   ) {
-    throw new Error("[ERROR} 로또 번호는 중복될 수 없습니다.");
+    throw new Error("[ERROR] 로또 번호는 중복될 수 없습니다.");
+    
   }
 }

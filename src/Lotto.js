@@ -1,5 +1,7 @@
 import { Console, MissionUtils } from "@woowacourse/mission-utils";
 import { getLottoNumbers } from "./lotto/getLottoNumbers.js";
+import { validateUnique } from "./utils/validateUnique.js";
+import { validateRange } from "./utils/validateRange.js";
 
 class Lotto {
   #numbers;
@@ -13,11 +15,15 @@ class Lotto {
     if (numbers.length !== 6) {
       throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
     }
+
+    validateUnique(numbers);
+
+    numbers.forEach((number) => validateRange(number));
   }
 
   // TODO: 추가 기능 구현
-  // 클래스를 잘 몰라 미리 작성 후 하려다  실패했습니다.
-  // 먼저 작성한 함수는 활용하여 클래스 메서드 명이 비슷합니다.
+  // 클래스를 잘 몰라  함수 미리 작성 후 하려다  실패
+  // 먼저 작성한 함수는 활용
 
   static getRandomNumbers() {
     return getLottoNumbers();
@@ -39,7 +45,7 @@ class Lotto {
       .map(() => Lotto.getSet());
 
     numbersSets.forEach((set) => {
-      Console.print(`[${set.getNumbers().join(",")}]`);
+      Console.print(`[${set.getNumbers().join(", ")}]`);
     });
 
     return numbersSets;
@@ -75,6 +81,27 @@ class Lotto {
       `5개 일치, 보너스 볼 일치 (30,000,000원) - ${resultCounts["5+bonus"]}개`
     );
     Console.print(`6개 일치 (2,000,000,000원) - ${resultCounts[6]}개`);
+
+    return resultCounts;
+  }
+
+  static calRate(resultCounts, amount) {
+    const money = {
+      3: 5000,
+      4: 50000,
+      5: 1500000,
+      "5+bonus": 30000000,
+      6: 2000000000,
+    };
+    let total =
+      resultCounts[3] * money[3] +
+      resultCounts[4] * money[4] +
+      resultCounts[5] * money[5] +
+      resultCounts["5+bonus"] * money["5+bonus"] +
+      resultCounts[6] * money[6];
+
+    const rate = (total / amount) * 100;
+    Console.print(`총 수익률은 ${Math.round(rate * 100) / 100}%입니다.`);
   }
 }
 

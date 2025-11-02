@@ -6,23 +6,32 @@ import Lotto from "./Lotto.js";
 
 class App {
   async run() {
-    const amount = await Console.readLineAsync("구입금액을 입력해 주세요.");
-    const LOTTO_COUNT = amount / 1000;
-    catchAmountError(amount);
+    try {
+      const amount = await Console.readLineAsync("구입금액을 입력해 주세요.");
+      const LOTTO_COUNT = amount / 1000;
+      catchAmountError(amount);
 
-    Console.print(`${LOTTO_COUNT}개를 구매했습니다.`);
-    const LottoNumbers = Lotto.getNumbersSets(LOTTO_COUNT);
+      Console.print(`${LOTTO_COUNT}개를 구매했습니다.`);
+      const LottoNumbers = Lotto.getNumbersSets(LOTTO_COUNT);
 
-    const winningNumbers = await Console.readLineAsync(
-      "당첨 번호를 입력해 주세요."
-    );
-    catchwinningNumbersError(winningNumbers);
-    const bonusNumber = await Console.readLineAsync(
-      "보너스 번호를 입력해 주세요."
-    );
-    catchBonusNumberError(bonusNumber);
+      const winningNumbers = await Console.readLineAsync(
+        "당첨 번호를 입력해 주세요."
+      );
+      catchwinningNumbersError(winningNumbers);
+      const bonusNumber = await Console.readLineAsync(
+        "보너스 번호를 입력해 주세요."
+      );
+      catchBonusNumberError(bonusNumber);
 
-    Lotto.getLottoResult(LottoNumbers, winningNumbers, bonusNumber);
+      const resultCounts = Lotto.getLottoResult(
+        LottoNumbers,
+        winningNumbers,
+        bonusNumber
+      );
+      Lotto.calRate(resultCounts, amount);
+    } catch (error) {
+      Console.print(error.message);
+    }
   }
 }
 
