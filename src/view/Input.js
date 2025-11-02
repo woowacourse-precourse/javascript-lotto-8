@@ -1,18 +1,17 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
+import { INPUT_MESSAGE } from '../constant/index.js';
 
 class Input {
   static async readMoney() {
-    return MissionUtils.Console.readLineAsync('구입금액을 입력해 주세요.\n');
+    return MissionUtils.Console.readLineAsync(INPUT_MESSAGE.MONEY);
   }
 
   static async readWinningNumbers() {
-    return MissionUtils.Console.readLineAsync('\n당첨 번호를 입력해 주세요.\n');
+    return MissionUtils.Console.readLineAsync(INPUT_MESSAGE.WINNING_NUMBERS);
   }
 
   static async readBonusNumber() {
-    return MissionUtils.Console.readLineAsync(
-      '\n보너스 번호를 입력해 주세요.\n'
-    );
+    return MissionUtils.Console.readLineAsync(INPUT_MESSAGE.BONUS_NUMBER);
   }
 }
 
