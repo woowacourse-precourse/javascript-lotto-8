@@ -1,4 +1,4 @@
-import { ERROR_MESSAGES, LOTTO_SETTINGS } from './Constants';
+import { ERROR_MESSAGES, LOTTO_SETTINGS } from './Constants.js';
 
 class Lotto {
   #numbers;
