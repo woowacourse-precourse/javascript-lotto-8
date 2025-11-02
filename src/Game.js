@@ -20,7 +20,7 @@ class Game {
     };
 
     constructor(money) {
-        this.#money = money;
+        this.#money = Number(money);
         const gameCount = this.#money / 1000;
 
         for (let i = 0; i < gameCount; i += 1) {
@@ -66,8 +66,8 @@ class Game {
     #sortRank(count, correctBonus) {
         if (count === 3) return '3개 일치';
         if (count === 4) return '4개 일치';
-        if (count === 5) return '5개 일치';
         if (count === 5 && correctBonus) return '5개 일치, 보너스 볼 일치';
+        if (count === 5) return '5개 일치';
         if (count === 6) return '6개 일치';
         return;
     }
