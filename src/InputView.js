@@ -11,8 +11,12 @@ export default class InputView {
     return purchaseInput;
   }
 
-  static readWinningNumbersInput() {
-    return MissionUtils.Console.readLineAsync(INPUT_MESSAGE.WINNING_NUMBERS);
+  static async readWinningNumbersInput() {
+    const winningNumbersInput = await MissionUtils.Console.readLineAsync(
+      INPUT_MESSAGE.WINNING_NUMBERS
+    );
+
+    return winningNumbersInput;
   }
 
   static readBonusNumberInput() {

@@ -39,4 +39,12 @@ export default class Validator {
 
     return purchaseInput;
   }
+
+  static validateWinningNumberNotEmpty(winningNumbersInput) {
+    const parts = winningNumbersInput.split(",").map((part) => part.trim());
+    if (parts.some((part) => part.length === 0))
+      throw new Error("[ERROR] 당첨 번호에 비어있는 부분이 있습니다.");
+  }
+
+  static validWinningNumbersInput(winningNumbersInput) {}
 }
