@@ -6,6 +6,10 @@ export const ERROR_MESSAGES = Object.freeze({
   notANumber: '[ERROR] 숫자가 아닙니다.',
   notInThousands: '[ERROR] 1,000원 단위로 입력해야 합니다.',
   notPositive: '[ERROR] 0보다 큰 금액을 입력해야 합니다.',
+
+  invalidLottoLength: `[ERROR] 로또 번호는 ${LOTTO_SETTINGS.numberCount}개여야 합니다.`,
+  duplicateLottoNumbers: '[ERROR] 로또 번호는 중복될 수 없습니다.',
+  invalidLottoRange: `[ERROR] 로또 번호는 ${LOTTO_SETTINGS.minNumber}부터 ${LOTTO_SETTINGS.maxNumber} 사이의 숫자여야 합니다.`,
 });
 
 export const LOTTO_SETTINGS = Object.freeze({
