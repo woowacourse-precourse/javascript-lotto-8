@@ -23,7 +23,8 @@ class App {
 
     MissionUtils.Console.print(`\n${lottoCount}개를 구매했습니다.`);
     for (let i = 0; i < lottoCount; i++) {
-      MissionUtils.Console.print(lottos[i].getNumbers());
+      const formattedNumbers = `[${lottos[i].getNumbers().join(", ")}]`;
+      MissionUtils.Console.print(formattedNumbers);
     }
 
     let inputWinNum = await MissionUtils.Console.readLineAsync(
@@ -96,7 +97,7 @@ class App {
     MissionUtils.Console.print("\n당첨 통계");
     MissionUtils.Console.print("---");
     result.winStandard.forEach((rule, idx) => {
-       MissionUtils.Console.print(`${labels[idx]} - ${rule.count}개`);
+      MissionUtils.Console.print(`${labels[idx]} - ${rule.count}개`);
     });
 
     MissionUtils.Console.print(`총 수익률은 ${rate}%입니다.`);
