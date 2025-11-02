@@ -1,5 +1,7 @@
+import { Console } from "@woowacourse/mission-utils";
 import { LottoGenerator } from "./service/LottoGenerator.js";
 import { PurchaseCalculator } from "./service/PurchaseCalculator.js";
+import { Rank } from "./service/Rank.js";
 import {
   CheckBonusMatch,
   CompareCount,
@@ -33,9 +35,15 @@ class App {
       splitWinngValue
     );
 
-    CompareCount(compareVaules);
+    const compareCount = CompareCount(compareVaules);
 
-    CheckBonusMatch(generateLotto, bonusValue);
+    const checkBonusMatch = CheckBonusMatch(
+      generateLotto,
+      bonusValue
+    );
+
+    const rank = Rank(compareCount, checkBonusMatch);
+    Console.print(rank);
   }
 }
 

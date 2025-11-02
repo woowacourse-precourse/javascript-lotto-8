@@ -8,6 +8,7 @@ export function CompareVaules(
     const compareVaules = lotto.filter((num) =>
       splitWinngValue.includes(num)
     );
+    Console.print(compareVaules);
     return compareVaules;
   });
   return results;
