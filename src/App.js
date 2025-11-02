@@ -7,40 +7,72 @@ import {
   validatePurchaseAmountInput,
   validateWinningNumbersInput,
   validateBonusNumberInput,
+  validateLottoNumbers,
 } from './utils/validators.js';
 import { parseCommaSeparatedNumbers, parseNumber } from './utils/parsers.js';
 import PROMPT_MESSAGES from './constants/promptMessages.js';
 
 class App {
   async #readPurchaseAmount() {
-    const input = await readString(PROMPT_MESSAGES.PURCHASE_AMOUNT_INPUT);
-    validatePurchaseAmountInput(input);
-    return parseNumber(input);
+    while (true) {
+      try {
+        const input = await readString(PROMPT_MESSAGES.PURCHASE_AMOUNT_INPUT);
+        validatePurchaseAmountInput(input);
+        return parseNumber(input);
+      } catch (error) {
+        printErrorMessage(error.message);
+      }
+    }
   }
 
   async #readWinningNumbers() {
-    const input = await readString(PROMPT_MESSAGES.WINNING_NUMBERS_INPUT);
-    validateWinningNumbersInput(input);
-    return parseCommaSeparatedNumbers(input);
+    while (true) {
+      try {
+        const input = await readString(PROMPT_MESSAGES.WINNING_NUMBERS_INPUT);
+        validateWinningNumbersInput(input);
+        return parseCommaSeparatedNumbers(input);
+      } catch (error) {
+        printErrorMessage(error.message);
+      }
+    }
   }
 
   async #readBonusNumber() {
-    const input = await readString(PROMPT_MESSAGES.BONUS_NUMBER_INPUT);
-    validateBonusNumberInput(input);
-    return parseNumber(input);
+    while (true) {
+      try {
+        const input = await readString(PROMPT_MESSAGES.BONUS_NUMBER_INPUT);
+        validateBonusNumberInput(input);
+        return parseNumber(input);
+      } catch (error) {
+        printErrorMessage(error.message);
+      }
+    }
   }
 
   async #purchaseLottos() {
-    const purchaseAmount = await this.#readPurchaseAmount();
-    const lottos = issueLottos(purchaseAmount);
-    printIssuedLottos(lottos);
-    return { purchaseAmount, lottos };
+    while (true) {
+      try {
+        const purchaseAmount = await this.#readPurchaseAmount();
+        const lottos = issueLottos(purchaseAmount);
+        printIssuedLottos(lottos);
+        return { purchaseAmount, lottos };
+      } catch (error) {
+        printErrorMessage(error.message);
+      }
+    }
   }
 
   async #getWinningNumbers() {
-    const winningNumbersArray = await this.#readWinningNumbers();
-    const bonusNumber = await this.#readBonusNumber();
-    return new WinningNumbers(winningNumbersArray, bonusNumber);
+    while (true) {
+      try {
+        const winningNumbersArray = await this.#readWinningNumbers();
+        validateLottoNumbers(winningNumbersArray);
+        const bonusNumber = await this.#readBonusNumber();
+        return new WinningNumbers(winningNumbersArray, bonusNumber);
+      } catch (error) {
+        printErrorMessage(error.message);
+      }
+    }
   }
 
   #calculateAndPrintResults(winningNumbers, lottos, purchaseAmount) {
@@ -49,13 +81,9 @@ class App {
   }
 
   async run() {
-    try {
-      const { purchaseAmount, lottos } = await this.#purchaseLottos();
-      const winningNumbers = await this.#getWinningNumbers();
-      this.#calculateAndPrintResults(winningNumbers, lottos, purchaseAmount);
-    } catch (error) {
-      printErrorMessage(error.message);
-    }
+    const { purchaseAmount, lottos } = await this.#purchaseLottos();
+    const winningNumbers = await this.#getWinningNumbers();
+    this.#calculateAndPrintResults(winningNumbers, lottos, purchaseAmount);
   }
 }
 
