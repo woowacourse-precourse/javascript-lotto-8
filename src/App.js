@@ -24,6 +24,8 @@ class App {
 
       // 당첨 번호
       const winningNumbers = await this.#getValidWinningNumbers();
+      // 보너스 번호
+      const bonusNumber = await this.#getValidBonusNumber(winningNumbers);
     } catch (err) {
       Console.print(err.message);
     }
@@ -55,6 +57,23 @@ class App {
         const numbersInput = await InputView.readWinningNumbers();
         const validNumbers = Validation.validateWinningNumbers(numbersInput);
         return validNumbers;
+      } catch (error) {
+        Console.print(error.message);
+      }
+    }
+  }
+
+  /**
+   * 유효한 보너스 번호를 입력받을 때까지 반복합니다.
+   * @param {number[]} winningNumbers - 중복 검사를 위한 당첨 번호 배열
+   * @returns {Promise<number>} 유효성 검사를 통과한 보너스 번호
+   */
+  async #getValidBonusNumber(winningNumbers) {
+    while (true) {
+      try {
+        const numberInput = await InputView.readBonusNumber();
+        const validNumber = Validation.validateBonusNumber(numberInput, winningNumbers);
+        return validNumber;
       } catch (error) {
         Console.print(error.message);
       }
