@@ -56,9 +56,9 @@
 ### 로또 발행
 
 - [ ] 구입 금액으로 로또 구매 개수 계산
-- [ ] 랜덤으로 로또 번호 생성 (1~45 중 중복 없이 6개)
-- [ ] 로또 번호를 오름차순으로 정렬
-- [ ] 생성된 로또 목록 저장
+- [x] 랜덤으로 로또 번호 생성 (1~45 중 중복 없이 6개)
+- [x] 로또 번호를 오름차순으로 정렬
+- [x] 생성된 로또 목록 저장
 
 ### 당첨 확인
 
@@ -120,23 +120,21 @@
 src/
 ├── App.js                          # 프로그램 실행
 │
-├── domain/
+├── entity/
 │   ├── Lotto.js                    # 로또 클래스
 │   ├── LottoIssuer.js              # 로또 발행 담당
 │   ├── LottoDraw.js                # 당첨 번호 + 보너스 번호
 │   └── LottoResult.js              # 당첨 결과 계산 및 수익률
 │
-├── validator/
+├── utils/
 │   ├── PurchaseAmountValidator.js  # 구입 금액 검증
 │   ├── LottoNumberValidator.js     # 로또 번호 검증
 │   └── BonusNumberValidator.js     # 보너스 번호 검증
 │
 ├── controller/
-│   └── GameController.js      # 전체 게임 흐름 제어
-│
-├── view/
 │   ├── Input.js                # 사용자 입력
-│   └── Output.js               # 결과 출력
+│   ├── Output.js               # 결과 출력
+│   └── GameController.js       # 전체 게임 흐름 제어
 │
 └── constants/
     ├── Constants.js                # 상수 (프롬프트, 에러 등)
