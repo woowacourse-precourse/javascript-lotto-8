@@ -30,4 +30,26 @@ describe("WinningService 클래스 테스트", () => {
       expect(winningResults).toEqual(expectedResults);
     });
   });
+
+  describe("getMatchCount 메서드 테스트", () => {
+    test("로또 번호와 당첨 번호를 입력받아 일치하는 번호의 개수를 반환한다.", () => {
+      const lotto = [1, 2, 3, 4, 5, 6];
+      const winningNumbers = [4, 5, 6, 7, 8, 9];
+
+      const matchCount = WinningService.getMatchedCount(lotto, winningNumbers);
+
+      expect(matchCount).toBe(3);
+    });
+  });
+
+  describe("checkBonusNumber 메서드 테스트", () => {
+    test("로또 번호와 보너스 번호를 입력받아 보너스 번호가 일치하는지 여부를 반환한다.", () => {
+      const lotto = [1, 2, 3, 4, 5, 6];
+      const bonusNumber = 6;
+
+      const isMatched = WinningService.checkIsMatchedBonus(lotto, bonusNumber);
+
+      expect(isMatched).toBe(true);
+    });
+  });
 });
