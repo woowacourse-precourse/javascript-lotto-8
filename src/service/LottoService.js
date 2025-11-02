@@ -1,5 +1,5 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
-import Lotto from '../model/Lotto';
+import Lotto from '../model/Lotto.js';
 
 class LottoService {
   #money;

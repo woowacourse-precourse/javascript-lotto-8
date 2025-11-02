@@ -1,5 +1,5 @@
-import { LOTTO } from '../constant';
-import { isDivided, isPositiveInteger } from '../utils/validate';
+import { LOTTO } from '../constant/index.js';
+import { isDivided, isPositiveInteger } from '../utils/validate.js';
 
 class Money {
   #amount;

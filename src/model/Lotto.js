@@ -2,7 +2,7 @@ import {
   isDuplicate,
   isEveryInRange,
   isValidLottoLength,
-} from '../utils/validate';
+} from '../utils/validate.js';
 
 export default class Lotto {
   #numbers;
