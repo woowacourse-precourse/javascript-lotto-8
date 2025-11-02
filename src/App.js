@@ -1,6 +1,7 @@
 import { LottoGenerator } from "./service/LottoGenerator.js";
 import { PurchaseCalculator } from "./service/PurchaseCalculator.js";
 import {
+  CheckBonusMatch,
   CompareCount,
   CompareVaules,
 } from "./service/Result.js";
@@ -29,11 +30,12 @@ class App {
     );
     const compareVaules = CompareVaules(
       generateLotto,
-      splitWinngValue,
-      bonusValue
+      splitWinngValue
     );
 
     CompareCount(compareVaules);
+
+    CheckBonusMatch(generateLotto, bonusValue);
   }
 }
 

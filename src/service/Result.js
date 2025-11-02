@@ -2,8 +2,7 @@ import { Console } from "@woowacourse/mission-utils";
 
 export function CompareVaules(
   generateLotto,
-  splitWinngValue,
-  bonusValue
+  splitWinngValue
 ) {
   const results = generateLotto.map((lotto) => {
     const compareVaules = lotto.filter((num) =>
@@ -17,4 +16,15 @@ export function CompareVaules(
 export function CompareCount(compareVaules) {
   const compareCount = compareVaules.length;
   return compareCount;
+}
+
+export function CheckBonusMatch(
+  generateLotto,
+  bonusNumber
+) {
+  const checkBonusMatch = generateLotto.map((lotto) =>
+    lotto.includes(Number(bonusNumber))
+  );
+
+  return checkBonusMatch;
 }
