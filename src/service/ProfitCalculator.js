@@ -6,5 +6,6 @@ export function ProfitCalculator(totalPrize, amoutValue) {
     return 0;
   const rate = (totalPrize / lottoPaid) * 100;
   const profit = Math.round(rate * 10) / 10;
-  Console.print(profit);
+
+  return profit;
 }

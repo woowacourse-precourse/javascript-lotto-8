@@ -24,7 +24,7 @@
 - [x] 총 상금 계산(PrizeCalculate.js )
 - [x] 수익률 계산( 로또 수익 / 구입 금액) \*100 (ProfitCalculator.js)
   - [x] 소수점 둘째 자리에서 반올림
-- [ ] 수익률 출력 (OutputView.js)
+- [x] 수익률 출력 (OutputView.js)
 
 - [ ] 에러처리
 

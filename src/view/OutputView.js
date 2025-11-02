@@ -1,11 +1,11 @@
 import { Console } from "@woowacourse/mission-utils";
 
-export async function OutputLottoNumber(lottoNumber) {
+export function OutputLottoNumber(lottoNumber) {
   Console.print("");
   Console.print(`${lottoNumber}개를 구매했습니다.`);
 }
 
-export async function OutputLottoValue(
+export function OutputLottoValue(
   lottoNumber,
   generateLotto
 ) {
@@ -15,7 +15,7 @@ export async function OutputLottoValue(
   Console.print("");
 }
 
-export async function OutputStatistics(totalRank) {
+export function OutputStatistics(totalRank) {
   Console.print("");
   Console.print("당첨 통계");
   Console.print("---");
@@ -34,4 +34,8 @@ export async function OutputStatistics(totalRank) {
   Console.print(
     `6개 일치 (2,000,000,000원) - ${totalRank.FIRST}개`
   );
+}
+
+export function OutputProfit(profit) {
+  Console.print(`총 수익률은 ${profit}%입니다.`);
 }

@@ -15,6 +15,7 @@ import {
 import {
   OutputLottoNumber,
   OutputLottoValue,
+  OutputProfit,
   OutputStatistics,
 } from "./view/OutputView.js";
 import { calculateTotalPrize } from "./service/PrizeCalculate.js";
@@ -53,7 +54,8 @@ class App {
 
     OutputStatistics(totalRank);
 
-    ProfitCalculator(totalPrize, amoutValue);
+    const profit = ProfitCalculator(totalPrize, amoutValue);
+    OutputProfit(profit);
   }
 }
 
