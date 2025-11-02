@@ -55,5 +55,19 @@ describe('게임 결과 테스트', () => {
     };
 
     expect(result).toEqual(mockResult);
+  }),
+  
+  test('당첨 등수를 기준으로 수익률을 계산한다.', () => {
+    const mockResult = {
+        '3개 일치': 1,
+        '4개 일치': 0,
+        '5개 일치': 0,
+        '5개 일치, 보너스 볼 일치': 0,
+        '6개 일치': 0,
+    };
+    const game = new Game(8000);
+    const result = game.getPercent(mockResult);
+
+    expect(result).toBe(62.5);
   })
 })
