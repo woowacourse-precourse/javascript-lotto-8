@@ -1,4 +1,5 @@
 import { ERROR } from '../constants/Constants.js';
+import { LOTTO } from '../constants/LottoConstants.js';
 
 class DrawNumberValidator {
   validate(numbers) {
@@ -9,7 +10,8 @@ class DrawNumberValidator {
   }
 
   validateLength(numbers) {
-    if (numbers.length !== 6) throw new Error(ERROR.INVALID_NUMBER_LENGTH);
+    if (numbers.length !== LOTTO.NUMBER_COUNT)
+      throw new Error(ERROR.INVALID_NUMBER_LENGTH);
   }
 
   validateNumbers(numbers) {
@@ -27,7 +29,7 @@ class DrawNumberValidator {
 
   validateRange(numbers) {
     numbers.forEach((num) => {
-      if (Number(num) < 1 || Number(num) > 45)
+      if (Number(num) < LOTTO.MIN_NUMBER || Number(num) > LOTTO.MAX_NUMBER)
         throw new Error(ERROR.INVALID_RANGE);
     });
   }

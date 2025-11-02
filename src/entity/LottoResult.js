@@ -48,7 +48,7 @@ class LottoResult {
 
   calculateProfit(purchaseAmount) {
     const total = this.getPrize();
-    const rate = total / purchaseAmount / 10; //금액이 아니라 로또 개수 받아옴
+    const rate = (total / purchaseAmount) * 100;
     return Math.round(rate * 100) / 100;
   }
 
