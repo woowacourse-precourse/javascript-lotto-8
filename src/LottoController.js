@@ -18,4 +18,14 @@ export default class LottoController {
   static sortLottoRandomNumbers(numbers) {
     return [...numbers].sort((a, b) => a - b);
   }
+
+  static generateLottos(lottoCount) {
+    const lottoArray = [];
+    for (let i = 0; i < lottoCount; i++) {
+      const rawRandomNumbers = this.generateLottoRandomNumbers();
+      const sortRandomNumbers = this.sortLottoRandomNumbers(rawRandomNumbers);
+      lottoArray.push(new Lotto(sortRandomNumbers));
+    }
+    return lottoArray;
+  }
 }

@@ -11,7 +11,7 @@ class App {
       const lottoCount = LottoController.calculateLottoCount(purchaseInput);
       OutputView.printLottoCount(lottoCount);
 
-      const lottoArray = LottoController.generateRandomNumbers(lottoCount);
+      const lottoArray = LottoController.generateLottos(lottoCount);
 
       for (let lotto of lottoArray) {
         MissionUtils.Console.print(`[${lotto.getNumbers().join(", ")}]`);
