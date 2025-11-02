@@ -1,10 +1,15 @@
+import App from "../src/App";
 import {
   BONUS_ERRORS,
   LOTTO_ERRORS,
   PRICE_ERRORS,
   WIN_NUMS_ERRORS,
 } from "../src/errorMessages.js";
-import { parseBonusNum, parsePrice, parseWinNums } from "../src/InputValidator.js";
+import {
+  parseBonusNum,
+  parsePrice,
+  parseWinNums,
+} from "../src/InputValidator.js";
 import Lotto from "../src/Lotto.js";
 
 describe("로또 클래스 테스트", () => {
@@ -81,6 +86,9 @@ describe("당첨 번호 테스트", () => {
     expect(() => {
       parseWinNums("1, 2, 3, 4, , ");
     }).toThrow("[ERROR] " + WIN_NUMS_ERRORS.EMPTY);
+    expect(() => {
+      parseWinNums(" ");
+    }).toThrow("[ERROR] " + WIN_NUMS_ERRORS.EMPTY);
   });
 
   test("당첨 번호는 숫자가 아니면 예외를 발생한다.", () => {
@@ -120,5 +128,127 @@ describe("보너스 번호 테스트", () => {
   test("정상적인 보너스 번호면 예외가 발생하지 않는다.", () => {
     expect(() => parseBonusNum("7", winNums)).not.toThrow();
     expect(() => parseBonusNum("45", winNums)).not.toThrow();
+  });
+});
+
+describe("로또 당첨 결과 계산 테스트", () => {
+  let app;
+
+  beforeEach(() => {
+    app = new App();
+  });
+
+  describe("로또 당첨 결과 계산 테스트", () => {
+    let app;
+    const winStandardTemplate = [
+      { match: 3, bonus: false, prize: 5000, count: 0 },
+      { match: 4, bonus: false, prize: 50000, count: 0 },
+      { match: 5, bonus: false, prize: 1500000, count: 0 },
+      { match: 5, bonus: true, prize: 30000000, count: 0 },
+      { match: 6, bonus: false, prize: 2000000000, count: 0 },
+    ];
+
+    beforeEach(() => {
+      app = new App();
+    });
+
+    const testCases = [
+      {
+        numbers: [1, 2, 3, 7, 8, 9],
+        winNums: [10, 11, 13, 14, 15, 16],
+        bonus: 13,
+        expectedIndex: null,
+        expectedPrize: 0,
+        desc: "보너스만 일치 시 당첨 안됨",
+      },
+      {
+        numbers: [1, 2, 3, 7, 8, 9],
+        winNums: [10, 11, 12, 14, 15, 16],
+        bonus: 13,
+        expectedIndex: null,
+        expectedPrize: 0,
+        desc: "0개 일치 시 당첨 안됨",
+      },
+      {
+        numbers: [1, 2, 3, 7, 8, 9],
+        winNums: [1, 11, 12, 14, 15, 16],
+        bonus: 13,
+        expectedIndex: null,
+        expectedPrize: 0,
+        desc: "1개 일치 시 당첨 안됨",
+      },
+      {
+        numbers: [1, 2, 3, 7, 8, 9],
+        winNums: [1, 2, 12, 14, 15, 16],
+        bonus: 13,
+        expectedIndex: null,
+        expectedPrize: 0,
+        desc: "2개 일치 시 당첨 안됨",
+      },
+      {
+        numbers: [1, 2, 3, 7, 8, 9],
+        winNums: [1, 2, 3, 14, 15, 16],
+        bonus: 13,
+        expectedIndex: 0,
+        expectedPrize: 5000,
+        desc: "3개 일치 시 5,000원 당첨",
+      },
+      {
+        numbers: [1, 2, 3, 7, 8, 9],
+        winNums: [1, 2, 3, 7, 15, 16],
+        bonus: 13,
+        expectedIndex: 1,
+        expectedPrize: 50000,
+        desc: "4개 일치 시 50,000원 당첨",
+      },
+      {
+        numbers: [1, 2, 3, 7, 8, 9],
+        winNums: [1, 2, 3, 7, 8, 16],
+        bonus: 13,
+        expectedIndex: 2,
+        expectedPrize: 1500000,
+        desc: "5개 일치 시 1,500,000원 당첨",
+      },
+      {
+        numbers: [1, 2, 3, 4, 5, 7],
+        winNums: [1, 2, 3, 4, 5, 6],
+        bonus: 7,
+        expectedIndex: 3,
+        expectedPrize: 30000000,
+        desc: "5개 + 보너스 일치 시 30,000,000원 당첨",
+      },
+      {
+        numbers: [1, 2, 3, 4, 5, 6],
+        winNums: [1, 2, 3, 4, 5, 6],
+        bonus: 7,
+        expectedIndex: 4,
+        expectedPrize: 2000000000,
+        desc: "6개 일치 시 2,000,000,000원 당첨",
+      },
+    ];
+
+    testCases.forEach(
+      ({ numbers, winNums, bonus, expectedIndex, expectedPrize, desc }) => {
+        test(desc, () => {
+          const lottos = [new Lotto(numbers)];
+          const winStandard = winStandardTemplate.map((rule) => ({ ...rule })); // 복제
+          const result = app.countMatchedNumbers(
+            lottos,
+            winNums,
+            bonus,
+            winStandard
+          );
+
+          winStandard.forEach((rule, idx) => {
+            if (idx === expectedIndex) {
+              expect(rule.count).toBe(1);
+            } else {
+              expect(rule.count).toBe(0);
+            }
+          });
+          expect(result.totalPrize).toBe(expectedPrize);
+        });
+      }
+    );
   });
 });
