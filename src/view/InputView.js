@@ -9,25 +9,25 @@ export async function InputAmountValue() {
 }
 
 export async function InputWinningValue() {
-  const winningValue = await Console.readLineAsync(
+  const winningInput = await Console.readLineAsync(
     "당첨 번호를 입력해 주세요.\n"
   );
 
-  return winningValue;
+  return winningInput;
 }
 
-export async function SplitWinningValue(winningValue) {
-  const splitWinningNumber = winningValue.split(",");
-  const trimwinnerNumber = splitWinningNumber.map(Number);
+export async function SplitWinningValue(winningInput) {
+  const splitWinningNumber = winningInput.split(",");
+  const winningNumber = splitWinningNumber.map(Number);
 
-  return trimwinnerNumber;
+  return winningNumber;
 }
 
 export async function InputBonusValue() {
   Console.print("");
-  const bonusValue = await Console.readLineAsync(
+  const bounusNumber = await Console.readLineAsync(
     "보너스 번호를 입력해 주세요.\n"
   );
 
-  return bonusValue;
+  return bounusNumber;
 }

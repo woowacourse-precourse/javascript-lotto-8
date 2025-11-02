@@ -1,15 +1,15 @@
 import { Console } from "@woowacourse/mission-utils";
 
-export function OutputLottoNumber(lottoNumber) {
+export function OutputLottoNumber(lottoCount) {
   Console.print("");
-  Console.print(`${lottoNumber}개를 구매했습니다.`);
+  Console.print(`${lottoCount}개를 구매했습니다.`);
 }
 
 export function OutputLottoValue(
-  lottoNumber,
+  lottoCount,
   generateLotto
 ) {
-  for (let i = 0; i < lottoNumber; i++) {
+  for (let i = 0; i < lottoCount; i++) {
     Console.print(`[ ${generateLotto[i].join(", ")} ]`);
   }
   Console.print("");

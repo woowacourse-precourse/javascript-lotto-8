@@ -1,39 +1,39 @@
 export function CompareVaules(
   generateLotto,
-  splitWinngValue
+  winningNumber
 ) {
-  const LottoResults = generateLotto.map((lotto, idx) => {
+  const winningArrays = generateLotto.map((lotto, idx) => {
     const compareVaules = lotto.filter((num) =>
-      splitWinngValue.includes(num)
+      winningNumber.includes(num)
     );
     return compareVaules;
   });
-  return LottoResults;
+  return winningArrays;
 }
 
-export function CompareCount(compareVaules) {
+export function CompareCount(winningArrays) {
   if (
-    Array.isArray(compareVaules) &&
-    Array.isArray(compareVaules[0])
+    Array.isArray(winningArrays) &&
+    Array.isArray(winningArrays[0])
   ) {
-    const counts = compareVaules.map((arr, idx) => {
+    const counts = winningArrays.map((arr, idx) => {
       const len = arr.length;
       return len;
     });
     return counts;
   }
 
-  const compareCount = compareVaules.length;
-  return compareCount;
+  const winningCounts = winningArrays.length;
+  return winningCounts;
 }
 
-export function CheckBonusMatch(
+export function CheckBonusResult(
   generateLotto,
   bonusNumber
 ) {
-  const checkBonusMatch = generateLotto.map((lotto) =>
+  const bonusResult = generateLotto.map((lotto) =>
     lotto.includes(Number(bonusNumber))
   );
 
-  return checkBonusMatch;
+  return bonusResult;
 }
