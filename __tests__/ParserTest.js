@@ -50,4 +50,31 @@ describe("Parser 클래스 테스트", () => {
       );
     });
   });
+
+  describe("parseBonusNumber 정적 메서드 테스트", () => {
+    test("숫자형 문자를 입력받아 숫자로 반환한다.", () => {
+      const input = "7";
+      const expectedOutput = 7;
+
+      const result = Parser.parseBonusNumber(input);
+
+      expect(result).toBe(expectedOutput);
+    });
+    test("숫자가 아닌 문자를 입력받은 경우 에러를 던진다.", () => {
+      const input = "하나";
+
+      expect(() => {
+        Parser.parseBonusNumber(input);
+      }).toThrow("[ERROR] 보너스 번호는 숫자형 문자열이어야 합니다.");
+    });
+    describe("1~45 범위를 벗어나는 숫자를 입력받은 경우 에러를 던진다.", () => {
+      const cases = ["0", "46", "-5"];
+
+      test.each(cases)("입력이 %s인 경우 에러를 던진다.", (input) => {
+        expect(() => {
+          Parser.parseBonusNumber(input);
+        }).toThrow("[ERROR] 보너스 번호는 1~45 범위 내의 숫자여야 합니다.");
+      });
+    });
+  });
 });
