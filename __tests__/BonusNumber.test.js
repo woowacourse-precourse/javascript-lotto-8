@@ -14,7 +14,7 @@ describe('BonusNumber 클래스 테스트', () => {
       const winningNumbers = WinningNumbers.of('1,2,3,4,5,6');
       const bonusNumber = BonusNumber.of(7, winningNumbers);
       const lotto = Lotto.of([7, 8, 9, 10, 11, 12]);
-      expect(bonusNumber.isInclude(lotto)).toBe(true);
+      expect(bonusNumber.isIncludeLotto(lotto)).toBe(true);
     });
   });
 
