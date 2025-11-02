@@ -7,6 +7,9 @@ export const MESSAGE = Object.freeze({
   // 출력 메시지
   NEW_LINE: '\n',
   PURCHASE_RESULT: (count) => `${count}개를 구매했습니다.`,
+  LOTTO(numbers) {
+    return `[${numbers.join(', ')}]`;
+  },
   STATISTICS_TITLE: '당첨 통계',
   SEPARATOR: '---',
   MATCH_RESULT: (count, prize, winnerCount) =>
