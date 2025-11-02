@@ -32,3 +32,5 @@ class DrawNumberValidator {
     });
   }
 }
+
+export default DrawNumberValidator;
