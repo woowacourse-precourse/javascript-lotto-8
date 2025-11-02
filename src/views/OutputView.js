@@ -6,7 +6,7 @@ const OutputView = {
     MissionUtils.Console.print(`${INTRO_MESSAGE.ISSUE_COUNT(count)}`);
     lottoTicket.forEach((lotto) => {
       const numbers = lotto.getNumbers();
-      MissionUtils.Console.print(numbers);
+      MissionUtils.Console.print(`[${numbers.join(", ")}]`);
     });
   },
 
