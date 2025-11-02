@@ -1,9 +1,15 @@
-import { Console } from "@woowacourse/mission-utils";
+import { Console, Random } from "@woowacourse/mission-utils";
 
 const LOTTO_PRICE = 1000;
+const LOTTO_MIN = 1;
+const LOTTO_MAX = 45;
 class App {
   async run() {
     const purchaseAmount = await this.#readPurchaseAmount();
+    const ticketCount = purchaseAmount / LOTTO_PRICE;
+
+    const tickets = this.#publishLottos(ticketCount);
+    this.#printTickets(tickets);
   }
 
   async #readPurchaseAmount() {
@@ -30,6 +36,24 @@ class App {
       throw new Error("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
     }
     return amount;
+  }
+
+  #publishLottos(count) {
+    const tickets = [];
+    for (let i = 0; i < count; i += 1) {
+      const numbers = Random.pickUniqueNumbersInRange(LOTTO_MIN, LOTTO_MAX, 6);
+      const sorted = [...numbers].sort((a, b) => a - b);
+      new Lotto(sorted);
+      tickets.push(sorted);
+    }
+    return tickets;
+  }
+
+  #printTickets(tickets) {
+    Console.print(`${tickets.length}개를 구매했습니다.`);
+    for (const ticket of tickets) {
+      Console.print(`[${ticket.join(", ")}]`);
+    }
   }
 }
 
