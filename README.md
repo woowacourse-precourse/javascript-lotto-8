@@ -215,6 +215,7 @@
     - 값 비어있는지 여부 판별 : `Validator.validateNotEmpty()`
     - 숫자 여부 판별 : `Validator.validateIsNumber()`
     - 정수 여부 판별 : `Validator.validateIsInteger()`
+    - 양수 여부 판별 : `Validator.validatePositive()`
 
 ## 테스트 사항
 
