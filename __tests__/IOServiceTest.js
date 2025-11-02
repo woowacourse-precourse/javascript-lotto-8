@@ -52,7 +52,7 @@ describe("IOService 클래스 테스트", () => {
     });
   });
 
-  describe("getWinningNumbersInput", () => {
+  describe("getWinningNumbersInput 메서드 테스트", () => {
     test("'당첨 번호를 입력해 주세요.'를 출력하고, 사용자의 입력을 반환한다.", async () => {
       Console.readLineAsync.mockResolvedValue("5000");
 
@@ -61,6 +61,34 @@ describe("IOService 클래스 테스트", () => {
       expect(Console.readLineAsync).toHaveBeenCalledWith(
         "당첨 번호를 입력해 주세요.\n",
       );
+    });
+
+    test("사용자가 입력한 당첨 번호를 반환한다.", async () => {
+      Console.readLineAsync.mockResolvedValue("1,2,3,4,5,6");
+
+      const result = await IOService.getWinningNumbersInput();
+
+      expect(result).toBe("1,2,3,4,5,6");
+    });
+  });
+
+  describe("getBonusNumberInput 메서드 테스트", () => {
+    test("'보너스 번호를 입력해 주세요.'를 출력하고, 사용자의 입력을 반환한다.", async () => {
+      Console.readLineAsync.mockResolvedValue("7");
+
+      await IOService.getBonusNumberInput();
+
+      expect(Console.readLineAsync).toHaveBeenCalledWith(
+        "보너스 번호를 입력해 주세요.\n",
+      );
+    });
+
+    test("사용자가 입력한 보너스 번호를 반환한다.", async () => {
+      Console.readLineAsync.mockResolvedValue("8");
+
+      const result = await IOService.getBonusNumberInput();
+
+      expect(result).toBe("8");
     });
   });
 });
