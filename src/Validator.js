@@ -24,12 +24,18 @@ export default class Validator {
       throw new Error("[ERROR] 구매 금액을 1000원 단위로 입력해주세요.");
   }
 
+  static validateMinimum(purchaseInput) {
+    if (Number(purchaseInput) <= 1000)
+      throw new Error("[ERROR] 로또를 한장도 살 수 없습니다.");
+  }
+
   static validPurchaseInput(purchaseInput) {
     this.validateNotEmpty(purchaseInput);
     this.validateIsNumber(purchaseInput);
     this.validateIsInteger(purchaseInput);
     this.validatePositive(purchaseInput);
     this.validateThousandUnit(purchaseInput);
+    this.validateMinimum(purchaseInput);
 
     return purchaseInput;
   }
