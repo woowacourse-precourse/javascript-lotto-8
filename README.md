@@ -3,6 +3,10 @@
 로또 구입 금액을 입력받아 **랜덤 로또 번호를 생성**하고, 당첨 번호와 비교하여 **당첨 내역 및 수익률**을 계산하는 게임입니다.<br>
 로또 1장의 가격은 1,000원이며, 1등부터 5등까지의 당첨 등급이 있습니다.
 
+## 플로우 차트
+
+<img src="https://i.imgur.com/MSRGxCm.jpeg" alt="로또 게임 플로우 차트" width=500>
+
 ---
 
 ## 🚀 실행 방법
@@ -87,15 +91,18 @@ npm start
 
 #### Lotto 클래스
 
-- [x] 로또 번호 6개 검증 (1~45 범위, 중복 불가)
-- [x] 로또 번호 오름차순 정렬
+- [x] 로또 번호 6개 검증 (1~45 범위, 중복 불가) - **내부 검증 메서드로 구현**
+- [x] 로또 번호 오름차순 정렬 (삽입 정렬 사용)
 - [x] 번호 조회 메서드 (getter)
 
 #### WinningNumbers 클래스
 
 - [x] 당첨 번호와 보너스 번호 관리
-- [x] 보너스 번호 중복 검증 (당첨 번호와)
+- [x] 보너스 번호 중복 검증 (당첨 번호와) - **내부 검증 메서드로 구현**
 - [x] 번호 조회 메서드 (getter)
+
+> [!NOTE]
+> 검증 로직은 별도 Validator 클래스로 분리하지 않고, 각 도메인 객체 내부에서 처리하도록 구현했습니다.
 
 ### **서비스 계층 (Service)**
 
@@ -107,9 +114,12 @@ npm start
 
 #### LottoMatcher 클래스
 
-- [x] 당첨 번호와 로또 비교 (일치 개수 계산)
-- [x] 보너스 번호 일치 여부 확인
+- [x] 당첨 번호와 로또 비교 (일치 개수 계산) - **Two Pointer 방식 사용**
+- [x] 보너스 번호 일치 여부 확인 (Set 활용)
 - [x] 당첨 등급 판정 (1~5등)
+
+> [!NOTE]
+> 성능 벤치마크 결과 Two Pointer 방식이 Set 방식보다 평균 3.61배 빠르므로 Two Pointer를 채택했습니다.
 
 #### LottoStatistics 클래스
 
@@ -177,31 +187,6 @@ npm start
 
 ---
 
-## 라이브러리
-
-### MissionUtils API 사용
-
-#### Random API
-
-```javascript
-// 1에서 45 사이의 중복되지 않은 정수 6개 반환
-MissionUtils.Random.pickUniqueNumbersInRange(1, 45, 6);
-```
-
-#### Console API
-
-```javascript
-// 사용자 입력 받기
-const input = await MissionUtils.Console.readLineAsync(
-  '구입금액을 입력해 주세요.\n'
-);
-
-// 출력
-MissionUtils.Console.print('8개를 구매했습니다.');
-```
-
----
-
 ## Lotto 클래스 제약사항
 
 제공된 Lotto 클래스를 사용하여 구현해야 합니다.
@@ -252,6 +237,40 @@ class Lotto {
 
 ---
 
+## 성능 벤치마크
+
+### 1. 로또 번호 정렬
+
+로또 번호 정렬 알고리즘을 비교했습니다. <br>모든 케이스(Ascending, Descending, Random, Scattered)에서 **Insertion Sort**가 가장 우수한 성능을 보였습니다.
+
+| 방식              | Avg(ms/call) | Ratio | 비고                        |
+| ----------------- | ------------ | ----- | --------------------------- |
+| 🥇 Insertion Sort | 0.000064     | 1.00x | **모든 케이스에서 최적**    |
+| 🥈 BuiltIn (sort) | 0.000268     | 4.19x | 내장 메서드 오버헤드        |
+| 🥉 Counting Sort  | 0.000276     | 4.31x | 작은 배열(6개)에선 비효율적 |
+
+> [!NOTE]
+> 6개의 작은 배열에서는 삽입 정렬이 가장 효율적입니다! <br>배열 크기가 작아서 O(n²) 복잡도라도 실제로는 더 빠른 것 같습니다👍
+
+### 2. 로또 매칭 알고리즘
+
+로또와 당첨 번호를 비교하는 두 가지 방식을 비교했습니다. <br>정렬된 배열을 활용한 **Two Pointer** 방식이 **Set** 방식보다 모든 케이스에서 우수했습니다.
+
+| 방식           | Avg(ms/call) | Ratio | 비고                     |
+| -------------- | ------------ | ----- | ------------------------ |
+| 🥇 Two Pointer | 0.000084     | 1.00x | **모든 케이스에서 최적** |
+| 🥈 Set         | 0.000303     | 3.61x | Set 생성/조회 오버헤드   |
+
+> [!NOTE]
+> 정렬된 배열을 활용한 투포인터 방식이 Set 방식보다 평균 3.61배 빠릅니다🔥
+
+### 상세 리포트
+
+- **정렬 결과**: [performance-2025-10-28T11-39-20.txt](src/performance/results/performance-2025-10-28T11-39-20.txt)
+- **매칭 결과**: [performance-2025-10-28T12-51-57.txt](src/performance/results/performance-2025-10-28T12-51-57.txt)
+
+---
+
 ## Dev-log
 
 > [!IMPORTANT]
@@ -261,29 +280,47 @@ class Lotto {
 ### **주요 고민사항**
 
 - **Lotto 클래스 확장**: 제약사항 내에서 필요한 기능 추가
+  - 번호 개수/범위/중복 검증 메서드 추가
+  - 삽입 정렬 구현 (성능 벤치마크 결과 반영)
 - **책임 분리**: LottoMachine(발행) vs LottoMatcher(판정) vs LottoStatistics(통계)
 - **WinningNumbers 설계**: 도메인 엔티티로 분리 vs LottoMatcher 내부 보조 클래스
+  - 도메인 엔티티로 분리하여 당첨 번호와 보너스 번호를 함께 관리
 - **검증 위치**: Lotto 내부 검증 vs LottoValidator
+  - 원래는 별도 Validator 클래스로 분리 고려했으나, 도메인 객체(Lotto, WinningNumbers) 내부에서 검증하도록 결정
+  - 캡슐화 강화: 도메인 객체가 자신의 불변식을 보장
+  - `Lotto`는 생성자에서 `#validate()` 호출하여 번호 검증
+  - `WinningNumbers`는 `Lotto`를 활용하고, 보너스 번호 검증을 내부 메서드로 처리
+- **매칭 알고리즘 선택**: Two Pointer vs Set
+  - 성능 벤치마크 결과 Two Pointer 방식이 평균 3.61배 빠름
+  - 정렬된 배열을 활용하므로 효율적
+- **정렬 알고리즘 선택**: Insertion Sort vs BuiltIn vs Counting Sort
+  - 작은 배열(6개)에서는 Insertion Sort가 가장 효율적
+  - 성능 벤치마크 결과 BuiltIn(sort) 대비 평균 4.19배 빠름
 - **수익률 계산**: 반올림 로직 구현
 - **YAGNI 원칙**: 불필요한 추상화 지양, 간단한 구조 유지
 
-### **예상 구조**
+### **최종 구조**
 
 ```
 src/
 ├── domain/
-│   ├── Lotto.js
-│   ├── WinningNumbers.js
-│   └── LottoValidator.js
+│   ├── Lotto.js                    # 로또 엔티티 (내부 검증)
+│   ├── WinningNumbers.js           # 당첨 번호 엔티티 (내부 검증)
+│   └── constants/
+│       └── LottoConstants.js       # 로또 관련 상수 (NUMBERS_COUNT, MIN_NUMBER 등)
 ├── service/
-│   ├── LottoMachine.js
-│   ├── LottoMatcher.js
-│   └── LottoStatistics.js
+│   ├── LottoMachine.js             # 로또 발행
+│   ├── LottoMatcher.js             # 당첨 등급 판정 (Two Pointer 방식)
+│   └── LottoStatistics.js          # 통계 계산
 ├── view/
 │   ├── InputView.js
 │   ├── OutputView.js
 │   └── validator/
-│       └── InputValidator.js
+│       └── InputValidator.js       # 입력 형식 검증 (도메인 검증은 Lotto/WinningNumbers에서)
+├── performance/                    # 성능 벤치마크
+│   ├── validateLottoMatching.js
+│   ├── validateLottoSort.js
+│   └── results/
 ├── App.js
 └── index.js
 ```
