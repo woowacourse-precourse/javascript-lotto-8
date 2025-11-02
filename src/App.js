@@ -1,4 +1,5 @@
 import { Console } from "@woowacourse/mission-utils";
+import Lotto from "./Lotto.js";
 
 class App {
   async run() {
@@ -9,11 +10,12 @@ class App {
 
     // 조건 처리 1
     const lottoPaper = buyPrice / 1000;
-    await Console.print(`${lottoPaper}개를 구매했습니다.`);
+    Console.print(`${lottoPaper}개를 구매했습니다.`);
+
     for (let i = 0; i < lottoPaper; i++) {
-      let lottoNumArr = Random.pickUniqueNumbersInRange(1, 45, 6);
-      lottoNumArr = lottoNumArr.sort((a, b) => a - b);
-      await Console.print(`[${lottoNumArr}]`);
+      const lotto = new Lotto();
+      const generateLottoNumArr = lotto.generateLottoNumArr();
+      Console.print(`[${generateLottoNumArr}]`);
     }
   }
 }
