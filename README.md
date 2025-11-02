@@ -189,9 +189,26 @@ README.md
 
 ## 🚀 실행 예시
 
-### ✅ (작성예정)
+### ❌ 금액 입력 유효성
+<img width="792" height="301" alt="스크린샷 2025-11-02 오후 5 06 20" src="https://github.com/user-attachments/assets/d4e2ea0c-7961-4e47-a615-667accd1f46e" />
 
-### ❌ (작성예정)
+### ✅ 정상 구매/티켓 발급
+<img width="779" height="234" alt="스크린샷 2025-11-02 오후 5 06 35" src="https://github.com/user-attachments/assets/7121807d-c766-4b3a-a2c5-60e6e53d8b3e" />
+
+### ❌ 당첨 번호 입력 오류 (개수 부족)
+<img width="796" height="254" alt="스크린샷 2025-11-02 오후 5 07 01" src="https://github.com/user-attachments/assets/2e293169-fc9c-409c-ac09-ea3fc0b29cc0" />
+
+### ❌ 당첨 번호 입력 오류 (중복값)
+<img width="803" height="181" alt="스크린샷 2025-11-02 오후 5 07 24" src="https://github.com/user-attachments/assets/409665e5-605e-44d2-9ee0-5e5b19dedfd7" />
+
+### ❌ 당첨 번호 입력 오류 (숫자 아님/범위 초과)
+<img width="791" height="178" alt="스크린샷 2025-11-02 오후 5 07 49" src="https://github.com/user-attachments/assets/e2e50631-7a9f-44e4-aa51-9818a97a1772" />
+
+### ❌ 보너스 번호 오류 (중복, 숫자 아님, 범위 밖)
+<img width="805" height="300" alt="스크린샷 2025-11-02 오후 5 08 29" src="https://github.com/user-attachments/assets/9cc8da2c-a091-46c4-9f18-d659457de3b9" />
+
+### ✅ 정상 입력, 결과 출력
+<img width="770" height="451" alt="스크린샷 2025-11-02 오후 5 09 29" src="https://github.com/user-attachments/assets/91d16888-a06c-4bcd-aff4-132f82b15815" />
 
 ***
 
