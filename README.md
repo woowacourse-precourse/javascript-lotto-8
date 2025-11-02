@@ -18,7 +18,7 @@
 - [ ] 함수의 길이가 15라인을 넘어가지 않도록 한다.
 - [x] else를 지양한다
 - [x] 제공된 `Lotto` 클래스를 이용하여 구현한다.
-- [ ] `Lotto`에 `numbers` 이외의 필드를 추가할 수 없다.
+- [x] `Lotto`에 `numbers` 이외의 필드를 추가할 수 없다.
 
 <br>
 
@@ -139,4 +139,88 @@ src/
     ├── Constants.js                # 상수 (프롬프트, 에러 등)
     └── LottoConstants.js           # 로또 내부 상수 (가격, 번호 범위, 당첨 금액 등)
 
+```
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant App
+    participant GameController
+    participant Input
+    participant PurchaseValidator
+    participant DrawNumberValidator
+    participant BonusNumberValidator
+    participant LottoIssuer
+    participant Lotto
+    participant Output
+    participant LottoDraw
+    participant LottoResult
+
+    User->>App: 프로그램 실행
+    App->>GameController: run()
+
+    GameController->>Input: readPurchaseAmount()
+    Input-->>GameController: 구입 금액
+    GameController->>PurchaseValidator: validate()
+    PurchaseValidator-->>GameController: 검증 완료
+
+    GameController->>LottoIssuer: issue()
+    loop 로또 개수만큼
+        LottoIssuer->>Lotto: new Lotto()
+        Lotto->>Lotto: validate() (개수, 중복 검증)
+        Lotto-->>LottoIssuer: Lotto 객체
+    end
+    LottoIssuer-->>GameController: Lotto 배열
+
+    GameController->>Output: printCount()
+    GameController->>Output: printLottos()
+
+    GameController->>Input: readDrawNumbers()
+    Input-->>GameController: 당첨 번호
+    GameController->>DrawNumberValidator: validate()
+    DrawNumberValidator->>DrawNumberValidator: validateLength()
+    DrawNumberValidator->>DrawNumberValidator: validateNumbers()
+    DrawNumberValidator->>DrawNumberValidator: validateRange()
+    DrawNumberValidator->>DrawNumberValidator: validateDuplicate()
+    DrawNumberValidator-->>GameController: 검증 완료
+
+    GameController->>Input: readBonusNumber()
+    Input-->>GameController: 보너스 번호
+    GameController->>BonusNumberValidator: validate()
+    BonusNumberValidator->>BonusNumberValidator: validateNotEmpty()
+    BonusNumberValidator->>BonusNumberValidator: validateNumber()
+    BonusNumberValidator->>BonusNumberValidator: validateInteger()
+    BonusNumberValidator->>BonusNumberValidator: validateRange()
+    BonusNumberValidator->>BonusNumberValidator: validateNotDuplicateWithDrawNumbers()
+    BonusNumberValidator-->>GameController: 검증 완료
+
+    GameController->>LottoDraw: new LottoDraw()
+    LottoDraw-->>GameController: LottoDraw 객체
+
+    GameController->>LottoResult: new LottoResult()
+
+    loop 각 Lotto마다
+        LottoResult->>Lotto: getNumbers()
+        Lotto-->>LottoResult: 로또 번호들
+        LottoResult->>LottoDraw: countMatch()
+        LottoDraw-->>LottoResult: 일치 개수
+        LottoResult->>LottoDraw: hasBonus()
+        LottoDraw-->>LottoResult: 보너스 일치 여부
+        LottoResult->>LottoResult: determineRank()
+        LottoResult->>LottoResult: 순위별 카운트 증가
+    end
+
+    LottoResult-->>GameController: LottoResult 객체
+
+    GameController->>LottoResult: getRank()
+    LottoResult-->>GameController: 당첨 통계
+    GameController->>Output: printStatistics()
+
+    GameController->>LottoResult: calculateProfit()
+    loop 각 순위별
+        LottoResult->>LottoResult: 순위별 상금 계산
+    end
+    LottoResult->>LottoResult: 총 수익 / 구입 금액 * 100
+    LottoResult-->>GameController: 수익률
+    GameController->>Output: printProfitRate()
 ```
