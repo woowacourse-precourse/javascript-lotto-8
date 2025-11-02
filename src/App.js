@@ -3,13 +3,13 @@ import { GenerateRandomNumbers } from "./RandomNumberGenerator.js";
 import Lotto from "./Lotto.js";
 import { RANK_MONEY } from "./constants.js";
 import InputView from "./InputView.js";
+import LottoController from "./LottoController.js";
 
 class App {
   async run() {
     try {
       const purchaseInput = await InputView.readPurchaseInput();
-
-      let lottoCount = purchaseInput / 1000;
+      const lottoCount = LottoController.calculateLottoCount(purchaseInput);
 
       MissionUtils.Console.print(`\n${lottoCount}개를 구매했습니다.`);
 
