@@ -25,3 +25,11 @@ export const ERROR_MESSAGE = Object.freeze({
     '보너스 번호는 당첨 번호와 중복될 수 없습니다.',
   NOT_DIVISIBLE_PRICE: `금액은 로또 가격(${LOTTO.PRICE}원)으로 나누어 떨어져야 합니다.`,
 });
+
+export const OUTPUT_MESSAGE = Object.freeze({
+  BUY_COUNT: (count) => `\n${count}개를 구매했습니다.`,
+  LOTTO_LIST: (lottos) => `${lottos.join('\n')}`,
+  SUMMARY_HEADER: '\n당첨 통계\n---',
+  SUMMARY_RESULT: (summary) => `${summary.join('\n')}`,
+  PROFIT: (profit) => `총 수익률은 ${profit}%입니다.`,
+});

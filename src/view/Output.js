@@ -1,19 +1,19 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
-import { ERROR_MESSAGE } from '../constant/index.js';
+import { ERROR_MESSAGE, OUTPUT_MESSAGE } from '../constant/index.js';
 
 class Output {
   static printLottos(lottos) {
-    MissionUtils.Console.print(`\n${lottos.length}개를 구매했습니다.`);
-    MissionUtils.Console.print(`${lottos.join('\n')}`);
+    MissionUtils.Console.print(OUTPUT_MESSAGE.BUY_COUNT(lottos.length));
+    MissionUtils.Console.print(OUTPUT_MESSAGE.LOTTO_LIST(lottos));
   }
 
   static printSummary(summary) {
-    MissionUtils.Console.print('\n당첨 통계\n---');
-    MissionUtils.Console.print(summary.join('\n'));
+    MissionUtils.Console.print(OUTPUT_MESSAGE.SUMMARY_HEADER);
+    MissionUtils.Console.print(OUTPUT_MESSAGE.SUMMARY_RESULT(summary));
   }
 
   static printProfit(profit) {
-    MissionUtils.Console.print(`총 수익률은 ${profit}%입니다.`);
+    MissionUtils.Console.print(OUTPUT_MESSAGE.PROFIT(profit));
   }
 
   static printError(message) {

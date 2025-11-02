@@ -7,6 +7,6 @@ const summaryFormat = (summary) =>
       `${value.label} (${value.reward.toLocaleString()}원) - ${value.count}개`
   );
 
-const profitFormat = (profit) => profit.toLocaleString();
+const profitFormat = (profit) => Number(profit).toLocaleString();
 
 export { formatLottosString, summaryFormat, profitFormat };
