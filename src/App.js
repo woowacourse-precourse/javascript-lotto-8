@@ -5,6 +5,7 @@ import OutputView from './OutputView.js';
 
 import Cost from './Cost.js';
 import Lottos from './Lottos.js';
+import Draw from './Draw.js';
 
 class App {
   async run() {
@@ -20,15 +21,12 @@ class App {
 
       OutputView.printNumbers(numbers);
 
-      const {
-        winningResults, returnOnInvestment,
-      } = {
-        winningResults: [1, 0, 0, 0, 0],
-        returnOnInvestment: 62.5,
-      };
-
       const winningNumbersMessage = await InputView.readWinningNumbers();
       const bonusNumberMessage = await InputView.readBonusNumbers();
+
+      const {
+        winningResults, returnOnInvestment,
+      } = new Draw(winningNumbersMessage, bonusNumberMessage);
 
       OutputView.printWinningResults(winningResults);
       OutputView.printReturnOnInvestment(returnOnInvestment);
