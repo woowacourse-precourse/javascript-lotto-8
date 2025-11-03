@@ -15,7 +15,7 @@ describe('LottoController 클래스 - validateAndGetPurchaseAmount', () => {
     jest.restoreAllMocks();
   });
 
-  test('첫번째 시도에서 유효한 금액이 입력되면 해당 금액을 숫자로 반환해야 한다.', async () => {
+  test('유효한 금액이 입력되면 해당 금액을 숫자로 반환해야 한다.', async () => {
     // given
     readPurchaseAmountSpy.mockResolvedValueOnce('8000');
 
