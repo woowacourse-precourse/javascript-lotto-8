@@ -1,6 +1,6 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import { InputView, ResultView } from "../view/index.js";
-import { LOTTO } from "../constants/index.js";
+import { LOTTO, IO_MESSAGES } from "../constants/index.js";
 import { Draw, Lotto, User, Result } from "../models/index.js";
 import {
   PurchaseAmountValidator,
@@ -65,7 +65,7 @@ export class GameController {
   async #getWinningLotto() {
     const input = await this.#inputView.readWinningNumbers();
     const numbers = input
-      .split(LOTTO.DELIMITER_WINNING_NUMBERS)
+      .split(IO_MESSAGES.DELIMITER_WINNING_NUMBERS)
       .map((number) => Number(number.trim()));
     const validator = new LottoNumbersValidator();
     validator.validateLottoNumbers(numbers);
