@@ -20,4 +20,12 @@ describe('Cost 클래스 테스트', () => {
 
     expect(cost).toBe(3000);
   });
+
+  test("예외 테스트: 문자열 포함", () => {
+    const costMessage = '1000j';
+
+    mockCost(costMessage);
+
+    expect(() => new Cost(costMessage)).toThrow();
+  });
 });
