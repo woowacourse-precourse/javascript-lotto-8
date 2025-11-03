@@ -29,13 +29,13 @@ export const INPUT_QUERY = Object.freeze({
 });
 
 export const OUTPUT_MESSAGE = Object.freeze({
-  PURCHASE_COUNT: (count) => `\n${count}개를 구매했습니다.`,
-  STATISTICS_HEADER: '\n당첨 통계\n---',
+  PURCHASE_COUNT: (count) => `${count}개를 구매했습니다.`,
+  STATISTICS_HEADER: '당첨 통계\n---',
   STATISTICS_BODY: (matchCount, prize, count) =>
     `${matchCount}개 일치 (${prize.toLocaleString()}원) - ${count}개`,
   STATISTICS_BODY_BONUS: (prize, count) =>
     `5개 일치, 보너스 볼 일치 (${prize.toLocaleString()}원) - ${count}개`,
-  TOTAL_RETURN: (rate) => `총 수익률은 ${rate}%입니다.`,
+  TOTAL_RETURN: (rate) => `총 수익률은 ${rate}입니다.`,
 });
 
 export const PRIZE_MONEY = Object.freeze(
