@@ -24,11 +24,9 @@ class App {
 
     //당첨 번호 입력하기
     this.winningNumbers = await this.#askWinningNumbers();
-    Console.print(`당첨 번호: [${this.winningNumbers.join(", ")}]`);
 
     //보너스 번호 입력
     this.bonusNumber = await this.#askBonusNumber(this.winningNumbers);
-    Console.print(`보너스 번호: ${this.bonusNumber}`);
 
     //최종 결과(수익률 등)
     const result = new LottoResult();
