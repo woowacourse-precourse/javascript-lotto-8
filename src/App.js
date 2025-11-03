@@ -1,21 +1,14 @@
 import { Console, Random } from "@woowacourse/mission-utils";
+import {
+  LOTTO_COUNT,
+  LOTTO_MAX,
+  LOTTO_MIN,
+  LOTTO_PRICE,
+  PRIZE_TABLE,
+} from "./constants/constants.js";
+import { ERROR_MESSAGES } from "./constants/messages.js";
 import Lotto from "./Lotto.js";
 
-const LOTTO_PRICE = 1000;
-const LOTTO_MIN = 1;
-const LOTTO_MAX = 45;
-
-const PRIZE_TABLE = {
-  three: { match: 3, money: 5000, label: "3개 일치 (5,000원) - " },
-  four: { match: 4, money: 50000, label: "4개 일치 (50,000원) - " },
-  five: { match: 5, money: 1500000, label: "5개 일치 (1,500,000원) - " },
-  fiveBonus: {
-    match: 5,
-    money: 30000000,
-    label: "5개 일치, 보너스 볼 일치 (30,000,000원) - ",
-  },
-  six: { match: 6, money: 2000000000, label: "6개 일치 (2,000,000,000원) - " },
-};
 class App {
   async run() {
     const purchaseAmount = await this.#readPurchaseAmount();
@@ -46,14 +39,14 @@ class App {
   #parsePurchaseAmount(input) {
     const trimmedInput = (input ?? "").trim();
     if (!/^\d+$/.test(trimmedInput)) {
-      throw new Error("[ERROR] 구입 금액은 숫자여야 합니다.");
+      throw new Error(ERROR_MESSAGES.PURCHASE_AMOUNT_NOT_NUMBER);
     }
     const amount = Number(trimmedInput);
     if (amount < LOTTO_PRICE) {
-      throw new Error("[ERROR] 구입 금액은 1,000원 이상이어야 합니다.");
+      throw new Error(ERROR_MESSAGES.PURCHASE_AMOUNT_TOO_LOW);
     }
     if (amount % LOTTO_PRICE !== 0) {
-      throw new Error("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+      throw new Error(ERROR_MESSAGES.PURCHASE_AMOUNT_NOT_DIVISIBLE);
     }
     return amount;
   }
@@ -61,7 +54,11 @@ class App {
   #publishLottos(count) {
     const tickets = [];
     for (let i = 0; i < count; i += 1) {
-      const numbers = Random.pickUniqueNumbersInRange(LOTTO_MIN, LOTTO_MAX, 6);
+      const numbers = Random.pickUniqueNumbersInRange(
+        LOTTO_MIN,
+        LOTTO_MAX,
+        LOTTO_COUNT
+      );
       const sorted = [...numbers].sort((first, second) => first - second);
       new Lotto(sorted);
       tickets.push(sorted);
@@ -91,8 +88,8 @@ class App {
   #parseWinningNumbers(input) {
     const trimmedInput = (input ?? "").trim();
     const parts = trimmedInput.split(",").map((value) => value.trim());
-    if (parts.length !== 6) {
-      throw new Error("[ERROR] 당첨 번호는 6개여야 합니다.");
+    if (parts.length !== LOTTO_COUNT) {
+      throw new Error(ERROR_MESSAGES.WINNING_NUMBERS_COUNT_INVALID);
     }
 
     const numbers = parts.map((numberString) =>
@@ -101,15 +98,15 @@ class App {
     this.#validateLottoNumbers(numbers);
 
     const unique = new Set(numbers);
-    if (unique.size !== 6) {
-      throw new Error("[ERROR] 당첨 번호는 서로 다른 숫자여야 합니다.");
+    if (unique.size !== LOTTO_COUNT) {
+      throw new Error(ERROR_MESSAGES.WINNING_NUMBERS_DUPLICATE);
     }
     return numbers;
   }
 
   #parseNumber(input) {
     if (!/^\d+$/.test(input)) {
-      throw new Error("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+      throw new Error(ERROR_MESSAGES.LOTTO_NUMBER_OUT_OF_RANGE);
     }
     return Number(input);
   }
@@ -121,7 +118,7 @@ class App {
           Number.isInteger(number) && number >= LOTTO_MIN && number <= LOTTO_MAX
       )
     ) {
-      throw new Error("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+      throw new Error(ERROR_MESSAGES.LOTTO_NUMBER_OUT_OF_RANGE);
     }
   }
 
@@ -145,7 +142,7 @@ class App {
     this.#validateLottoNumbers([bonus]);
 
     if (winningNumbers.includes(bonus)) {
-      throw new Error("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+      throw new Error(ERROR_MESSAGES.BONUS_NUMBER_DUPLICATE);
     }
     return bonus;
   }
