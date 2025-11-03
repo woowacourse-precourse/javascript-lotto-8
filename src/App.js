@@ -112,6 +112,17 @@ class App {
     return -1;
   }
 
+  #getRankCounts(tickets, winningSet, bonus) {
+    const counts = [0, 0, 0, 0, 0];
+    for (const t of tickets) {
+      const nums = t.getNumbers();
+      const match = this.#countMatch(nums, winningSet);
+      const rank = this.#decideRank(match, nums.includes(bonus));
+      if (rank !== -1) counts[rank] += 1;
+    }
+    return counts;
+  }
+
   async run() {
     const amount = await this.#readPurchaseAmount();
     const tickets = this.#issueTickets(amount / 1000);
