@@ -29,6 +29,26 @@ class WinningService {
 
     return results;
   }
+
+  static calculateEarningRate(winningResults, purchaseAmount) {
+    const PRIZE_MONEY = {
+      3: 5000,
+      4: 50000,
+      5: 1500000,
+      "5+bonus": 30000000,
+      6: 2000000000,
+    };
+
+    let totalEarnings = 0;
+
+    Object.keys(winningResults).forEach((key) => {
+      totalEarnings += PRIZE_MONEY[key] * winningResults[key];
+    });
+
+    const earningRate =
+      Math.round((totalEarnings / purchaseAmount) * 100 * 100) / 100;
+    return earningRate;
+  }
 }
 
 export default WinningService;
