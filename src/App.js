@@ -57,6 +57,17 @@ class App {
     });
   }
 
+  #parseWinningNumbers(input) {
+    const numbers = input.split(",").map(num => {
+      const parsed = Number(num.trim());
+      if (Number.isNaN(parsed)) {
+        throw new Error("[ERROR] 로또 번호는 숫자여야 합니다.");
+      }
+      return parsed;
+    });
+    return numbers;
+  }
+
 }
 
 export default App;
