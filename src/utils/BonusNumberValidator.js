@@ -14,6 +14,7 @@ class BonusNumberValidator {
 
   #validateNumber(input) {
     if (isNaN(Number(input))) throw new Error(ERROR.NOT_A_NUMBER);
+    if (!Number.isInteger(Number(input))) throw new Error(ERROR.NOT_A_NUMBER);
   }
 
   #validateRange(input) {
