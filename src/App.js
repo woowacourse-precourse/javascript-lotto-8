@@ -38,7 +38,9 @@ class App {
     const stats = result.getResult();
 
     Console.print(MESSAGE.RESULT_TITLE);
-    Object.entries(PRIZE).forEach(([key, info]) => {
+    const order = ['FIFTH', 'FOURTH', 'THIRD', 'SECOND', 'FIRST'];
+    order.forEach((key) => {
+      const info = PRIZE[key];
       Console.print(`${info.LABEL} - ${stats[key]}개`);
     });
   }
