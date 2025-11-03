@@ -21,15 +21,18 @@ class Lotto {
     let isBonusNumberExist = false;
     let winningNumIdx = 0;
     for (const number of this.#numbers) { 
-      if (number === winningNumbers[winningNumIdx]) {
+     if (number === bonusNumber) { 
+       isBonusNumberExist = true;
+       continue;
+      }
+      if (winningNumIdx < winningNumbers.length && number === winningNumbers[winningNumIdx]) {
         matchedNumberCount++;
-      } else if (number === bonusNumber) { 
-        isBonusNumberExist = true;
+        winningNumIdx++;
+        continue;
       }
       while (winningNumIdx < winningNumbers.length && number > winningNumbers[winningNumIdx]) { 
         winningNumIdx++;
       }
-      if (winningNumIdx === winningNumbers.length) break;
     }
     return [matchedNumberCount, isBonusNumberExist];
   }
