@@ -1,3 +1,5 @@
+import { GAME_PARAMETER, INVESTMENT_ERROR_MESSAGES, MAIN_NUMBERS_ERROR_MESSAGES, BONUS_NUMBER_ERROR_MESSAGES } from './Constants.js';
+
 class Validator {
     static validateInvestment(input) {
         this.#validateInvestmentFormat(input);
@@ -7,7 +9,7 @@ class Validator {
     static validateMainNumbers(input) {
         this.#validateMainFormat(input);
         
-        const numbers = input.split(',');
+        const numbers = input.split(GAME_PARAMETER.NUMBERS_DELIMITER);
         const mainNumbers = numbers.map(Number);
         this.#validateMainLength(mainNumbers);
         this.#validateMainRange(mainNumbers);
@@ -26,71 +28,71 @@ class Validator {
 
     static #validateInvestmentFormat(input) {
         if (!input || isNaN(input)) {
-            throw new Error('[ERROR] 구입 금액은 숫자만 입력 가능합니다.');
+            throw new Error(INVESTMENT_ERROR_MESSAGES.INVESTMENT_NUMBER_ERROR);
         }
 
         if (!Number.isInteger(Number(input))) {
-            throw new Error('[ERROR] 정수의 금액만 입력 가능합니다.');
+            throw new Error(INVESTMENT_ERROR_MESSAGES.INVESTMENT_INTEGER_ERROR);
         }
     }
 
     static #validateInvestmentRules(input) {
         const investment = Number(input);
-        if (investment < 1000) {
-            throw new Error('[ERROR] 로또는 1장 이상 구입하셔야 합니다.');
+        if (investment < GAME_PARAMETER.MIN_INVESTMENT) {
+            throw new Error(INVESTMENT_ERROR_MESSAGES.MIN_LOTTO_ERROR);
         }
-        if (investment % 1000 !== 0) {
-            throw new Error('[ERROR] 구입 금액은 1,000원 단위로 입력해야 합니다.');
+        if (investment % GAME_PARAMETER.MIN_INVESTMENT !== 0) {
+            throw new Error(INVESTMENT_ERROR_MESSAGES.INVESTMENT_THOUSAND_ERROR);
         }
     }
 
     static #validateMainFormat(input) {
         if(!input) {
-            throw new Error('[ERROR] 입력 해야할 번호의 개수가 올바르지 않습니다.');
+            throw new Error(MAIN_NUMBERS_ERROR_MESSAGES.MAIN_NUMBERS_COUNT_ERROR);
         }
-        const regex = /^[0-9\,]+$/;
+        const regex = GAME_PARAMETER.REGEX_NUMBER_WITH_COMMA;
         if (!regex.test(input)) {
-            throw new Error('[ERROR] 공백 없이 올바른 숫자 형식을 쉼표(,)로 구분하여 입력해야 합니다.');
+            throw new Error(MAIN_NUMBERS_ERROR_MESSAGES.MAIN_NUMBERS_FORMAT_ERROR);
         }
-        const numbers = input.split(',');
+        const numbers = input.split(GAME_PARAMETER.NUMBERS_DELIMITER);
         if (numbers.some(number => number === '' || isNaN(number))) {
-            throw new Error('[ERROR] 당첨 번호는 숫자여야 합니다.');
+            throw new Error(MAIN_NUMBERS_ERROR_MESSAGES.MAIN_NUMBERS_NUMBER_ERROR);
         }
     }
     
     static #validateMainLength(mainNumbers) {
-        if (mainNumbers.length !== 6) {
-            throw new Error('[ERROR] 입력 해야할 번호의 개수가 올바르지 않습니다.');
+        if (mainNumbers.length !== GAME_PARAMETER.LOTTO_NUMBERS_COUNT) {
+            throw new Error(MAIN_NUMBERS_ERROR_MESSAGES.MAIN_NUMBERS_COUNT_ERROR);
         }
     }
     
     static #validateMainRange(mainNumbers) {
-        if (mainNumbers.some(number => number < 1 || number > 45)) {
-            throw new Error('[ERROR] 로또 번호 범위 내의 번호가 제대로 입력되지 않았습니다.');
+        if (mainNumbers.some(number => number < GAME_PARAMETER.MIN_LOTTO_RANGE || number > GAME_PARAMETER.MAX_LOTTO_RANGE)) {
+            throw new Error(MAIN_NUMBERS_ERROR_MESSAGES.MAIN_NUMBERS_RANGE_ERROR);
         }
     }
 
     static #validateMainDuplication(mainNumbers) {
         const mainNumbersSet = new Set(mainNumbers);
 
-        if (mainNumbersSet.size !== 6) {
-            throw new Error('[ERROR] 당첨 번호는 중복될 수 없습니다.');
+        if (mainNumbersSet.size !== GAME_PARAMETER.LOTTO_NUMBERS_COUNT) {
+            throw new Error(MAIN_NUMBERS_ERROR_MESSAGES.MAIN_NUMBERS_DUPLICATION_ERROR);
         }
     }
 
     static #validateBonusFormat(input) {
         if(!input || isNaN(input)) {
-            throw new Error('[ERROR] 입력 해야할 번호의 개수가 올바르지 않습니다.');
+            throw new Error(BONUS_NUMBER_ERROR_MESSAGES.BONUS_NUMBER_COUNT_ERROR);
         }
-        const regex = /^[0-9]+$/;
+        const regex = GAME_PARAMETER.REGEX_NUMBER;
         if (!regex.test(input)) {
-            throw new Error('[ERROR] 올바른 숫자 형식을 입력해야 합니다.');
+            throw new Error(BONUS_NUMBER_ERROR_MESSAGES.BONUS_NUMBER_FORMAT_ERROR);
         }
     }
 
     static #validateBonusRange(bonusNumber) {
-        if (bonusNumber < 1 || bonusNumber > 45) {
-            throw new Error('[ERROR] 로또 번호 범위 내의 번호가 제대로 입력되지 않았습니다.');
+        if (bonusNumber < GAME_PARAMETER.MIN_LOTTO_RANGE || bonusNumber > GAME_PARAMETER.MAX_LOTTO_RANGE) {
+            throw new Error(BONUS_NUMBER_ERROR_MESSAGES.BONUS_NUMBER_RANGE_ERROR);
         }
     }
 
@@ -98,7 +100,7 @@ class Validator {
         const mainNumbersSet = new Set(mainNumbers);
 
         if (mainNumbersSet.has(bonusNumber)) {
-            throw new Error('[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.');
+            throw new Error(BONUS_NUMBER_ERROR_MESSAGES.BONUS_NUMBER_DUPLICATION_ERROR);
         }
     }
 }

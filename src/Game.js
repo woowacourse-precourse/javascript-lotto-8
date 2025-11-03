@@ -1,27 +1,16 @@
 import Lotto from './Lotto.js';
+import { PRIZE_MONEY, RANK_KEYS, CORRECT_COUNT, GAME_PARAMETER } from './Constants.js';
 
 class Game {
     #lottoes = [];
     #money;
-    #result = {
-        '3개 일치': 0,
-        '4개 일치': 0,
-        '5개 일치': 0,
-        '5개 일치, 보너스 볼 일치': 0,
-        '6개 일치': 0,
-    };
-
-    static #prize = {
-        '3개 일치': 5000,
-        '4개 일치': 50000,
-        '5개 일치': 1500000,
-        '5개 일치, 보너스 볼 일치': 30000000,
-        '6개 일치': 2000000000,
-    };
+    #result = Object.fromEntries(
+        RANK_KEYS.map(key => [key, 0])
+    );
 
     constructor(money) {
         this.#money = Number(money);
-        const gameCount = this.#money / 1000;
+        const gameCount = this.#money / GAME_PARAMETER.MIN_INVESTMENT;
 
         for (let i = 0; i < gameCount; i += 1) {
             const lotto = new Lotto();
@@ -34,7 +23,7 @@ class Game {
     }
 
     getResult(main, bonus) {
-        const mainNumbers = main.split(',').map(Number);
+        const mainNumbers = main.split(GAME_PARAMETER.NUMBERS_DELIMITER).map(Number);
         const bonusNumber = Number(bonus);
         this.#getRank(mainNumbers, bonusNumber);
 
@@ -45,7 +34,7 @@ class Game {
         const keys = Object.keys(rank);
         let prizeSum = 0;
         keys.forEach(key => {
-            prizeSum += rank[key] * Game.#prize[key];
+            prizeSum += rank[key] * PRIZE_MONEY[key];
         })
 
         const percent = ((prizeSum / this.#money) * 100).toFixed(1);
@@ -64,12 +53,12 @@ class Game {
     }
 
     #sortRank(count, correctBonus) {
-        if (count === 3) return '3개 일치';
-        if (count === 4) return '4개 일치';
-        if (count === 5 && correctBonus) return '5개 일치, 보너스 볼 일치';
-        if (count === 5) return '5개 일치';
-        if (count === 6) return '6개 일치';
-        return;
+        if (count === CORRECT_COUNT.COUNT_THREE) return RANK_KEYS[0];
+        if (count === CORRECT_COUNT.COUNT_FOUR) return RANK_KEYS[1];
+        if (count === CORRECT_COUNT.COUNT_FIVE && correctBonus) return RANK_KEYS[3];
+        if (count === CORRECT_COUNT.COUNT_FIVE) return RANK_KEYS[2];
+        if (count === CORRECT_COUNT.COUNT_SIX) return RANK_KEYS[4];
+        return undefined;
     }
 }
 

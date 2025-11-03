@@ -1,31 +1,25 @@
 import { Console } from '@woowacourse/mission-utils';
+import { PRIZE_MONEY, OUTPUT_MESSAGES } from './Constants.js';
 
 class OutputView {
-    static #prize = {
-        '3개 일치': 5000,
-        '4개 일치': 50000,
-        '5개 일치': 1500000,
-        '5개 일치, 보너스 볼 일치': 30000000,
-        '6개 일치': 2000000000,
-    }
     static printGame(numbers) {
         const count = numbers.length;
-        Console.print(`\n${count}개를 구매했습니다.`);
+        Console.print(`${OUTPUT_MESSAGES.ENTER_LINE}${count}${OUTPUT_MESSAGES.OUTPUT_PURCHASE}`);
         numbers.forEach(number => {
-            const each = number.join(', ')
+            const each = number.join(OUTPUT_MESSAGES.NUMBERS_DELIMITER_WITH_SPACE);
             Console.print(`[${each}]`);
         });
     }
 
     static printResult(result, percent) {
         const keys = Object.keys(result);
-        Console.print('당첨 통계');
-        Console.print('---');
+        Console.print(OUTPUT_MESSAGES.OUTPUT_STASTICS);
+        Console.print(OUTPUT_MESSAGES.OUTPUT_BOUNDARY);
         keys.forEach(key => {
-            const prize = OutputView.#prize[key]
-            Console.print(`${key} (${prize.toLocaleString()}원) - ${result[key]}개`);
+            const prize = PRIZE_MONEY[key]
+            Console.print(`${key} (${prize.toLocaleString()}${OUTPUT_MESSAGES.OUTPUT_WON})${OUTPUT_MESSAGES.OUTPUT_DASH}${result[key]}${OUTPUT_MESSAGES.OUTPUT_COUNT}`);
         })
-        Console.print(`총 수익률은 ${percent}%입니다.`)
+        Console.print(`${OUTPUT_MESSAGES.OUTPUT_PERCENT_START}${percent}${OUTPUT_MESSAGES.OUTPUT_PERCENT_END}`)
     }
 
     static printError(message) {

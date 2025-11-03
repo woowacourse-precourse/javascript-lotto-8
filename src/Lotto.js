@@ -1,4 +1,5 @@
 import { Random } from '@woowacourse/mission-utils';
+import { LOTTO_ERROR_MESSAGES, GAME_PARAMETER } from './Constants.js';
 
 class Lotto {
   #numbers;
@@ -11,13 +12,13 @@ class Lotto {
   }
 
   #validate(numbers) {
-    if (numbers.length !== 6) {
-      throw new Error('[ERROR] 로또 번호는 6개여야 합니다.');
+    if (numbers.length !== GAME_PARAMETER.LOTTO_NUMBERS_COUNT) {
+      throw new Error(LOTTO_ERROR_MESSAGES.LOTTO_NUMBERS_COUNT_ERROR);
     }
 
     const uniqueNumbers = new Set(numbers);
-    if (uniqueNumbers.size !== 6) {
-      throw new Error('[ERROR] 로또 번호는 중복될 수 없습니다.');
+    if (uniqueNumbers.size !== GAME_PARAMETER.LOTTO_NUMBERS_COUNT) {
+      throw new Error(LOTTO_ERROR_MESSAGES.LOTTO_NUMBERS_DUPLICATION_ERROR);
     }
   }
 
@@ -26,7 +27,7 @@ class Lotto {
   }
 
   #randomPicker() {
-    const numbers = Random.pickUniqueNumbersInRange(1, 45, 6);
+    const numbers = Random.pickUniqueNumbersInRange(GAME_PARAMETER.MIN_LOTTO_RANGE, GAME_PARAMETER.MAX_LOTTO_RANGE, GAME_PARAMETER.LOTTO_NUMBERS_COUNT);
     return numbers;
   }
 }
