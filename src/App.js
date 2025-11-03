@@ -129,6 +129,11 @@ class App {
     return sum;
   }
 
+  #calcProfitRate(totalPrize, amount) {
+    const rate = (totalPrize / amount) * 100;
+    return Number(rate.toFixed(1));
+  }
+
   async run() {
     const amount = await this.#readPurchaseAmount();
     const tickets = this.#issueTickets(amount / 1000);
