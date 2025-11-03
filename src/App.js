@@ -3,7 +3,9 @@ import PurchaseAmount from './domain/PurchaseAmount.js';
 import LottoGenerator from './utils/LottoGenerator.js';
 import WinningNumbers from './domain/WinningNumbers.js';
 import BonusNumber from './domain/BonusNumber.js';
+import LottoResult from './domain/LottoResult.js';
 import { MESSAGE } from './constants/message.js';
+import { PRIZE } from './constants/lotto.js';
 
 class App {
   async run() {
@@ -21,14 +23,24 @@ class App {
       MESSAGE.INPUT_WINNING_NUMBERS,
     );
     const winningNumbers = new WinningNumbers(winningInput);
-    Console.print(`당첨 번호: [${winningNumbers.getNumbers().join(', ')}]`);
 
     const bonusInput = await Console.readLineAsync(MESSAGE.INPUT_BONUS_NUMBER);
     const bonusNumber = new BonusNumber(
       Number(bonusInput),
       winningNumbers.getNumbers(),
     );
-    Console.print(`보너스 번호: ${bonusNumber.value}`);
+
+    const result = new LottoResult(
+      lottos,
+      winningNumbers.getNumbers(),
+      bonusNumber.value,
+    );
+    const stats = result.getResult();
+
+    Console.print(MESSAGE.RESULT_TITLE);
+    Object.entries(PRIZE).forEach(([key, info]) => {
+      Console.print(`${info.LABEL} - ${stats[key]}개`);
+    });
   }
 }
 
