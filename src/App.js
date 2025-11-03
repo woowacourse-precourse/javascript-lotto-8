@@ -10,6 +10,10 @@ class App {
     //2.구입 금액에 맞는 로또 수량 및 번호 출력
     const lottos = this.lottoNum(count);  
     lottos.forEach((lotto) => Console.print(`[${lotto.join(", ")}]`));
+
+    //3.당첨 번호와 보너스 번호 입력
+    const prizeNum = await this.getPrizeNum();
+    const bonusNum = await this.getBonusNum();
   }
 
   async getInputPrice(){
@@ -29,6 +33,22 @@ class App {
       lottoList.push(lotto);
     })
     return lottoList;
+  }
+
+  async getPrizeNum(){
+    //3.1 당첨 번호 입력받기
+    Console.print("당첨 번호를 입력해 주세요.");
+    const input = await Console.readLineAsync("");
+    const prizeNumbers = input.split(",").map(Number);
+    return prizeNumbers;
+  }
+
+  async getBonusNum(){
+    //3.2 보너스 번호 입력받기
+    Console.print("보너스 번호를 입력해 주세요.");
+    const input = await Console.readLineAsync("");
+    const bonusNumber = Number(input); 
+    return bonusNumber;
   }
 }
 
