@@ -3,6 +3,7 @@ import PurchaseValidator from "./PurchaseValidator.js";
 import Lotto from "./Lotto.js";
 import WinningNumberValidator from "./WinningNumberValidator.js";
 import BonusNumberValidator from "./BonusNumberValidator.js";
+import LottoResult from "./LottoResult.js";
 
 class App {
   constructor() {
@@ -28,6 +29,27 @@ class App {
     //보너스 번호 입력
     this.bonusNumber = await this.#askBonusNumber(this.winningNumbers);
     Console.print(`보너스 번호: ${this.bonusNumber}`);
+
+    //최종 결과(수익률 등)
+    const result = new LottoResult();
+    this.lottos.forEach((lotto) => {
+      const rank = lotto.calculateRank(this.winningNumbers, this.bonusNumber);
+      result.add(rank);
+    });
+
+    const stats = result.getStatistics();
+    Console.print("\n당첨 통계");
+    Console.print("---");
+    Console.print(`3개 일치 (5,000원) - ${stats.get(5)}개`);
+    Console.print(`4개 일치 (50,000원) - ${stats.get(4)}개`);
+    Console.print(`5개 일치 (1,500,000원) - ${stats.get(3)}개`);
+    Console.print(
+      `5개 일치, 보너스 볼 일치 (30,000,000원) - ${stats.get(2)}개`
+    );
+    Console.print(`6개 일치 (2,000,000,000원) - ${stats.get(1)}개`);
+
+    const profitRate = result.calculateProfitRate(purchaseAmount);
+    Console.print(`총 수익률은 ${profitRate}%입니다.`);
   }
 
   async #askPurchaseAmount() {
