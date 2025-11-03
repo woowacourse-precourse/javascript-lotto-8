@@ -5,3 +5,9 @@ export const ERROR_MESSAGES = {
 export const System_Message = {
   PROMPT_INPUT_MESSAGE: "구입금액을 입력해 주세요.",
 };
+
+export const NUM = {
+    MIN:1,
+    MAX:45,
+    LENGTH:6,
+};
