@@ -2,6 +2,7 @@ import { Console } from "@woowacourse/mission-utils";
 import InputHandler from "./InputHandler.js";
 import LottoGenerator from "./LottoGenerator.js";
 import LottoOutput from "./LottoOutput.js";
+import LottoRank from "./LottoRank.js";
 
 class App {
   constructor() {
@@ -24,10 +25,16 @@ class App {
   }
 
   compareLottos(lottos, winningNumbers, bonusNumber) {
+    const ranks = [];
     lottos.forEach((lotto) => {
       const matchCount = lotto.countMatchingNumbers(winningNumbers);
       const hasBonus = lotto.hasBonusNumber(bonusNumber);
+      const rank = LottoRank.determineRank(matchCount, hasBonus);
+      if (rank) {
+        ranks.push(rank);
+      }
     });
+    return ranks;
   }
 }
 
