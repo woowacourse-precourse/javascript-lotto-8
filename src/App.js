@@ -18,7 +18,8 @@ class App {
       const bonusNumber = await this.inputHandler.readBonusNumber(
         winningNumbers
       );
-      this.compareLottos(lottos, winningNumbers, bonusNumber);
+      const ranks = this.compareLottos(lottos, winningNumbers, bonusNumber);
+      LottoOutput.printStatistics(ranks);
     } catch (error) {
       Console.print(error.message);
     }
