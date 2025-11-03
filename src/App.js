@@ -103,7 +103,7 @@ class App {
     const rateOfReturn = (((totalReward - buyPrice) / buyPrice) * 100).toFixed(
       1
     );
-    Console.print(rateOfReturn);
+    Console.print(`총 수익률은 ${rateOfReturn}%입니다.`);
   }
 }
 
