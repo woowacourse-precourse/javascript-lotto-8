@@ -8,10 +8,6 @@ import Input from './Input.js';
 import Output from './Output.js';
 
 class GameController {
-  static #purchaseValidator = new PurchaseValidator();
-  static #drawNumberValidator = new DrawNumberValidator();
-  static #bonusNumberValidator = new BonusNumberValidator();
-
   #input;
   #output;
 
@@ -33,7 +29,7 @@ class GameController {
   async getPurchaseAmount() {
     try {
       const input = await this.#input.readPurchaseAmount();
-      GameController.#purchaseValidator.validate(input);
+      PurchaseValidator.validate(input);
       return input;
     } catch (error) {
       this.#output.printError(error.message);
@@ -52,7 +48,7 @@ class GameController {
   async getDrawNumbers() {
     try {
       const input = await this.#input.readDrawNumbers();
-      GameController.#drawNumberValidator.validate(input);
+      DrawNumberValidator.validate(input);
       return input.map(Number);
     } catch (error) {
       this.#output.printError(error.message);
@@ -63,7 +59,7 @@ class GameController {
   async getBonusNumber(drawNumbers) {
     try {
       const input = await this.#input.readBonusNumber();
-      GameController.#bonusNumberValidator.validate(input, drawNumbers);
+      BonusNumberValidator.validate(input, drawNumbers);
       return Number(input);
     } catch (error) {
       this.#output.printError(error.message);

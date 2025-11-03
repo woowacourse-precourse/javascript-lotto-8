@@ -2,19 +2,19 @@ import { ERROR } from '../constants/Constants.js';
 import { LOTTO } from '../constants/LottoConstants.js';
 
 class DrawNumberValidator {
-  validate(numbers) {
+  static validate(numbers) {
     this.#validateLength(numbers);
     this.#validateUnique(numbers);
     this.#validateNumbers(numbers);
     this.#validateRange(numbers);
   }
 
-  #validateLength(numbers) {
+  static #validateLength(numbers) {
     if (numbers.length !== LOTTO.NUMBER_COUNT)
       throw new Error(ERROR.INVALID_NUMBER_LENGTH);
   }
 
-  #validateNumbers(numbers) {
+  static #validateNumbers(numbers) {
     numbers.forEach((num) => {
       if (!num || num.trim() === '') throw new Error(ERROR.NOT_A_NUMBER);
       if (isNaN(Number(num))) throw new Error(ERROR.NOT_A_NUMBER);
@@ -22,12 +22,12 @@ class DrawNumberValidator {
     });
   }
 
-  #validateUnique(numbers) {
+  static #validateUnique(numbers) {
     const unique = new Set(numbers.map(Number));
     if (unique.size !== numbers.length) throw new Error(ERROR.NOT_UNIQUE);
   }
 
-  #validateRange(numbers) {
+  static #validateRange(numbers) {
     numbers.forEach((num) => {
       if (Number(num) < LOTTO.MIN_NUMBER || Number(num) > LOTTO.MAX_NUMBER)
         throw new Error(ERROR.INVALID_RANGE);
