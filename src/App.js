@@ -1,13 +1,31 @@
-import Lotto from "./Lotto.js";
+// src/App.js
+import LottoGenerator from "./LottoGenerator.js";
+import LottoWinningChecker from "./LottoWinningChecker.js";
+import InputHandler from "./InputHandler.js";
 
 class App {
   async run() {
-    const INPUT_HANDLER = new InputHandler();
-    const LOTTO_GENERATOR = new LottoGenerator();
-    const PURCHASE_AMOUNT = INPUT_HANDLER.insertPurchaseAmount();
-    const LOTTO_NUMBERS = INPUT_HANDLER.insertLottoNumbers();
-    const NUMBERS = LOTTO_GENERATOR.generateLotto(PURCHASE_AMOUNT);
-    const LOTTO = new Lotto(NUMBERS);
+    try {
+      const inputHandler = new InputHandler();
+      const lottoGenerator = new LottoGenerator();
+
+      // 비동기 입력은 꼭 await
+      const purchaseAmount = await inputHandler.insertPurchaseAmount();
+      const winningNumbers = await inputHandler.insertLottoNumbers();
+      const bonusNumber = await inputHandler.insertBonusNumber();
+
+      // 발행 개수 = 금액 / 1000 (정수)
+      const count = Math.floor(purchaseAmount / 1000);
+
+      const tickets = lottoGenerator.generateLotto(count);
+
+      const checker = new LottoWinningChecker(winningNumbers, bonusNumber);
+      checker.checkWinning(tickets);
+    } catch (e) {
+      // [ERROR] 포맷 유지
+      // 필요시 Console.print로 바꿔도 됨
+      throw e;
+    }
   }
 }
 

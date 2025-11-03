@@ -23,6 +23,16 @@ class InputHandler {
     return LOTTO_NUMBERS;
   }
   /**
+   * 보너스 번호 입력 함수
+   * @returns {number}
+   */
+  insertBonusNumber() {
+    Console.print("보너스 번호를 입력해 주세요.");
+    const INPUT = Console.readLine();
+    const BONUS_NUMBER = Number(INPUT);
+    return BONUS_NUMBER;
+  }
+  /**
    * 구매 금액 유효성 검사 함수
    * @param {string} input
    * @throws {Error}

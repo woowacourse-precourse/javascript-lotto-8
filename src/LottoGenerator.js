@@ -1,6 +1,10 @@
 import { Random } from "@woowacourse/mission-utils";
 import Lotto from "./Lotto.js";
 class LottoGenerator {
+  /**
+   * @param {number} count
+   * @returns {Lotto[]}
+   */
   generateLotto(count) {
     const LOTTO_NUMBERS = [];
     for (let i = 0; i < count; i++) {
