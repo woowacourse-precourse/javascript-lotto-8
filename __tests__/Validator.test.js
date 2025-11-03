@@ -1,3 +1,5 @@
+import Validator from '../src/Validator';
+
 describe('로또 구매 비용의 입력이 특이한 경우', () => {
     test('로또 구매 비용이 숫자가 아닌 경우 예외를 발생시킨다.', () => {
         const input = '';
@@ -78,8 +80,9 @@ describe('당첨 번호나 보너스 번호의 입력이 특이한 경우', () =
             .toThrow('[ERROR]');
     }),
     test('보너스 번호가 당첨 번호에 있는 경우 예외를 발생시킨다.', () => {
+        const mainInput = new Set([1, 2, 3, 4, 5, 6]);
         const input = '3';
-        expect(() => Validator.validateBonusNumber(input))
+        expect(() => Validator.validateBonusNumber(input, mainInput))
             .toThrow('[ERROR]');
     }),
     test('구분자 등의 입력 형식이 올바르지 않은 경우 예외를 발생시킨다.', () => {
