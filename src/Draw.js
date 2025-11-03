@@ -4,8 +4,11 @@ class Draw {
     bonusNumber: null,
   };
 
+  tickets = [];
+
   constructor({
-    drawnNumber: { winning, bonus }
+    drawnNumber: { winning, bonus },
+    tickets,
   }){
     this.#valdateWinningNumbers(winning);
     this.#valdateBonusNumber(bonus);
@@ -14,6 +17,8 @@ class Draw {
       winning: this.#parseWinnigNumber(winning),
       bonus: this.#parseBonusNumber(bonus),
     }
+
+    this.tickets = tickets;
 
     this.#draw();
   }
