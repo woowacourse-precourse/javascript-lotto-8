@@ -1,5 +1,6 @@
 import { Console } from "@woowacourse/mission-utils";
 import InputHandler from "./InputHandler.js";
+import LottoGenerator from "./LottoGenerator.js";
 
 class App {
   constructor() {
@@ -9,6 +10,7 @@ class App {
   async run() {
     try {
       const purchaseAmount = await this.inputHandler.readPurchaseAmount();
+      const lottos = LottoGenerator.generateLottos(purchaseAmount);
       const winningNumbers = await this.inputHandler.readWinningNumbers();
       const bonusNumber = await this.inputHandler.readBonusNumber(
         winningNumbers
