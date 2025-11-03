@@ -83,7 +83,13 @@ export default class Validator {
     if (!bonusRaw) throw new Error("[ERROR] 보너스 번호가 비어 있습니다.");
   }
 
+  static validateBonusSingleValue(bonusRaw) {
+    if (bonusRaw.includes(","))
+      throw new Error("[ERROR] 보너스 번호는 1개만 입력되어야 합니다.");
+  }
+
   static validBonusNumberInput(bonusRaw, winningNumbers) {
     this.validateBonusNotEmpty(bonusRaw);
+    this.validateBonusSingleValue(bonusRaw);
   }
 }

@@ -211,6 +211,7 @@
   - winningNumbersInput(로또 당첨 번호) : `InputView.readWinningNumbersInput()`;
   - bonusNumberInput(로또 보너스 당첨 번호) : `InputView.readBonusNumberInput()`;
 - Validator class
+
   - purchaseInput(사용자 로또 구매 금액)
     - 값 비어있는지 여부 판별 : `Validator.validateNotEmpty()`
     - 숫자 여부 판별 : `Validator.validateIsNumber()`
@@ -226,11 +227,15 @@
     - 당첨 번호 중복 판별 : `Validator.validateWinningNumbersNoDuplicate()`
   - bonusNumbersInput(보너스 번호 부분)
     - 입력된 보너스 번호에 비어있는지 여부 판별 : `Validator.validateBonusNotEmpty()`
+    - ,로 여러개 입력하려고 하는지 여부 판별 : `Validator.validateBonusSingleValue()`
+
 - LottoController class
+
   - calculateLottoCount(사용자 구매 로또 장수) : `LottoController.calculateLottoCount(purchaseInput)` : 입력 금액 토대로 몇 장 구매했는지 반환
   - generateLottoRandomNumbers(로또 한장에 랜덤한 번호값) : `LottoController.generateLottoRandomNumbers()` : 한장에 랜덤한 번호를 반환
   - sortLottoRandomNumbers(generateLottoRandomNumbers로 반환된 랜덤 값을 정렬시킴) : `LottoController.sortLottoRandomNumbers(rawRandomNumbers)`
   - generateLottos : 숫자에 맞춰 로또를 생성해서 반환함
+
 - OutputView class
   - printLottoCount : `OutputView.printLottoCount(lottoCount);` : 몇장 구매했는지 출력
   - printLottoInfo : `OutputView.printLottoInfo(lottoArray)` : 한장의 정보를 출력
