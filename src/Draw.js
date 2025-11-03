@@ -108,7 +108,7 @@ class Draw {
     return Number(bonusNumber)
   }
 
-  #draw() {
+  calculateWinningResults () {
     const winningResults = [0, 0, 0, 0, 0];
 
     this.tickets.forEach((ticket) => {
@@ -120,6 +120,11 @@ class Draw {
     });
 
     this.winningResults = winningResults;
+  }
+
+  #draw() {
+    this.calculateWinningResults();
+
     this.returnOnInvestment = 62.5;
   }
 }
