@@ -3,12 +3,12 @@ import Lotto from "./Lotto.js";
 
 class App {
   async run() {
-    // 사용자 입력 1
+    // 사용자 입력 1 - 구입 금액
     const buyPrice = await Console.readLineAsync("구입금액을 입력해 주세요.");
     if (buyPrice % 1000 !== 0)
       throw new Error("[ERROR] 구입금액은 1,000원 단위로 작성해주세요");
 
-    // 조건 처리 1
+    // 출력 1
     const lottoPaper = buyPrice / 1000;
     Console.print(`${lottoPaper}개를 구매했습니다.`);
 
@@ -17,6 +17,31 @@ class App {
       const generateLottoNumArr = lotto.generateLottoNumArr();
       Console.print(`[${generateLottoNumArr}]`);
     }
+
+    // 사용자 입력 2 - 당첨 번호, 보너스 번호
+    const winningNum = await Console.readLineAsync(
+      "당첨 번호를 입력해 주세요."
+    );
+    const winningNumArr = winningNum.split(",").map((num) => Number(num));
+    if (winningNumArr.length !== 6)
+      throw new Error("[ERROR]당첨 번호는 6개여야 합니다.");
+    winningNumArr.map((num) => {
+      if (num < 1 || num > 45)
+        throw new Error("[ERROR]당첨 번호는 1~45 사이의 숫자여야 합니다.");
+      if (isNaN(num)) throw new Error("[ERROR]당첨 번호는 숫자여야 합니다.");
+      if (num === num)
+        throw new Error("[ERROR]당첨 번호는 서로 다른 숫자여야 합니다.");
+    });
+
+    const bonusNum = await Console.readLineAsync(
+      "보너스 번호를 입력해 주세요."
+    );
+    if (Number(bonusNum) < 1 || Number(bonusNum) > 45)
+      throw new Error("[ERROR]보너스 번호는 1~45 사이의 숫자여야 합니다.");
+    if (bonusNum.length !== 1 && bonusNum.length !== 2)
+      throw new Error("[ERROR]보너스 번호는 1개여야 합니다.");
+    if (isNaN(Number(bonusNum)))
+      throw new Error("[ERROR]보너스 번호는 숫자여야 합니다.");
   }
 }
 
