@@ -1,4 +1,5 @@
 import { Console } from "@woowacourse/mission-utils";
+import Validator from "../util/Validator.js";
 
 const InputView = {
   async readPurchaseAmount() {
@@ -6,7 +7,9 @@ const InputView = {
       "구입금액을 입력해 주세요.\n"
     );
 
-    return purchaseAmount;
+    Validator.validatePurchaseAmount(purchaseAmount);
+
+    return Number(purchaseAmount);
   },
 };
 
