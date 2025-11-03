@@ -1,6 +1,6 @@
 export const ERROR_MESSAGES = {
-  ERROR_INVALID_AMOUNT_UNIT: "[ERROR] 금액은 1000원 단위로 입력해야 합니다.",
-  ERROR_INVALID_PARSER: "[ERROR] , 와 숫자만 입력 가능합니다."
+  ERROR_INVALID_AMOUNT_UNIT: "금액은 1000원 단위로 입력해야 합니다.",
+  ERROR_INVALID_PARSER: ", 와 숫자만 입력 가능합니다."
 };
 
 export const System_Message = {

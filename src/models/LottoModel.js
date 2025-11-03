@@ -6,7 +6,7 @@ import { NUM } from "../constants/message.js";
 export default class LottoModel{
     static isValidAmount(amount){
         if(amount%1000 != 0){
-            throw new Error(`[Error]:${ERROR_MESSAGES.ERROR_INVALID_AMOUNT_UNIT}`)
+            throw new Error("[ERROR] 금액은 1000원 단위로 입력해야 합니다.");
         }
         return amount/1000;
     }
@@ -23,15 +23,15 @@ export default class LottoModel{
     static parseWinningNumbers(winning_nums){
         const REGEX = /^[0-9,\s]+$/;
         if(!REGEX.test(winning_nums)){
-            throw new Error(`${ERROR_MESSAGES.ERROR_INVALID_PARSER}`);
+            throw new Error("[ERROR] ',' 와 숫자만 입력 가능합니다.");
         }
         const WINNING_NUMBER = winning_nums.split(',').map(n=>{
             const num = Number(n.trim());
             if (isNaN(num)) {
-                throw new Error(`[ERROR] "${n}"은(는) 유효한 숫자가 아닙니다.`);
+                throw new Error("[ERROR] "+n+"은(는) 유효한 숫자가 아닙니다.");
             }
             if (num < 1 || num > 45) {
-                throw new Error(`[ERROR] "${num}"은(는) 1~45 범위를 벗어났습니다.`);
+                throw new Error("[ERROR] "+num+"은(는) 1~45 범위를 벗어났습니다.");
             }
             return num;
         });
@@ -73,7 +73,7 @@ export default class LottoModel{
                     + 1500000*lotto_rank[2]
                     + 30000000*lotto_rank[3]
                     + 2000000000*lotto_rank[4];
-        const ROI = MONEY/amount;
+        const ROI = MONEY/amount * 100 ;
         return Number(ROI.toFixed(2));
     }
 }
