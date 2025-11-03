@@ -119,6 +119,6 @@ export default class Validator {
     this.validateBonusRange(bonus);
     this.validateBonusNotDuplicate(bonus, winningNumbers);
 
-    return bonus;
+    return Number(bonus);
   }
 }
