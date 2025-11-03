@@ -1,7 +1,7 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import { checkLottos, setLottos } from "../src/controller/totalLottoController.js";
 import TotalLotto from "../src/model/TotalLotto.js";
-import Lotto from "../src/Lotto.js";
+import Lotto from "../src/model/Lotto.js";
 import { printLottos } from "../src/view/totalLottoView.js";
 
 describe("totalLottoController 테스트", () => {

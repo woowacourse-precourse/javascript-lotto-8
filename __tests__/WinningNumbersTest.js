@@ -1,4 +1,4 @@
-import Lotto from "../src/Lotto.js";
+import Lotto from "../src/model/Lotto.js";
 import WinningNumbers from "../src/model/WinningNumbers.js";
 
 describe('WinningNumbers 클래스 테스트', () => {

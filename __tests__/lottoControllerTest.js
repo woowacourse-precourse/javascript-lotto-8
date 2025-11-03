@@ -1,6 +1,6 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import { getRank, isSecond, makeLotto, makeLottoByInput } from "../src/controller/lottoController.js";
-import Lotto from "../src/Lotto.js";
+import Lotto from "../src/model/Lotto.js";
 import WinningNumbers from "../src/model/WinningNumbers.js";
 
 describe("lottoController 테스트", () => {

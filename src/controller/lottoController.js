@@ -1,5 +1,5 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import Lotto from "../Lotto.js";
+import Lotto from "../model/Lotto.js";
 import WinningNumbers from "../model/WinningNumbers.js";
 
 export function makeLotto() {
