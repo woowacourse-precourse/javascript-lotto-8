@@ -20,6 +20,7 @@ class App {
   async run() {
     const purchaseAmount = await this.#readPurchaseAmount();
     const ticketCount = purchaseAmount / LOTTO_PRICE;
+    Console.print("");
 
     const tickets = this.#publishLottos(ticketCount);
     this.#printTickets(tickets);
@@ -33,7 +34,7 @@ class App {
 
   async #readPurchaseAmount() {
     while (true) {
-      const input = await Console.readLineAsync("구입금액을 입력해 주세요.");
+      const input = await Console.readLineAsync("구입금액을 입력해 주세요.\n");
       try {
         return this.#parsePurchaseAmount(input);
       } catch (error) {
@@ -78,7 +79,7 @@ class App {
   async #readWinningNumbers() {
     Console.print("");
     while (true) {
-      const input = await Console.readLineAsync("당첨 번호를 입력해 주세요.");
+      const input = await Console.readLineAsync("당첨 번호를 입력해 주세요.\n");
       try {
         return this.#parseWinningNumbers(input);
       } catch (error) {
@@ -111,7 +112,9 @@ class App {
   async #readBonusNumber(winningNumbers) {
     Console.print("");
     while (true) {
-      const input = await Console.readLineAsync("보너스 번호를 입력해 주세요.");
+      const input = await Console.readLineAsync(
+        "보너스 번호를 입력해 주세요.\n"
+      );
       try {
         return this.#parseBonusNumber(input, winningNumbers);
       } catch (error) {
