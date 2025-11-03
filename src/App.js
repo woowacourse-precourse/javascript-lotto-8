@@ -29,8 +29,9 @@ class App {
       if (num < 1 || num > 45)
         throw new Error("[ERROR]당첨 번호는 1~45 사이의 숫자여야 합니다.");
       if (isNaN(num)) throw new Error("[ERROR]당첨 번호는 숫자여야 합니다.");
-      // if (num === num)
-      //   throw new Error("[ERROR]당첨 번호는 서로 다른 숫자여야 합니다.");
+      const hasDuplicate = new Set(winningNumArr).size !== winningNumArr.length;
+      if (hasDuplicate)
+        throw new Error("[ERROR]당첨 번호는 서로 다른 숫자여야 합니다.");
     });
 
     const bonusNum = await Console.readLineAsync(
