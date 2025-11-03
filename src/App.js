@@ -66,4 +66,16 @@ function checkDuplicationWinningNum(array) {
   }
 }
 
+async function setupBonusNum(winningNumbers) { 
+  let bonusNumber = await Console.readLineAsync("보너스 번호를 입력해 주세요.");
+  if (Number.isNaN(bonusNumber)) { 
+      throw new Error("[ERROR] 보너스 번호는 정수여야 합니다.");
+  }
+  bonusNumber = validateWinningNum(bonusNumber);
+  if (winningNumbers.indexOf(bonusNumber) >= 0) { 
+    throw new Error("[ERROR] 당첨 번호와 보너스 번호는 중복될 수 없습니다.");
+  }
+  return bonusNumber;
+}
+
 export default App;
