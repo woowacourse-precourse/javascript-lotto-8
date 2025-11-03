@@ -8,18 +8,27 @@ import Lottos from './Lottos.js';
 import Draw from './Draw.js';
 
 class LottoController {
+  count;
+  numbers;
+
   async start() {
     try {
-      const costMessage = await InputView.readCost();
-      const costInstance = new Cost(costMessage);
-      const { count } = costInstance;
+      if (!this.count) {
+        const costMessage = await InputView.readCost();
+        const costInstance = new Cost(costMessage);
+        const { count } = costInstance;
+        this.count = count;
 
-      OutputView.printCount(count);
+        OutputView.printCount(count);
+      }
 
-      const lottosInstance = new Lottos(count);
-      const { numbers } = lottosInstance;
+      if (!this.numbers) {
+        const lottosInstance = new Lottos(this.count);
+        const { numbers } = lottosInstance;
+        this.numbers = numbers;
 
-      OutputView.printNumbers(numbers);
+        OutputView.printNumbers(numbers);
+      }
 
       const winningNumbersMessage = await InputView.readWinningNumbers();
       const bonusNumberMessage = await InputView.readBonusNumbers();
@@ -30,7 +39,7 @@ class LottoController {
         drawnNumber: {
           winning: winningNumbersMessage, bonus: bonusNumberMessage,
         },
-        tickets: numbers,
+        tickets: this.numbers,
       });
 
       OutputView.printWinningResults(winningResults);
