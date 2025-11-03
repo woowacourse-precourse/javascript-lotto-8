@@ -1,9 +1,9 @@
-import {validatePurchaseAmount} from '../utils/validators.js';
 import {RULES} from '../constants/index.js';
+import {validatePurchaseAmount} from '../utils/validators.js';
 
 export class PurchaseService {
     static calculateTicketCount(input) {
         const amount = validatePurchaseAmount(input);
-        return amount / RULES.PRICE_PER_TICKET;
+        return Math.floor(amount / RULES.PRICE_PER_TICKET);
     }
 }

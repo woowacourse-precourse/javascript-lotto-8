@@ -1,7 +1,7 @@
-import {parseWinningNumbers} from '../utils/validators.js';
+import {parseWinningNumbers as parse} from '../utils/validators.js';
 
-export class WinningNumbersService {
-    static parse(input) {
-        return parseWinningNumbers(input);
-    }
-}
+export const WinningNumbersService = {
+    parse(input) {
+        return parse(input);
+    },
+};

@@ -1,7 +1,7 @@
-import {validateBonusNumber} from '../utils/validators.js';
+import {validateBonusNumber as validate} from '../utils/validators.js';
 
-export class BonusNumberService {
-    static parse(input, winningNumbers) {
-        return validateBonusNumber(input, winningNumbers);
-    }
-}
+export const BonusNumberService = {
+    parse(input, winningNumbers) {
+        return validate(input, winningNumbers);
+    },
+};
