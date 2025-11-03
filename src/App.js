@@ -94,7 +94,25 @@ class App {
     if (parts.length !== 6) {
       throw new Error("[ERROR] 당첨 번호는 6개여야 합니다.");
     }
-    const numbers = parts.map((v) => Number(v));
+
+    const numbers = parts.map((v) => this.#parseNumber(v));
+    this.#validateLottoNumbers(numbers);
+
+    const unique = new Set(numbers);
+    if (unique.size !== 6) {
+      throw new Error("[ERROR] 당첨 번호는 서로 다른 숫자여야 합니다.");
+    }
+    return numbers;
+  }
+
+  #parseNumber(input) {
+    if (!/^\d+$/.test(input)) {
+      throw new Error("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+    }
+    return Number(input);
+  }
+
+  #validateLottoNumbers(numbers) {
     if (
       !numbers.every(
         (n) => Number.isInteger(n) && n >= LOTTO_MIN && n <= LOTTO_MAX
@@ -102,11 +120,6 @@ class App {
     ) {
       throw new Error("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
     }
-    const unique = new Set(numbers);
-    if (unique.size !== 6) {
-      throw new Error("[ERROR] 당첨 번호는 서로 다른 숫자여야 합니다.");
-    }
-    return numbers;
   }
 
   async #readBonusNumber(winningNumbers) {
@@ -125,13 +138,9 @@ class App {
 
   #parseBonusNumber(input, winningNumbers) {
     const raw = (input ?? "").trim();
-    if (!/^\d+$/.test(raw)) {
-      throw new Error("[ERROR] 보너스 번호는 숫자여야 합니다.");
-    }
-    const bonus = Number(raw);
-    if (bonus < LOTTO_MIN || bonus > LOTTO_MAX) {
-      throw new Error("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
-    }
+    const bonus = this.#parseNumber(raw);
+    this.#validateLottoNumbers([bonus]);
+
     if (winningNumbers.includes(bonus)) {
       throw new Error("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
     }
