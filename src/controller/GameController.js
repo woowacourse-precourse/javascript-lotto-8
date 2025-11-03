@@ -1,8 +1,12 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import { InputView, ResultView } from "../view/index.js";
 import { LOTTO } from "../constants/index.js";
-import { Lotto, User } from "../models/index.js";
-import { PurchaseAmountValidator } from "../utils/index.js";
+import { Draw, Lotto, User } from "../models/index.js";
+import {
+  PurchaseAmountValidator,
+  LottoNumbersValidator,
+  BonusNumberValidator,
+} from "../utils/index.js";
 
 export class GameController {
   #inputView;
@@ -19,6 +23,8 @@ export class GameController {
     try {
       const user = await this.#processPurchase();
       this.#resultView.printLottos(user.getTickets());
+
+      await this.#processDraw();
     } catch (error) {
       MissionUtils.Console.print(error.message);
     }
@@ -45,6 +51,29 @@ export class GameController {
     const input = await this.#inputView.readPurchaseAmount();
     const validator = new PurchaseAmountValidator();
     validator.validatePurchaseAmount(input);
+    return Number(input);
+  }
+
+  async #processDraw() {
+    const winningLotto = await this.#getWinningLotto();
+    const bonusNumber = await this.#getBonusNumber(winningLotto.getNumbers());
+    this.#draw = new Draw(winningLotto.getNumbers(), bonusNumber);
+  }
+
+  async #getWinningLotto() {
+    const input = await this.#inputView.readWinningNumbers();
+    const numbers = input
+      .split(LOTTO.DELIMITER_WINNING_NUMBERS)
+      .map((number) => Number(number.trim()));
+    const validator = new LottoNumbersValidator();
+    validator.validateLottoNumbers(numbers);
+    return new Lotto(numbers);
+  }
+
+  async #getBonusNumber(winningNumbers) {
+    const input = await this.#inputView.readBonusNumber();
+    const validator = new BonusNumberValidator();
+    validator.validateBonusNumber(input, winningNumbers);
     return Number(input);
   }
 }
