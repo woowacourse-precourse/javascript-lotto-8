@@ -1,5 +1,15 @@
+import { GameController } from "./controller/GameController.js";
+
 class App {
-  async run() {}
+  #gameController;
+
+  constructor() {
+    this.#gameController = new GameController();
+  }
+
+  async run() {
+    await this.#gameController.run();
+  }
 }
 
 export default App;
