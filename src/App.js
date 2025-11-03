@@ -1,56 +1,66 @@
-import { Console } from '@woowacourse/mission-utils';
+import LottoView from './view/LottoView.js';
 import PurchaseAmount from './domain/PurchaseAmount.js';
 import LottoGenerator from './utils/LottoGenerator.js';
 import WinningNumbers from './domain/WinningNumbers.js';
 import BonusNumber from './domain/BonusNumber.js';
 import LottoResult from './domain/LottoResult.js';
 import ProfitCalculator from './utils/ProfitCalculator.js';
-import { MESSAGE } from './constants/message.js';
 import { PRIZE } from './constants/lotto.js';
 
 class App {
   async run() {
-    const input = await Console.readLineAsync(MESSAGE.INPUT_PURCHASE_AMOUNT);
-    const purchaseAmount = new PurchaseAmount(input);
-
+    const purchaseAmount = await this.#getPurchaseAmount();
     const lottos = LottoGenerator.generate(purchaseAmount.getLottoCount());
+    LottoView.printLottos(lottos, purchaseAmount.getLottoCount());
 
-    Console.print(MESSAGE.PURCHASE_RESULT(purchaseAmount.getLottoCount()));
-    lottos.forEach((lotto) =>
-      Console.print(`[${lotto.getNumbers().join(', ')}]`),
-    );
-
-    const winningInput = await Console.readLineAsync(
-      MESSAGE.INPUT_WINNING_NUMBERS,
-    );
-    const winningNumbers = new WinningNumbers(winningInput);
-
-    const bonusInput = await Console.readLineAsync(MESSAGE.INPUT_BONUS_NUMBER);
-    const bonusNumber = new BonusNumber(
-      Number(bonusInput),
-      winningNumbers.getNumbers(),
-    );
+    const winningNumbers = await this.#getWinningNumbers();
+    const bonusNumber = await this.#getBonusNumber(winningNumbers);
 
     const result = new LottoResult(
       lottos,
       winningNumbers.getNumbers(),
       bonusNumber.value,
     );
-    const stats = result.getResult();
 
-    Console.print(MESSAGE.RESULT_TITLE);
+    const stats = result.getResult();
     const order = ['FIFTH', 'FOURTH', 'THIRD', 'SECOND', 'FIRST'];
-    order.forEach((key) => {
-      const info = PRIZE[key];
-      Console.print(`${info.LABEL} - ${stats[key]}개`);
-    });
+    LottoView.printStatistics(stats, order, PRIZE);
 
     const profitRate = ProfitCalculator.calculate(
       stats,
       purchaseAmount.getAmount(),
     );
+    LottoView.printProfit(profitRate);
+  }
 
-    Console.print(MESSAGE.RESULT_PROFIT(profitRate));
+  async #getPurchaseAmount() {
+    try {
+      const input = await LottoView.readPurchaseAmount();
+      return new PurchaseAmount(input);
+    } catch (error) {
+      LottoView.printError(error);
+      return this.#getPurchaseAmount();
+    }
+  }
+
+  async #getWinningNumbers() {
+    try {
+      const input = await LottoView.readWinningNumbers();
+      return new WinningNumbers(input);
+    } catch (error) {
+      LottoView.printError(error);
+      return this.#getWinningNumbers();
+    }
+  }
+
+  async #getBonusNumber(winningNumbers) {
+    try {
+      const input = await LottoView.readBonusNumber();
+      return new BonusNumber(Number(input), winningNumbers.getNumbers());
+    } catch (error) {
+      LottoView.printError(error);
+      return this.#getBonusNumber(winningNumbers);
+    }
   }
 }
 
