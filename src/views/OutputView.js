@@ -19,7 +19,6 @@ class OutputView {
   }
 
   static printResult(resultStats) {
-    this.print(MESSAGE.NEW_LINE);
     this.print(MESSAGE.STATISTICS_TITLE);
     this.print(MESSAGE.SEPARATOR);
 
