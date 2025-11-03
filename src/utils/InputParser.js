@@ -10,7 +10,7 @@ export const toNumber = (v, notNumberMessage) => {
     return n;
 }
 
-export const parseMoney = (raw) => {
+export const money = (raw) => {
     const money = Number(raw);
     if (!Number.isFinite(money))
         throw new Error(`${ERRORS.PREFIXL}${ERRORS.MONEY_NOT_NUMBER}`);
@@ -19,7 +19,7 @@ export const parseMoney = (raw) => {
     return money;
 }
 
-export const parseNumberCSV = (raw) => {
+export const numberCSV = (raw) => {
     const nums = raw.split(",").map((s) => s.trim()).filter((s) => s.length > 0).map((token) => toNumber(token, ERRORS.WINNIG_NOT_NUMBER));
     if (nums.length !== LOTTO.PICK)
         throw new Error(`${ERRORS.PREFIXL}${ERRORS.LOTTO_SIZE}`);
@@ -28,7 +28,7 @@ export const parseNumberCSV = (raw) => {
 
 }
 
-export const parseBouns = (raw, winning) => {
+export const bonus = (raw, winning) => {
     const b = toNumber(String(raw).trim(), ERRORS.BONUS_NOT_NUMBER);
     if (b < LOTTO.MIN || b > LOTTO.MAX)
         throw new Error(`${ERRORS.PREFIXL}${ERRORS.LOTTO_RANGE}`);
@@ -40,6 +40,6 @@ export const parseBouns = (raw, winning) => {
 export const validateRangeAndDup = (nums) => {
     if (nums.some((n) => n < LOTTO.MIN || n > LOTTO.MAX))
         throw new Error(`${ERRORS.PREFIXL}${ERRORS.LOTTO_RANGE}`);
-    if (new Set(nums).size() !== nums.length)
+    if (new Set(nums).size !== nums.length)
         throw new Error(`${ERRORS.PREFIXL}${ERRORS.LOTTO_DUP}`);
 }
