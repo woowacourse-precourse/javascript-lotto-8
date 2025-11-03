@@ -33,7 +33,7 @@ class App {
 
   async #readWinningNumbersArray() {
     return this.#retryOnError(async () => {
-      const input = await readString(PROMPT_MESSAGES.WINNING_NUMBERS_INPUT);
+      const input = await readString(PROMPT_MESSAGES.WINNING_LOTTO_NUMBERS_INPUT);
       validateWinningNumbersInput(input);
       return parseCommaSeparatedNumbers(input);
     });

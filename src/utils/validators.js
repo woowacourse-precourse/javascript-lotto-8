@@ -34,10 +34,10 @@ export function validatePurchaseAmount(purchaseAmount) {
 }
 
 export function validateWinningNumbersInput(input) {
-  validateNotEmpty(input, ERROR_MESSAGES.WINNING_NUMBERS_INPUT_EMPTY);
+  validateNotEmpty(input, ERROR_MESSAGES.WINNING_LOTTO_NUMBERS_INPUT_EMPTY);
   const VALID_PATTERN = /^\d+(?:\s*,\s*\d+)*$/;
   if (!VALID_PATTERN.test(input.trim())) {
-    throw new Error(ERROR_MESSAGES.WINNING_NUMBERS_INPUT_INVALID);
+    throw new Error(ERROR_MESSAGES.WINNING_LOTTO_NUMBERS_INPUT_INVALID);
   }
 }
 

@@ -198,22 +198,22 @@ describe('로또 통합 테스트', () => {
         {
           description: '비어있을 때',
           invalidInput: '',
-          errorMessage: ERROR_MESSAGES.WINNING_NUMBERS_INPUT_EMPTY,
+          errorMessage: ERROR_MESSAGES.WINNING_LOTTO_NUMBERS_INPUT_EMPTY,
         },
         {
           description: '숫자가 아닌 값이 포함되어 있을 때',
           invalidInput: '1,2,3,4,5,a',
-          errorMessage: ERROR_MESSAGES.WINNING_NUMBERS_INPUT_INVALID,
+          errorMessage: ERROR_MESSAGES.WINNING_LOTTO_NUMBERS_INPUT_INVALID,
         },
         {
           description: '연속된 쉼표가 있을 때',
           invalidInput: '1,2,3,4,,5,6',
-          errorMessage: ERROR_MESSAGES.WINNING_NUMBERS_INPUT_INVALID,
+          errorMessage: ERROR_MESSAGES.WINNING_LOTTO_NUMBERS_INPUT_INVALID,
         },
         {
           description: '쉼표가 아닌 구분자를 사용했을 때',
           invalidInput: '1.2.3.4.5.6',
-          errorMessage: ERROR_MESSAGES.WINNING_NUMBERS_INPUT_INVALID,
+          errorMessage: ERROR_MESSAGES.WINNING_LOTTO_NUMBERS_INPUT_INVALID,
         },
       ])('당첨 번호가 $description 예외가 발생한다', async ({ invalidInput, errorMessage }) => {
         const logSpy = getLogSpy();
