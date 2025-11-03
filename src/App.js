@@ -4,6 +4,7 @@ import LottoGenerator from './utils/LottoGenerator.js';
 import WinningNumbers from './domain/WinningNumbers.js';
 import BonusNumber from './domain/BonusNumber.js';
 import LottoResult from './domain/LottoResult.js';
+import ProfitCalculator from './utils/ProfitCalculator.js';
 import { MESSAGE } from './constants/message.js';
 import { PRIZE } from './constants/lotto.js';
 
@@ -43,6 +44,13 @@ class App {
       const info = PRIZE[key];
       Console.print(`${info.LABEL} - ${stats[key]}개`);
     });
+
+    const profitRate = ProfitCalculator.calculate(
+      stats,
+      purchaseAmount.getAmount(),
+    );
+
+    Console.print(MESSAGE.RESULT_PROFIT(profitRate));
   }
 }
 

@@ -11,6 +11,10 @@ class PurchaseAmount {
   getLottoCount() {
     return this.#amount / LOTTO.PRICE;
   }
+
+  getAmount() {
+    return this.#amount;
+  }
 }
 
 export default PurchaseAmount;
