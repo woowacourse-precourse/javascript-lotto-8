@@ -78,4 +78,29 @@ async function setupBonusNum(winningNumbers) {
   return bonusNumber;
 }
 
+function checkLotteriesResult(lotteries, winningNumbers, bonusNumber) {
+  const rankCount = new Array(6).fill(0);
+  for (const lotto of lotteries) { 
+    const [matchedNumberCount, isBonusNumberExist] = lotto.checkWinningStatus(winningNumbers, bonusNumber);
+    const rank = calculateRank(matchedNumberCount, isBonusNumberExist);
+    rankCount[rank]++;
+  }
+  return rankCount;
+}
+
+function calculateRank(matchedNumberCount, isBonusNumberExist) { 
+  switch (matchedNumberCount) { 
+    case 3:
+      return 5;
+    case 4:
+      return 4;
+    case 5:
+      if (isBonusNumberExist) return 2;
+      return 3;
+    case 6:
+      return 1;
+  }
+  return 6;
+};
+
 export default App;

@@ -15,6 +15,24 @@ class Lotto {
   toString() { 
     return `[${this.#numbers.join(", ")}]`;
   }
+
+  checkWinningStatus(winningNumbers, bonusNumber) { 
+    let matchedNumberCount = 0;
+    let isBonusNumberExist = false;
+    let winningNumIdx = 0;
+    for (const number of this.#numbers) { 
+      if (number === winningNumbers[winningNumIdx]) {
+        matchedNumberCount++;
+      } else if (number === bonusNumber) { 
+        isBonusNumberExist = true;
+      }
+      while (winningNumIdx < winningNumbers.length && number > winningNumbers[winningNumIdx]) { 
+        winningNumIdx++;
+      }
+      if (winningNumIdx === winningNumbers.length) break;
+    }
+    return [matchedNumberCount, isBonusNumberExist];
+  }
 }
 
 export default Lotto;
