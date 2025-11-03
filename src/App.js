@@ -3,6 +3,7 @@ import { RANK_MONEY } from "./constants.js";
 import InputView from "./InputView.js";
 import OutputView from "./OutputView.js";
 import LottoController from "./LottoController.js";
+import { winningResult } from "./Rank.js";
 
 class App {
   async run() {
@@ -18,28 +19,11 @@ class App {
 
       const bonusNumber = await InputView.readBonusNumberInput(winningNumbers);
 
-      let winningAmount = 0;
-      const counts = { FIRST: 0, SECOND: 0, THIRD: 0, FOURTH: 0, FIFTH: 0 };
-      for (let lotto of lottoArray) {
-        const numbers = lotto.getNumbers();
-        let correctNumber = 0;
-        for (let i = 0; i < winningNumbers.length; i++) {
-          if (numbers.includes(winningNumbers[i])) correctNumber += 1;
-        }
-
-        let rank = null;
-        if (correctNumber === 6) rank = "FIRST";
-        else if (correctNumber === 5 && numbers.includes(bonusNumber))
-          rank = "SECOND";
-        else if (correctNumber === 5) rank = "THIRD";
-        else if (correctNumber === 4) rank = "FOURTH";
-        else if (correctNumber === 3) rank = "FIFTH";
-
-        if (rank) {
-          counts[rank] += 1;
-          winningAmount += RANK_MONEY[rank];
-        }
-      }
+      const { counts, winningAmount } = winningResult(
+        lottoArray,
+        winningNumbers,
+        bonusNumber
+      );
 
       const returnRate = (winningAmount / (lottoCount * 1000)) * 100;
       MissionUtils.Console.print("\n당첨 통계");

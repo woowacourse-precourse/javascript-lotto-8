@@ -80,7 +80,8 @@ export default class Validator {
   }
 
   static validateBonusNotEmpty(bonusRaw) {
-    if (!bonusRaw) throw new Error("[ERROR] 보너스 번호가 비어 있습니다.");
+    if (!bonusRaw.trim())
+      throw new Error("[ERROR] 보너스 번호가 비어 있습니다.");
   }
 
   static validateBonusSingleValue(bonusRaw) {

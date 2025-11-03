@@ -207,9 +207,11 @@
 ### 분리
 
 - InputView class
+
   - purchaseInput(사용자 로또 구매금액) : `InputView.readPurchaseInput()`;
   - winningNumbersInput(로또 당첨 번호) : `InputView.readWinningNumbersInput()`;
   - bonusNumberInput(로또 보너스 당첨 번호) : `InputView.readBonusNumberInput()`;
+
 - Validator class
 
   - purchaseInput(사용자 로또 구매 금액)
@@ -241,8 +243,12 @@
   - generateLottos : 숫자에 맞춰 로또를 생성해서 반환함
 
 - OutputView class
+
   - printLottoCount : `OutputView.printLottoCount(lottoCount);` : 몇장 구매했는지 출력
   - printLottoInfo : `OutputView.printLottoInfo(lottoArray)` : 한장의 정보를 출력
+
+- Rank
+  - winnigResult : 로또 당첨 여부 판별 분리
 
 ## 테스트 사항
 

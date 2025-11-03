@@ -11,5 +11,3 @@ export const RANK_MONEY = {
   FOURTH: 50000,
   FIFTH: 5000,
 };
-
-export const RANK_ORDER = ["FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH"];

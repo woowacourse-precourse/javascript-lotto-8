@@ -24,7 +24,10 @@ export default class InputView {
     const bonusNumberInput = await MissionUtils.Console.readLineAsync(
       INPUT_MESSAGE.BONUS_NUMBER
     );
-    const bonus = Validator.validBonusNumber(bonusNumberInput, winningNumbers);
+    const bonus = Validator.validBonusNumberInput(
+      bonusNumberInput,
+      winningNumbers
+    );
     return bonus;
   }
 }
