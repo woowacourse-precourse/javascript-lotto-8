@@ -19,7 +19,7 @@ class App {
         winningNumbers
       );
       const ranks = this.compareLottos(lottos, winningNumbers, bonusNumber);
-      LottoOutput.printStatistics(ranks);
+      LottoOutput.printStatistics(ranks, purchaseAmount);
     } catch (error) {
       Console.print(error.message);
     }

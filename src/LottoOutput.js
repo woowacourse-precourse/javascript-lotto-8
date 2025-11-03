@@ -1,5 +1,6 @@
 import { Console } from "@woowacourse/mission-utils";
 import LottoRank from "./LottoRank.js";
+import LottoProfit from "./LottoProfit.js";
 
 class LottoOutput {
   static printPurchaseResult(lottos) {
@@ -20,7 +21,7 @@ class LottoOutput {
     return `[${numbers.join(", ")}]`;
   }
 
-  static printStatistics(ranks) {
+  static printStatistics(ranks, purchaseAmount) {
     Console.print("");
     Console.print("당첨 통계");
     Console.print("---");
@@ -29,6 +30,17 @@ class LottoOutput {
     LottoOutput.printRankStatistics(LottoRank.THIRD, ranks);
     LottoOutput.printRankStatistics(LottoRank.SECOND, ranks);
     LottoOutput.printRankStatistics(LottoRank.FIRST, ranks);
+    LottoOutput.printProfitRate(ranks, purchaseAmount);
+  }
+
+  static printProfitRate(ranks, purchaseAmount) {
+    const totalPrize = LottoProfit.calculateTotalPrize(ranks);
+    const profitRate = LottoProfit.calculateProfitRate(
+      totalPrize,
+      purchaseAmount
+    );
+    const formattedProfitRate = LottoProfit.formatProfitRate(profitRate);
+    Console.print(`총 수익률은 ${formattedProfitRate}%입니다.`);
   }
 
   static printRankStatistics(rank, ranks) {
