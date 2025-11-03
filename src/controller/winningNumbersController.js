@@ -35,7 +35,7 @@ export async function inputWinningNums(line) {
 
       return winningNumbers;
     } catch (error) {
-      Console.print(error);
+      Console.print(error.message);
     }
   }
 }
@@ -48,7 +48,7 @@ export async function inputBonusNum(winningNumbers, line) {
       initBonusNumber(winningNumbers, inputNum);
       return;
     } catch (error) {
-      Console.print(error);
+      Console.print(error.message);
     }
   }
 }

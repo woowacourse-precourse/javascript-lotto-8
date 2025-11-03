@@ -83,7 +83,7 @@ export async function inputMoney(line) {
       
       return totalLotto;
     } catch (error) {
-      Console.print(error);
+      Console.print(error.message);
     }
   }
 }
