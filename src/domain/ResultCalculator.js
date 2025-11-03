@@ -1,4 +1,4 @@
-import { PRIZE_TABLE } from "../utils/Constants";
+import { PRIZE_TABLE } from "../utils/Constants.js";
 
 const countMatch = (a, bSet) => a.reduce((acc, n) => acc + (bSet.has(n) ? 1 : 0));
 
@@ -24,6 +24,6 @@ export default class ResultCalculator {
     }
 
     static totalPrize(tally) {
-        return Object.entries(tally).reduce((sum, [k, cnt]) => sum + PRIZE_TABLE[k].amont * cnt, 0);
+        return Object.entries(tally).reduce((sum, [k, cnt]) => sum + PRIZE_TABLE[k].amount * cnt, 0);
     }
 }
