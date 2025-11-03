@@ -94,4 +94,156 @@ describe("로또 테스트", () => {
   test("예외 테스트", async () => {
     await runException("1000j");
   });
+
+  test("구입 금액이 1000원으로 나누어떨어지지 않으면 예외가 발생한다.", async () => {
+    await runException("1500");
+  });
+
+  test("구입 금액이 0원이면 예외가 발생한다.", async () => {
+    await runException("0");
+  });
+
+  test("구입 금액이 음수이면 예외가 발생한다.", async () => {
+    await runException("-1000");
+  });
+
+  test("구입 금액이 빈 문자열이면 예외가 발생한다.", async () => {
+    await runException("");
+  });
+
+  test("당첨 번호가 쉼표로 구분되지 않으면 예외가 발생한다.", async () => {
+    const logSpy = getLogSpy();
+    const RANDOM_NUMBERS = [1, 2, 3, 4, 5, 6];
+    mockRandoms([RANDOM_NUMBERS]);
+    mockQuestions(["1000", "1 2 3 4 5 6", "1,2,3,4,5,6", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("[ERROR]"));
+  });
+
+  test("당첨 번호가 6개가 아니면 예외가 발생한다.", async () => {
+    const logSpy = getLogSpy();
+    const RANDOM_NUMBERS = [1, 2, 3, 4, 5, 6];
+    mockRandoms([RANDOM_NUMBERS]);
+    mockQuestions(["1000", "1,2,3,4,5", "1,2,3,4,5,6", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("[ERROR]"));
+  });
+
+  test("당첨 번호에 중복이 있으면 예외가 발생한다.", async () => {
+    const logSpy = getLogSpy();
+    const RANDOM_NUMBERS = [1, 2, 3, 4, 5, 6];
+    mockRandoms([RANDOM_NUMBERS]);
+    mockQuestions(["1000", "1,2,3,4,5,5", "1,2,3,4,5,6", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("[ERROR]"));
+  });
+
+  test("당첨 번호가 1-45 범위를 벗어나면 예외가 발생한다.", async () => {
+    const logSpy = getLogSpy();
+    const RANDOM_NUMBERS = [1, 2, 3, 4, 5, 6];
+    mockRandoms([RANDOM_NUMBERS]);
+    mockQuestions(["1000", "1,2,3,4,5,46", "1,2,3,4,5,6", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("[ERROR]"));
+  });
+
+  test("당첨 번호에 숫자가 아닌 값이 있으면 예외가 발생한다.", async () => {
+    const logSpy = getLogSpy();
+    const RANDOM_NUMBERS = [1, 2, 3, 4, 5, 6];
+    mockRandoms([RANDOM_NUMBERS]);
+    mockQuestions(["1000", "1,2,3,4,5,a", "1,2,3,4,5,6", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("[ERROR]"));
+  });
+
+  test("보너스 번호가 숫자가 아니면 예외가 발생한다.", async () => {
+    const logSpy = getLogSpy();
+    const RANDOM_NUMBERS = [1, 2, 3, 4, 5, 6];
+    mockRandoms([RANDOM_NUMBERS]);
+    mockQuestions(["1000", "1,2,3,4,5,6", "a", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("[ERROR]"));
+  });
+
+  test("보너스 번호가 1-45 범위를 벗어나면 예외가 발생한다.", async () => {
+    const logSpy = getLogSpy();
+    const RANDOM_NUMBERS = [1, 2, 3, 4, 5, 6];
+    mockRandoms([RANDOM_NUMBERS]);
+    mockQuestions(["1000", "1,2,3,4,5,6", "46", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("[ERROR]"));
+  });
+
+  test("1등 당첨 시 올바른 통계를 출력한다.", async () => {
+    const logSpy = getLogSpy();
+    mockRandoms([[1, 2, 3, 4, 5, 6]]);
+    mockQuestions(["1000", "1,2,3,4,5,6", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.stringContaining("6개 일치 (2,000,000,000원) - 1개")
+    );
+  });
+
+  test("2등 당첨 시 올바른 통계를 출력한다.", async () => {
+    const logSpy = getLogSpy();
+    mockRandoms([[1, 2, 3, 4, 5, 7]]);
+    mockQuestions(["1000", "1,2,3,4,5,6", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.stringContaining("5개 일치, 보너스 볼 일치 (30,000,000원) - 1개")
+    );
+  });
+
+  test("3등 당첨 시 올바른 통계를 출력한다.", async () => {
+    const logSpy = getLogSpy();
+    mockRandoms([[1, 2, 3, 4, 5, 8]]);
+    mockQuestions(["1000", "1,2,3,4,5,6", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.stringContaining("5개 일치 (1,500,000원) - 1개")
+    );
+  });
+
+  test("수익률이 올바르게 계산된다.", async () => {
+    const logSpy = getLogSpy();
+    mockRandoms([[1, 2, 3, 4, 5, 6]]);
+    mockQuestions(["1000", "1,2,3,4,5,6", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.stringContaining("총 수익률은 200000000.0%입니다.")
+    );
+  });
 });
