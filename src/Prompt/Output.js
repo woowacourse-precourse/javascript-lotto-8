@@ -3,6 +3,7 @@ import MESSAGE from "../Constant/Message.js";
 
 class OutputPrompt {
     buyLottoNotify(count) {
+        Console.print("");
         Console.print(count + MESSAGE.PURCHASE_LOTTO);
     }
 
