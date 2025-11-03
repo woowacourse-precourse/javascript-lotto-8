@@ -47,6 +47,16 @@ describe("로또 테스트", () => {
     jest.restoreAllMocks();
   });
 
+  test("1000원 단위로만 구매 가능해야 한다.", async () => {
+    const logSpy = getLogSpy();
+    mockQuestions(["1500"]); // 1000원 단위 아님
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("[ERROR]"));
+  });
+  
   test("기능 테스트", async () => {
     // given
     const logSpy = getLogSpy();

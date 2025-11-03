@@ -14,6 +14,16 @@ class Lotto {
     if (new Set(numbers).size !== numbers.length) {
       throw new Error("[ERROR] 중복된 값이 있습니다.");
     }
+
+    const isOutOfRange = numbers.some(num => num < 1 || num > 45);
+    if (isOutOfRange) {
+      throw new Error("[ERROR] 1부터 45 사이의 숫자만 가능합니다.");
+    }
+
+    const isNotNumber = numbers.some(num => typeof num !== "number" || isNaN(num));
+    if (isNotNumber) {
+      throw new Error("[ERROR] 숫자가 아닌 값이 포함되어 있습니다.");
+    }
   }
 
   // TODO: 추가 기능 구현
