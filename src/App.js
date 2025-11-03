@@ -11,8 +11,6 @@ class App {
       this.#printResult(lottoGame);
     } catch (error) {
       Console.print(error.message);
-    } finally {
-      Console.close();
     }
   }
 
