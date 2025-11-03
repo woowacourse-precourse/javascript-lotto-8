@@ -29,6 +29,21 @@ class Lotto {
   getSortedNumbers() {
     return [...this.#numbers].sort((a, b) => a - b);
   }
+
+  calculateRank(winningNumbers, bonusNumber) {
+    const matchCount = this.#numbers.filter((num) =>
+      winningNumbers.includes(num)
+    ).length;
+
+    const hasBonus = this.#numbers.includes(bonusNumber);
+
+    if (matchCount === 6) return 1;
+    if (matchCount === 5 && hasBonus) return 2;
+    if (matchCount === 5) return 3;
+    if (matchCount === 4) return 4;
+    if (matchCount === 3) return 5;
+    return 0; // 꽝
+  }
 }
 
 export default Lotto;
