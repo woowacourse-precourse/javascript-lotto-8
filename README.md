@@ -283,6 +283,8 @@
   - determineRank : 몇 등인지
   - winningResult : 당첨 결과 갱신
   - getReturnRate : 수익률 계산
+- LottoController
+  - 지정 개수만큼 Lotto가 생성되는지
 
 ## 확인 해야할 체크리스트
 
