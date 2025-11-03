@@ -5,7 +5,9 @@ import WinningNumbers from "../src/model/WinningNumbers.js";
 
 describe("lottoController 테스트", () => {
 
-  test("makeLotto 함수 테스트.", () => {
+  ////////////// 기능 구현 테스트 //////////////
+
+  test("makeLotto() - 정상 기능 작동 테스트.", () => {
     // given
     const mockNumbers = [6,5,4,3,2,1]
     MissionUtils.Random.pickUniqueNumbersInRange = jest.fn(() => mockNumbers);
@@ -18,7 +20,7 @@ describe("lottoController 테스트", () => {
     expect(mockLotto.getNums()).toEqual([1,2,3,4,5,6]);
   });
 
-  test("makeLottoByInput() 테스트. 입력받은 문자 배열로, 로또를 제대로 만들고 있는지 확인.", () => {
+  test("makeLottoByInput() - 정상 기능 작동 테스트.", () => {
     const mockInput = ['1', '2', '3', '4', '5', '6'];
 
     const result = makeLottoByInput(mockInput);
@@ -27,31 +29,48 @@ describe("lottoController 테스트", () => {
     expect(result.getNums()).toEqual([1,2,3,4,5,6]);
   });
 
-  test("getRank() 테스트. 입력받은 로또의 정답 카운트 제대로 반환하는지 확인.", () => {
+  test("getRank() - 정상 기능 작동 테스트 (로또, 정답 번호 입력으로 등수 반환)", () => {
+    // given
     const mockLott = new Lotto([1,2,3,4,5,6]);
     const mockWinningNumbers = new WinningNumbers([1,2,3,4,5,20]);
-    mockWinningNumbers.setBonusNumber(10);
+    mockWinningNumbers.setBonusNumber(6);
 
+    // when (정답 숫자 : 1,2,3,4,5 + 6)
     const resultRank = getRank(mockLott, mockWinningNumbers);
     
-    expect(resultRank).toBe(3);
+    // then
+    expect(resultRank).toBe(2);
   });
 
-
-  // isSecond
-  test("isSecond() 테스트. 숫자 배열 중, bonusNum 이 존재하면 true, 없으면, false", () => {
+  test("isSecond() - 정상 기능 작동 테스트 (입력 배열에, bonusNum 이 존재하는 경우)", () => {
+    // given
     const mockNums = [1,2,3,4,5,6];
     const mockBonusNum = 5;
 
+    // when
     const result = isSecond(mockNums, mockBonusNum);
 
+    // then
     expect(result).toBe(true);
   });
-  
-  // TODO
-  test("lottoView 정상적으로 연결되어 출력하는지 확인", () => {
-    expect(() => {
 
-    });
+  test("isSecond() - 정상 기능 작동 테스트 (입력 배열에, bonusNum 이 없는 경우)", () => {
+    const mockNums = [1,2,3,4,5,6];
+    const mockBonusNum = 7;
+
+    const result = isSecond(mockNums, mockBonusNum);
+
+    expect(result).toBe(false);
   });
+
+  ////////////// 예외 처리 테스트 //////////////
+
+  test("makeLottoByInput() - NaN 이 포함된 배열이 들어오는 경우", () => {
+    const mockInput = ['1', '2', '3', 'j', '5', '6'];
+    
+    expect(() => {
+      makeLottoByInput(mockInput);
+    }).toThrow('[ERROR] 숫자와 쉼표(,)만으로 이루어진 문자열을 입력해주세요.');
+  });
+
 });

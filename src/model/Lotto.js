@@ -21,7 +21,7 @@ class Lotto {
     for (let i = 0; i < numbers.length; i++) {
       const num = numbers[i];
 
-      if (typeof num !== 'number')
+      if (typeof num !== 'number' || Number.isNaN(num))
         throw new Error('[ERROR] 숫자와 쉼표(,)만으로 이루어진 문자열을 입력해주세요.');
     }
 

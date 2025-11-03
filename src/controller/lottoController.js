@@ -1,6 +1,5 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import Lotto from "../model/Lotto.js";
-import WinningNumbers from "../model/WinningNumbers.js";
 
 export function makeLotto() {
   const Random = MissionUtils.Random;
@@ -13,13 +12,7 @@ export function makeLotto() {
   return lotto;
 }
 
-/**
- * 
- * @param {Array} nums 
- * @returns 
- */
 export function makeLottoByInput(nums) {
-  
   nums = nums.map(a => Number(a));
 
   const lottoNums = Array.from(nums).sort((a, b) => a - b);
@@ -28,11 +21,6 @@ export function makeLottoByInput(nums) {
   return lotto;
 }
 
-/**
- * 
- * @param {Lotto} lotto 
- * @param {WinningNumbers} winningNumbers 
- */
 export function getRank(lotto, winningNumbers) {
   const nums = lotto.getNums();
   const winningNums = winningNumbers.getNums();
@@ -45,19 +33,14 @@ export function getRank(lotto, winningNumbers) {
   });
 
   if (correctCnt < 3) return 0;
+  if (correctCnt === 3) return 5;
+  if (correctCnt === 4) return 4;
+  if (correctCnt === 6) return 1;
 
-  switch (correctCnt) {
-    case 3:
-      return 5;
-    case 4:
-      return 4;
-    case 5:
-      if (isSecond(nums, winningNumbers.getBonusNumber()))
-        return 2;
-      return 3;
-    default:
-      return 1;
-  }
+  if (isSecond(lotto.getNums(), winningNumbers.getBonusNumber()))
+    return 2;
+
+  return 3;
 }
 
 export function isSecond(nums, bonusNum) {
