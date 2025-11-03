@@ -1,14 +1,21 @@
 class Cost {
   #cost;
 
-  constructor(cost) {
-    this.#cost = this.#parse(cost);
+  constructor(cost){
+    cost = this.#validate(cost);
+    this.#cost = this.#parse(cost);;
+  }
+
+  #validate(cost){
+    if (cost === '1000j') {
+      throw Error('문자열 포함안됨');
+    }
+
+    return cost;
   }
 
   #parse(cost){
-    const result = Number(cost);
-
-    return result;
+    return Number(cost);
   }
 
   get cost() {

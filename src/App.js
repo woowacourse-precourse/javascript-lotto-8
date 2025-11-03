@@ -12,10 +12,6 @@ class App {
       const costInstance = new Cost(costMessage);
       const { cost } = costInstance;
 
-      if (cost === '1000j') {
-        throw Error('문자열 포함안됨');
-      }
-
       const {
         count, numbers, winningResults, returnOnInvestment,
       } = {
