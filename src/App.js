@@ -6,7 +6,7 @@ import readString from './utils/input.js';
 import { printIssuedLottos, printWinningDetails, printErrorMessage } from './utils/output.js';
 import {
   validatePurchaseAmountInput,
-  validateWinningNumbersInput,
+  validateWinningLottoNumbersInput,
   validateBonusNumberInput,
 } from './utils/validators.js';
 import { parseCommaSeparatedNumbers, parseNumber } from './utils/parsers.js';
@@ -31,15 +31,15 @@ class App {
     });
   }
 
-  async #readWinningNumbersArray() {
+  async #readWinningLottoNumbers() {
     return this.#retryOnError(async () => {
       const input = await readString(PROMPT_MESSAGES.WINNING_LOTTO_NUMBERS_INPUT);
-      validateWinningNumbersInput(input);
+      validateWinningLottoNumbersInput(input);
       return parseCommaSeparatedNumbers(input);
     });
   }
 
-  async #readBonusNumberValue() {
+  async #readBonusNumber() {
     return this.#retryOnError(async () => {
       const input = await readString(PROMPT_MESSAGES.BONUS_NUMBER_INPUT);
       validateBonusNumberInput(input);
@@ -58,14 +58,14 @@ class App {
 
   async #getWinningLotto() {
     return this.#retryOnError(async () => {
-      const numbers = await this.#readWinningNumbersArray();
+      const numbers = await this.#readWinningLottoNumbers();
       return new Lotto(numbers);
     });
   }
 
   async #getBonusNumber(winningNumbers) {
     return this.#retryOnError(async () => {
-      const value = await this.#readBonusNumberValue(winningNumbers);
+      const value = await this.#readBonusNumber(winningNumbers);
       return new BonusNumber(value, winningNumbers);
     });
   }

@@ -33,7 +33,7 @@ export function validatePurchaseAmount(purchaseAmount) {
   }
 }
 
-export function validateWinningNumbersInput(input) {
+export function validateWinningLottoNumbersInput(input) {
   validateNotEmpty(input, ERROR_MESSAGES.WINNING_LOTTO_NUMBERS_INPUT_EMPTY);
   const VALID_PATTERN = /^\d+(?:\s*,\s*\d+)*$/;
   if (!VALID_PATTERN.test(input.trim())) {
