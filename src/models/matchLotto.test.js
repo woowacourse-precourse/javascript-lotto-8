@@ -1,4 +1,5 @@
 import Lotto from '../Lotto.js';
+import BonusNumber from '../domains/BonusNumber.js';
 import WinningNumbers from '../domains/WinningNumbers.js';
 import matchLotto from './matchLotto.js';
 
@@ -38,7 +39,9 @@ describe('matchLotto', () => {
     '$description 시 일치 개수와 보너스 일치 여부를 올바르게 반환한다',
     ({ lottoNumbers, expectedCount, expectedBonusMatched }) => {
       const lotto = new Lotto(lottoNumbers);
-      const winningNumbers = new WinningNumbers([1, 2, 3, 4, 5, 6], 7);
+      const winningLotto = new Lotto([1, 2, 3, 4, 5, 6]);
+      const bonusNumber = new BonusNumber(7, [1, 2, 3, 4, 5, 6]);
+      const winningNumbers = new WinningNumbers(winningLotto, bonusNumber);
 
       const result = matchLotto(lotto, winningNumbers);
 

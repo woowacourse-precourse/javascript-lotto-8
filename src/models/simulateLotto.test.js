@@ -1,4 +1,5 @@
 import Lotto from '../Lotto.js';
+import BonusNumber from '../domains/BonusNumber.js';
 import WinningNumbers from '../domains/WinningNumbers.js';
 import simulateLotto from './simulateLotto.js';
 import LOTTO_CONFIG from '../constants/lottoConfig.js';
@@ -6,7 +7,9 @@ import RANK from '../constants/rank.js';
 
 describe('simulateLotto', () => {
   test('당첨 로또가 없으면 모든 카운트가 0이고 수익률이 0이다', () => {
-    const winningNumbers = new WinningNumbers([1, 2, 3, 4, 5, 6], 7);
+    const winningLotto = new Lotto([1, 2, 3, 4, 5, 6]);
+    const bonusNumber = new BonusNumber(7, [1, 2, 3, 4, 5, 6]);
+    const winningNumbers = new WinningNumbers(winningLotto, bonusNumber);
     const issuedLottos = [new Lotto([8, 9, 10, 11, 12, 13]), new Lotto([14, 15, 16, 17, 18, 19])];
     const purchaseAmount = 2000;
 
@@ -53,7 +56,9 @@ describe('simulateLotto', () => {
       prize: LOTTO_CONFIG.FIRST_PRIZE_AMOUNT,
     },
   ])('$rank 당첨 시 카운트와 수익률을 올바르게 계산한다', ({ lottoNumbers, rankKey, prize }) => {
-    const winningNumbers = new WinningNumbers([1, 2, 3, 4, 5, 6], 7);
+    const winningLotto = new Lotto([1, 2, 3, 4, 5, 6]);
+    const bonusNumber = new BonusNumber(7, [1, 2, 3, 4, 5, 6]);
+    const winningNumbers = new WinningNumbers(winningLotto, bonusNumber);
     const issuedLottos = [new Lotto(lottoNumbers)];
     const purchaseAmount = 1000;
 
@@ -65,7 +70,9 @@ describe('simulateLotto', () => {
   });
 
   test('여러 등수 당첨 시 카운트와 수익률을 올바르게 계산한다', () => {
-    const winningNumbers = new WinningNumbers([1, 2, 3, 4, 5, 6], 7);
+    const winningLotto = new Lotto([1, 2, 3, 4, 5, 6]);
+    const bonusNumber = new BonusNumber(7, [1, 2, 3, 4, 5, 6]);
+    const winningNumbers = new WinningNumbers(winningLotto, bonusNumber);
     const issuedLottos = [
       new Lotto([1, 2, 3, 8, 9, 10]),
       new Lotto([1, 2, 3, 4, 8, 9]),
