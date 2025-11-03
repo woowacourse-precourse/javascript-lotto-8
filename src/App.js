@@ -9,17 +9,17 @@ import { PRIZE } from './constants/lotto.js';
 
 class App {
   async run() {
-    const purchaseAmount = await this.#getPurchaseAmount();
+    const purchaseAmount = await App.getPurchaseAmount();
     const lottos = LottoGenerator.generate(purchaseAmount.getLottoCount());
     LottoView.printLottos(lottos, purchaseAmount.getLottoCount());
 
-    const winningNumbers = await this.#getWinningNumbers();
-    const bonusNumber = await this.#getBonusNumber(winningNumbers);
+    const winningNumbers = await App.getWinningNumbers();
+    const bonusNumber = await App.getBonusNumber(winningNumbers);
 
     const result = new LottoResult(
       lottos,
       winningNumbers.getNumbers(),
-      bonusNumber.value,
+      bonusNumber.value
     );
 
     const stats = result.getResult();
@@ -28,38 +28,38 @@ class App {
 
     const profitRate = ProfitCalculator.calculate(
       stats,
-      purchaseAmount.getAmount(),
+      purchaseAmount.getAmount()
     );
     LottoView.printProfit(profitRate);
   }
 
-  async #getPurchaseAmount() {
+  static async getPurchaseAmount() {
     try {
       const input = await LottoView.readPurchaseAmount();
       return new PurchaseAmount(input);
     } catch (error) {
       LottoView.printError(error);
-      return this.#getPurchaseAmount();
+      return App.getPurchaseAmount();
     }
   }
 
-  async #getWinningNumbers() {
+  static async getWinningNumbers() {
     try {
       const input = await LottoView.readWinningNumbers();
       return new WinningNumbers(input);
     } catch (error) {
       LottoView.printError(error);
-      return this.#getWinningNumbers();
+      return App.getWinningNumbers();
     }
   }
 
-  async #getBonusNumber(winningNumbers) {
+  static async getBonusNumber(winningNumbers) {
     try {
       const input = await LottoView.readBonusNumber();
       return new BonusNumber(Number(input), winningNumbers.getNumbers());
     } catch (error) {
       LottoView.printError(error);
-      return this.#getBonusNumber(winningNumbers);
+      return App.getBonusNumber(winningNumbers);
     }
   }
 }
