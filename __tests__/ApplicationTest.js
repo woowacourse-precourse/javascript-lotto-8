@@ -91,7 +91,16 @@ describe("로또 테스트", () => {
     });
   });
 
-  test("예외 테스트", async () => {
+  test("구입 금액이 숫자가 아니면 예외가 발생한다.", async () => {
     await runException("1000j");
   });
+
+  test("구입 금액이 1,000원 단위가 아니면 예외가 발생한다.", async () => {
+    await runException("1500");
+  });
+
+  test("구입 금액이 0 이하면 예외가 발생한다.", async () => {
+    await runException("0");
+  });
 });
+
