@@ -30,6 +30,7 @@ class App {
         drawnNumber: {
           winning: winningNumbersMessage, bonus: bonusNumberMessage,
         },
+        tickets: numbers,
       });
 
       OutputView.printWinningResults(winningResults);
