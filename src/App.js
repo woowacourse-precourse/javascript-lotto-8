@@ -1,9 +1,8 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import { RANK_MONEY } from "./constants.js";
 import InputView from "./InputView.js";
 import OutputView from "./OutputView.js";
 import LottoController from "./LottoController.js";
-import { winningResult } from "./Rank.js";
+import { winningResult, getReturnRate } from "./Rank.js";
 
 class App {
   async run() {
@@ -25,7 +24,7 @@ class App {
         bonusNumber
       );
 
-      const returnRate = (winningAmount / (lottoCount * 1000)) * 100;
+      const returnRate = getReturnRate(winningAmount, lottoCount);
       MissionUtils.Console.print("\n당첨 통계");
       MissionUtils.Console.print("---");
       MissionUtils.Console.print(`3개 일치 (5,000원) - ${counts["FIFTH"]}`);

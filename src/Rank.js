@@ -30,3 +30,7 @@ export const winningResult = (lottoArray, winningNumbers, bonusNumber) => {
   }
   return { counts, winningAmount };
 };
+
+export const getReturnRate = (winningAmount, lottoCount) => {
+  return (winningAmount / (lottoCount * 1000)) * 100;
+};
