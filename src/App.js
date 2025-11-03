@@ -6,6 +6,7 @@ class App {
 
   async run() {
     await this.#readPurchaseAmount();
+    await this.#readWinningNumbers();
   }
 
   async #readPurchaseAmount() {
@@ -55,6 +56,17 @@ class App {
       const numbers = lotto.getNumbers();
       Console.print(`[${numbers.join(", ")}]`);
     });
+  }
+
+  async #readWinningNumbers() {
+    try {
+      const input = await Console.readLineAsync("\n당첨 번호를 입력해 주세요.\n");
+      const numbers = this.#parseWinningNumbers(input);
+      await this.#readBonusNumber(numbers);
+    } catch (error) {
+      Console.print(error.message);
+      await this.#readWinningNumbers();
+    }
   }
 
   #parseWinningNumbers(input) {
