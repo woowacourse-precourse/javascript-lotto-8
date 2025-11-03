@@ -8,24 +8,25 @@ class LottoResult {
   }
 
   #calculateRanks(lottos, lottoDraw) {
-    const counts = {
-      1: 0,
-      2: 0,
-      3: 0,
-      4: 0,
-      5: 0,
-    };
+    const counts = this.#initializeRankCounts();
 
     lottos.forEach((lotto) => {
-      const { matchCount, hasBonus } = lottoDraw.match(lotto);
-      const rank = this.#determineRank(matchCount, hasBonus);
-
+      const rank = this.#getRank(lotto, lottoDraw);
       if (rank !== null) {
         counts[rank] += 1;
       }
     });
 
     return counts;
+  }
+
+  #initializeRankCounts() {
+    return { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  }
+
+  #getRank(lotto, lottoDraw) {
+    const { matchCount, hasBonus } = lottoDraw.match(lotto);
+    return this.#determineRank(matchCount, hasBonus);
   }
 
   #determineRank(matchCount, hasBonus) {
