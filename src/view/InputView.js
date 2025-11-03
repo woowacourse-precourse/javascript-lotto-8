@@ -11,6 +11,17 @@ const InputView = {
 
     return Number(purchaseAmount);
   },
+
+  async readWinningNumbers() {
+    const inputNumbers = await Console.readLineAsync(
+      "당첨 번호를 입력해 주세요.\n"
+    );
+
+    const numbers = inputNumbers.split(",");
+    const winningNumbers = numbers.map((num) => Number(num.trim()));
+
+    return winningNumbers;
+  },
 };
 
 export default InputView;

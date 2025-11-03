@@ -10,6 +10,8 @@ class App {
     const lottoBundle = new LottoBundle(lottoMachine.getLottos());
 
     OutputView.printLottoBundle(lottoBundle);
+
+    const winningNumbers = await InputView.readWinningNumbers();
   }
 }
 
