@@ -1,5 +1,5 @@
 import Exchanger from "./Exchanger/Exchanger.js";
-import Lotto from "./Lotto.js";
+import Lotto from "./Entity/Lotto/Lotto.js";
 import InputPrompt from "./Prompt/Input.js";
 import OutputPrompt from "./Prompt/Output.js";
 import Statistics from "./Statistics/Statistics.js";
