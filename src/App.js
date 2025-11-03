@@ -9,15 +9,15 @@ class App {
     const budget = await setupLottoBudget();
     const lotteries = purchaseLotto(budget);
     const winningNumbers = await setupWinningNum();
-    const bonusNumber = await setupBonusNum();
+    const bonusNumber = await setupBonusNum(winningNumbers);
     const rankCount = checkLotteriesResult(lotteries, winningNumbers, bonusNumber);
     calculateProfit(budget, rankCount);
   }
 }
 
 async function setupLottoBudget() { 
-  let input = await Console.readLineAsync("구입 금액을 입력해 주세요.");
-  if (!Number.isInteger(input)) { 
+  let input = await Console.readLineAsync("구입 금액을 입력해 주세요.\n");
+  if (Number.isNaN(input) || Number.isNaN(Number(input))) { 
     throw new Error("[ERROR] 구입 금액은 정수여야 합니다.");
   }
   input = Number(input);
@@ -28,12 +28,12 @@ async function setupLottoBudget() {
 }
 
 function createLotto() { 
-  return new Lotto(Random.pickUniqueNumberInRange(1, 45, 6).sort((a, b) => a - b));
+  return new Lotto(Random.pickUniqueNumbersInRange(1, 45, 6).sort((a, b) => a - b));
 }
 
 function purchaseLotto(budget) { 
   const quantity = budget / 1000;
-  Console.print(`${quantity}개를 구매했습니다.`);
+  Console.print(`${quantity}개를 구매했습니다.\n`);
   const lotteries = new Array(quantity);
   for (let i = 0; i < quantity; i++) { 
     lotteries[i] = createLotto();
@@ -43,7 +43,8 @@ function purchaseLotto(budget) {
 }
 
 async function setupWinningNum() { 
-  const winningNumbers = await Console.readLineAsync("당첨 번호를 입력해 주세요.").split(",");
+  let winningNumbers = await Console.readLineAsync("당첨 번호를 입력해 주세요.\n");
+  winningNumbers = winningNumbers.split(",");
   if (winningNumbers.length !== 6) { 
     throw new Error("[ERROR] 당첨 번호는 쉼표를 기준으로 구분되는 6개의 문자여야 합니다.");
   }
@@ -55,7 +56,7 @@ async function setupWinningNum() {
 }
 
 function validateWinningNum(number) { 
-  if (Number.isNaN(number)) { 
+  if (Number.isNaN(input) || Number.isNaN(Number(winningNumbers))) { 
     throw new Error("[ERROR] 당첨 번호는 정수여야 합니다.");
   }
   number = Number(number);
@@ -76,8 +77,8 @@ function checkDuplicationWinningNum(array) {
 }
 
 async function setupBonusNum(winningNumbers) { 
-  let bonusNumber = await Console.readLineAsync("보너스 번호를 입력해 주세요.");
-  if (Number.isNaN(bonusNumber)) { 
+  let bonusNumber = await Console.readLineAsync("보너스 번호를 입력해 주세요.\n");
+  if (Number.isNaN(input) || Number.isNaN(Number(winningNumbers))) { 
       throw new Error("[ERROR] 보너스 번호는 정수여야 합니다.");
   }
   bonusNumber = validateWinningNum(bonusNumber);
