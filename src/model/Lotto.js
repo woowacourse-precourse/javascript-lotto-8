@@ -18,7 +18,15 @@ class Lotto {
       );
     }
 
+    for (let i = 0; i < numbers.length; i++) {
+      const num = numbers[i];
+
+      if (typeof num !== 'number')
+        throw new Error('[ERROR] 숫자와 쉼표(,)만으로 이루어진 문자열을 입력해주세요.');
+    }
+
     numbers.forEach(num => {
+
       if (numSet.has(num))
         throw new Error('[ERROR] 로또에 중복된 번호가 존재합니다.');
       
