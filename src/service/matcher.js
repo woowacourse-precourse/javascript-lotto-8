@@ -1,4 +1,4 @@
-const PRIZES = [
+export const PRIZES = [
   { key: "result1", match: 6, needsBonus: false, label: "6개 일치 (2,000,000,000원)", amount: 2000000000 },
   { key: "result2", match: 5, needsBonus: true,  label: "5개 일치, 보너스 볼 일치 (30,000,000원)", amount: 30000000 },
   { key: "result3", match: 5, needsBonus: false, label: "5개 일치 (1,500,000원)", amount: 1500000 },

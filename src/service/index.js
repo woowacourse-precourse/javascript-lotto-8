@@ -9,6 +9,7 @@ export {
 } from "./generator.js";
 
 export {
+  PRIZES,
   compareNumbers,
   compareTickets,
 } from "./matcher.js";

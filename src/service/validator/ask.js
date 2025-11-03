@@ -14,7 +14,7 @@ export async function askValidAmount(setAmount, parseAmount) {
 export async function askValidWinning(setWinning, parseWinning) {
   while (true) {
     try {
-      Console.print(""); // 실행 예시와 동일한 빈 줄
+      Console.print("");
       const raw = await setWinning();
       return parseWinning(raw);
     } catch (e) {
