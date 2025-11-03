@@ -26,6 +26,9 @@ export const PRIZE_TABLE = {
 }
 
 export const MESSAGE = {
+    ASK_MONEY: "구입금액을 입력해 주세요.\n",
+    ASK_WINNIG: "당첨 번호를 입력해 주세요.\n",
+    ASK_BONUS: "보너스 번호를 입력해 주세요.\n",
     BOUGHT_PREFIX: "개를 구매했습니다.",
     STATS_TITLE: "당첨 통계",
     DIVDER: "---",
