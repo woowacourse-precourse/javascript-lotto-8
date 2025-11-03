@@ -35,7 +35,7 @@ const validatePurchaseAmount = (input) => {
     throw new Error(ERROR.NOT_A_NUMBER);
   }
 
-  if (amount % LOTTO.PRICE !== 0) {
+  if (amount <= 0 || amount % LOTTO.PRICE !== 0) {
     throw new Error(ERROR.INVALID_AMOUNT);
   }
 
