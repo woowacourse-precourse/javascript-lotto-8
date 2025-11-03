@@ -155,14 +155,14 @@
     - 입력 형식이 잘못된 경우 => '[ERROR] 공백 없이 올바른 숫자 형식을 쉼표(,)로 구분하여 입력해야 합니다.'
 
 ## Task
-- [ ] README.md 파일 작성
+- [X] README.md 파일 작성
   - [X] 과제 요구 사항 정리
   - [X] 분석 내용 정리
   - [X] 테스트 케이스 작성
   - [X] Path Tree 작성
   - [X] 배운점 노션 링크 작성
   - [X] 회고 작성
-  - [ ] 커밋 목록 작성
+  - [X] 커밋 목록 작성
 ---
 - [X] 테스트 파일 구현
   - [X] 수동 로또 발행 테스트 구현
@@ -355,3 +355,58 @@ javascript-lotto-8
   - chore (maintain) : 빌드, 패키지 관련 (업데이트 등) 혹은 그 외 자잘한 수정
 
 ## 커밋 목록 (위에서부터 최신순)
+
+| 커밋 해시 | 타입 | 메시지 |
+| :--- | :--- | :--- |
+|   최신   | docs | (readme): 커밋 목록 추가 |
+| 1463352 | docs | (readme): 회고 작성 |
+| 28362df | docs | (readme): 배운점 노션 링크 추가 |
+| bb39193 | docs | (readme): Path Tree 작성 |
+| 95a0e67 | fix | (validator): 당첨 번호 중복, 보너스 번호 미입력 로직 수정 |
+| 0aa6583 | docs | (readme): 테스트 케이스 작성 |
+| 5775d84 | refactor | 폴더 구조 변경 |
+| 5647104 | refactor | (constants): 매직 넘버와 에러 메시지 등 상수화 |
+| b442133 | refactor | (validator): 유효성 검증 기능 메서드 리팩토링 |
+| 14954d7 | refactor | (controller): controller 메서드 리팩토링 |
+| 5108bd1 | feat | (validator): 유효성 검증 기능 생성 |
+| 1542e21 | feat | (output): 에러 메시지 출력 메서드 생성 |
+| a6454d1 | fix | (lotto): Set에 적합하게 size 메서드 적용 |
+| 80b0ee2 | fix | (view): 출력 양식 요구 사항에 맞게 수정 |
+| 3b8fed5 | feat | (app): try-catch 구문과 에러 메시지 출력 적용 |
+| 0fc8428 | fix | (test): 보너스 번호가 메인 번호와 중복되지 않도록 테스트 수정 |
+| 562ee20 | docs | (readme): 요구 사항 분석 수정 |
+| 2fc7f43 | feat | (test): 유효성 검증 테스트 구현 |
+| 7ac9be1 | feat | (lotto): 로또 중복 번호 방지 기능 추가 |
+| 21fca07 | feat | (app): App.js에 controller 생성 |
+| c9157fa | feat | (controller): controller 기능 구현 |
+| 2adce53 | feat | (lotto): 발행 로또 오름차순 정렬 기능 추가 |
+| 857a273 | fix | (game): 로또 구매 비용 형변환 및 순위 메서드 로직 수정 |
+| 42eb028 | fix | (test): controller 테스트 파일 수정 |
+| da353fa | feat | (test): controller 테스트 구현 |
+| 5a1c4da | docs | (readme): controller Task 추가 |
+| 3db2081 | fix | (test): 모킹 데이터 생성 |
+| 0fb4df3 | feat | (game): 수익률 계산 기능 추가 |
+| ba3d9f1 | feat | (test): 수익률 계산 테스트 구현 |
+| 10bbad4 | refactor | (game): 로또 당첨 등수 기능 로직을 메서드로 분리 |
+| 53d2c8a | feat | (game): 당첨 확인 기능 생성 |
+| abd9271 | feat | (test): 게임 결과 테스트 구현 |
+| 24d350f | feat | (output): 출력 기능 생성 |
+| c0e18ea | fix | (test): result 객체 key 값 변경 |
+| 377c44d | feat | (test): 출력 테스트 구현 |
+| d773d77 | feat | (input): 사용자 입력 기능 생성 |
+| ccbfb5d | feat | (test): 사용자 입력 테스트 구현 |
+| 9892c27 | feat | (game): 금액에 맞는 로또 발행 기능 추가 |
+| 0d61e21 | fix | (test): 게임에 생성된 로또 정보 저장 방식 수정 |
+| b05c5fb | fix | (lotto): 잘못된 메서드 사용 수정 |
+| f75ca61 | fix | (test): 모킹 함수 인자 이중 배열로 수정 |
+| 5880bea | feat | (test): 로또 구매 비용에 따라 게임을 생성 |
+| d32c36d | feat | (lotto): 자동 로또 발행 기능 추가 |
+| e17a4e3 | refactor | (test): 테스트 기능에 따른 파일명 변경 |
+| 306e275 | feat | (test): 로또 자동 발행에 대한 테스트 추가 |
+| 807a28e | docs | (readme): 수동 로또 발행 기능 Task 완료 처리 |
+| 8fed0fb | fix | (test): 객체의 값 비교를 위해 toEqual로 변경 |
+| 5d8e5cd | feat | (lotto): Lotto 클래스에 getNumbers 메서드 추가 |
+| 83d0b59 | feat | (test): 수동 로또 발행 테스트 생성 |
+| 153d577 | docs | (readme): 요구 사항 분석 및 기능 목록 README 작성 |
+| 9031554 | build | update dependencies and node engine version |
+| 94601f6 | feat | setup project |
