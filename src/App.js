@@ -12,10 +12,11 @@ class App {
     const lottoPaper = buyPrice / 1000;
     Console.print(`${lottoPaper}개를 구매했습니다.`);
 
-    const lotto = new Lotto();
+    const lottos = [];
     for (let i = 0; i < lottoPaper; i++) {
-      const generateLottoNumArr = lotto.generateLottoNumArr();
-      Console.print(`[${generateLottoNumArr}]`);
+      const lotto = new Lotto();
+      lottos.push(lotto); // 이 부분이 없으면 최종적으로 마지막 번호 배열만 저장됨 (로또 번호 비교 불가)
+      Console.print(`[${lotto.getNumbers()}]`); // getter가 없으면 generateLottoNumArr를 두 번 호출하게 되어서 출력된 이후 랜덤 숫자가 바뀜
     }
 
     // 사용자 입력 2 - 당첨 번호, 보너스 번호
@@ -47,8 +48,12 @@ class App {
     // 조건 처리 2
     Console.print("당첨 통계");
     Console.print("---");
-    const compareLottoNum = lotto.compareLottoNum(winningNumArr, bonusNum);
-    Console.print(compareLottoNum);
+    for (const lotto of lottos) {
+      const compareLottoNum = lotto.compareLottoNum(winningNumArr, bonusNum);
+      Console.print(compareLottoNum);
+    }
+
+    // 출력 2
   }
 }
 

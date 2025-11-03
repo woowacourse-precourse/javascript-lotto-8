@@ -13,6 +13,10 @@ class Lotto {
     return lottoNumArr;
   }
 
+  getNumbers() {
+    return this.#numbers;
+  }
+
   #validate(numbers) {
     if (numbers.length !== 6) {
       throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
@@ -26,11 +30,11 @@ class Lotto {
     ).length;
     const matchBonusNum = this.#numbers.includes(Number(bonusNum)); // T/F
 
-    if (matchWinNumCount === 3) return "5등";
-    if (matchWinNumCount === 4) return "4등";
-    if (matchWinNumCount === 5) return "3등";
-    if (matchWinNumCount === 5 && matchBonusNum) return "2등";
     if (matchWinNumCount === 6) return "1등";
+    if (matchWinNumCount === 5 && matchBonusNum) return "2등";
+    if (matchWinNumCount === 5) return "3등";
+    if (matchWinNumCount === 4) return "4등";
+    if (matchWinNumCount === 3) return "5등";
     return "꽝";
   }
 }
