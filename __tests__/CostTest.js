@@ -21,6 +21,16 @@ describe('Cost 클래스 테스트', () => {
     expect(cost).toBe(3000);
   });
 
+  test('입력 받은 구입 금액으로부터 추첨 횟수 처리', () => {
+    const costMessage = '3000';
+    mockCost(costMessage);
+
+    const costInstance = new Cost(costMessage);
+    const { count } = costInstance;
+
+    expect(count).toBe(3);
+  });
+
   test("예외 테스트: 문자열 포함", () => {
     const costMessage = '1000j';
 
