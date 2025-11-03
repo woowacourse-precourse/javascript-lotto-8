@@ -88,8 +88,14 @@ export default class Validator {
       throw new Error("[ERROR] 보너스 번호는 1개만 입력되어야 합니다.");
   }
 
+  static validateBonusIsNumber(bonusRaw) {
+    if (isNaN(bonusRaw))
+      throw new Error("[ERROR] 보너스 번호는 숫자여야 합니다.");
+  }
+
   static validBonusNumberInput(bonusRaw, winningNumbers) {
     this.validateBonusNotEmpty(bonusRaw);
     this.validateBonusSingleValue(bonusRaw);
+    this.validateBonusIsNumber(bonusRaw);
   }
 }

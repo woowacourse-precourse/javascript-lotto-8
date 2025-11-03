@@ -228,6 +228,7 @@
   - bonusNumbersInput(보너스 번호 부분)
     - 입력된 보너스 번호에 비어있는지 여부 판별 : `Validator.validateBonusNotEmpty()`
     - ,로 여러개 입력하려고 하는지 여부 판별 : `Validator.validateBonusSingleValue()`
+    - 보너스 번호 정수 여부 판별 : `Validator.validateBonusIsNumber()`
 
 - LottoController class
 
