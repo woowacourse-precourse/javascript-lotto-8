@@ -158,7 +158,7 @@
 - [ ] README.md 파일 작성
   - [X] 과제 요구 사항 정리
   - [X] 분석 내용 정리
-  - [ ] 테스트 케이스 작성
+  - [X] 테스트 케이스 작성
   - [ ] Path Tree 작성
   - [ ] 배운점 노션 링크 작성
   - [ ] 회고 작성
@@ -238,6 +238,64 @@
     6개 일치 (2,000,000,000원) - 0개
     총 수익률은 62.5%입니다.
 ```
+
+---
+
+### Case 2 (실패 - 구입 금액)
+<img width="736" height="75" alt="image" src="https://github.com/user-attachments/assets/5738e63d-d157-41e3-b40c-b909debcfc7a" />
+
+### Case 3 (실패 - 구입 금액)
+<img width="635" height="72" alt="image" src="https://github.com/user-attachments/assets/4e69a24d-2cae-496f-aecb-9da8f39a4720" />
+
+<img width="732" height="75" alt="image" src="https://github.com/user-attachments/assets/56d30363-a595-44a0-832d-837121908bf1" />
+
+### Case 4 (실패 - 구입 금액)
+<img width="724" height="70" alt="image" src="https://github.com/user-attachments/assets/2e532042-c94f-4b38-b949-d58053d294c8" />
+
+### Case 5 (실패 - 구입 금액)
+<img width="731" height="68" alt="image" src="https://github.com/user-attachments/assets/cf849ea9-f080-4b09-981b-5f0e796e2619" />
+
+---
+
+### Case 6 (실패 - 당첨 번호)
+<img width="780" height="331" alt="image" src="https://github.com/user-attachments/assets/c4661d91-74cd-488d-941d-2806ad8536ca" />
+
+### Case 7 (실패 - 당첨 번호)
+<img width="780" height="333" alt="image" src="https://github.com/user-attachments/assets/78231bf5-cb0f-4f2b-9145-9a99b60e8baa" />
+
+### Case 8 (실패 - 당첨 번호)
+<img width="752" height="333" alt="image" src="https://github.com/user-attachments/assets/36576656-0431-4e70-960e-3721e96912a6" />
+
+### Case 9 (실패 - 당첨 번호)
+<img width="723" height="328" alt="image" src="https://github.com/user-attachments/assets/92147a41-f9d4-4ca9-a598-5b46a2f9c7e8" />
+
+### Case 10 (실패 - 당첨 번호)
+<img width="803" height="329" alt="image" src="https://github.com/user-attachments/assets/d27496b2-4805-48bf-a8a3-28f34de77b86" />
+
+### Case 11 (실패 - 당첨 번호)
+<img width="770" height="334" alt="image" src="https://github.com/user-attachments/assets/2140986e-0a01-4797-b88c-93dbb441bdaa" />
+
+### Case 12 (실패 - 당첨 번호)
+<img width="770" height="334" alt="image" src="https://github.com/user-attachments/assets/d5c75af6-f583-4545-a6a5-d544ac6f47e3" />
+
+---
+
+### Case 13 (실패 - 보너스 번호)
+<img width="724" height="386" alt="image" src="https://github.com/user-attachments/assets/70a7abc9-e7a3-4b48-ab6e-fff764d554df" />
+
+### Case 14 (실패 - 보너스 번호)
+<img width="766" height="391" alt="image" src="https://github.com/user-attachments/assets/7201c701-d863-4c28-b7d9-d8862e9a2ccf" />
+
+### Case 15 (실패 - 보너스 번호)
+<img width="751" height="391" alt="image" src="https://github.com/user-attachments/assets/9ccc59a7-98b9-4469-ac96-d11a69131877" />
+
+### Case 16 (실패 - 보너스 번호)
+<img width="794" height="394" alt="image" src="https://github.com/user-attachments/assets/654f421f-eed5-450b-b8b1-3c0f84410b45" />
+
+### Case 17 (실패 - 보너스 번호)
+<img width="740" height="393" alt="image" src="https://github.com/user-attachments/assets/4ae475ad-4ba8-4eb9-8fe6-2fedc24a9c64" />
+
+---
 
 ## Path Tree
 
