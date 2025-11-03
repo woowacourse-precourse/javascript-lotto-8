@@ -1,4 +1,5 @@
 import LottoBundle from "./model/LottoBundle.js";
+import LottoJudge from "./service/LottoJudge.js";
 import LottoMachine from "./service/LottoMachine.js";
 import InputView from "./view/InputView.js";
 import OutputView from "./view/OutputView.js";
@@ -14,6 +15,8 @@ class App {
     const winningNumbers = await InputView.readWinningNumbers();
     OutputView.printLineBreak();
     const bonusNumber = await InputView.readBonusNumber();
+
+    const lottoJudge = new LottoJudge(winningNumbers, bonusNumber);
   }
 }
 
