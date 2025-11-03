@@ -42,7 +42,7 @@ class LottoResult {
     let total = 0;
 
     for (let i = 1; i <= 5; i++) {
-      total += PRIZE[i] * this.rank[i];
+      total += PRIZE[i] * this.#rank[i];
     }
 
     return total;
@@ -55,7 +55,7 @@ class LottoResult {
   }
 
   getRank() {
-    return this.rank;
+    return this.#rank;
   }
 }
 

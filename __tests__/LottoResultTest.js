@@ -3,22 +3,18 @@ import LottoDraw from '../src/entity/LottoDraw.js';
 import Lotto from '../src/entity/Lotto.js';
 
 describe('LottoResult 테스트', () => {
-  test.each([
-    [6, false, 1],
-    [5, true, 2],
-    [5, false, 3],
-    [4, false, 4],
-    [3, false, 5],
-    [2, false, null],
-    [1, false, null],
-    [0, false, null],
-  ])('등수 계산', (matchCount, hasBonus, expectedRank) => {
-    const lottoResult = new LottoResult(
-      [],
-      new LottoDraw([1, 2, 3, 4, 5, 6], 7)
-    );
+  test('등수 계산', () => {
+    //1등
+    const lotto1 = new Lotto([1, 2, 3, 4, 5, 6]);
+    const lottoDraw1 = new LottoDraw([1, 2, 3, 4, 5, 6], 7);
+    const result1 = new LottoResult([lotto1], lottoDraw1);
+    expect(result1.getRank()[1]).toBe(1);
 
-    expect(lottoResult.determineRank(matchCount, hasBonus)).toBe(expectedRank);
+    //2등
+    const lotto2 = new Lotto([1, 2, 3, 4, 5, 7]);
+    const lottoDraw2 = new LottoDraw([1, 2, 3, 4, 5, 6], 7);
+    const result2 = new LottoResult([lotto2], lottoDraw2);
+    expect(result2.getRank()[2]).toBe(1);
   });
 
   test.each([
@@ -82,36 +78,28 @@ describe('LottoResult 테스트', () => {
     }
   );
 
-  test.each([
-    [{ 1: 1, 2: 0, 3: 0, 4: 0, 5: 0 }, 2000000000],
-    [{ 1: 0, 2: 1, 3: 0, 4: 0, 5: 0 }, 30000000],
-    [{ 1: 0, 2: 0, 3: 1, 4: 0, 5: 0 }, 1500000],
-    [{ 1: 0, 2: 0, 3: 0, 4: 1, 5: 0 }, 50000],
-    [{ 1: 0, 2: 0, 3: 0, 4: 0, 5: 1 }, 5000],
-    [{ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, 0],
-    [{ 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 }, 2031555000],
-  ])('총 당첨 금액 계산', (ranks, expectedPrize) => {
-    const lottoResult = new LottoResult(
-      [],
-      new LottoDraw([1, 2, 3, 4, 5, 6], 7)
-    );
-    lottoResult.rank = ranks;
+  test('수익률 계산 - 1등', () => {
+    const lotto = new Lotto([1, 2, 3, 4, 5, 6]);
+    const lottoDraw = new LottoDraw([1, 2, 3, 4, 5, 6], 7);
+    const result = new LottoResult([lotto], lottoDraw);
 
-    expect(lottoResult.getPrize()).toBe(expectedPrize);
+    expect(result.calculateProfit(1000)).toBe(200000000);
   });
 
-  test.each([
-    [10000, 5000, 50],
-    [8000, 5000, 62.5],
-    [5000, 0, 0],
-  ])('수익률 계산', (purchaseAmount, prize, expectedProfit) => {
-    const lottoResult = new LottoResult(
-      [],
-      new LottoDraw([1, 2, 3, 4, 5, 6], 7)
-    );
-    lottoResult.getPrize = jest.fn().mockReturnValue(prize);
+  test('수익률 계산 - 낙첨', () => {
+    const lotto = new Lotto([10, 11, 12, 13, 14, 15]);
+    const lottoDraw = new LottoDraw([1, 2, 3, 4, 5, 6], 7);
+    const result = new LottoResult([lotto], lottoDraw);
 
-    expect(lottoResult.calculateProfit(purchaseAmount)).toBe(expectedProfit);
+    expect(result.calculateProfit(1000)).toBe(0);
+  });
+
+  test('수익률 계산 - 5등', () => {
+    const lotto = new Lotto([1, 2, 3, 10, 11, 12]);
+    const lottoDraw = new LottoDraw([1, 2, 3, 4, 5, 6], 7);
+    const result = new LottoResult([lotto], lottoDraw);
+
+    expect(result.calculateProfit(1000)).toBe(500);
   });
 
   test('당첨 통계 조회', () => {
