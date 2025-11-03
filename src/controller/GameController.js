@@ -14,12 +14,10 @@ class GameController {
 
   #input;
   #output;
-  #issuer;
 
   constructor() {
     this.#input = new Input();
     this.#output = new Output();
-    this.#issuer = new LottoIssuer();
   }
 
   async run() {
@@ -44,7 +42,7 @@ class GameController {
   }
 
   issueLottos(amount) {
-    const lottos = this.#issuer.issue(amount);
+    const lottos = LottoIssuer.issue(amount);
     this.#output.printCount(lottos.length);
     this.#output.printLottos(lottos);
 

@@ -3,16 +3,16 @@ import Lotto from './Lotto.js';
 import { LOTTO } from '../constants/LottoConstants.js';
 
 class LottoIssuer {
-  issue(amount) {
+  static issue(amount) {
     const count = this.#calculateCount(amount);
     return this.#issueByCount(count);
   }
 
-  #calculateCount(amount) {
+  static #calculateCount(amount) {
     return Math.floor(amount / LOTTO.PRICE);
   }
 
-  #issueByCount(count) {
+  static #issueByCount(count) {
     const lottos = [];
 
     for (let i = 0; i < count; i++) {
