@@ -59,21 +59,8 @@ class Draw {
     5: 5000, 4: 50000, 3: 1500000, 2: 30000000, 1: 2000000000,
   };
 
-  constructor({
-    drawnNumber: { winning, bonus },
-    tickets,
-  }){
-    this.#valdateWinningNumbers(winning);
-    this.#valdateBonusNumber(bonus);
-
-    this.drawnNumber = {
-      winning: this.#parseWinnigNumber(winning),
-      bonus: this.#parseBonusNumber(bonus),
-    }
-
+  constructor({ tickets }){
     this.tickets = tickets;
-
-    this.#draw();
   }
 
   #isNumber(value){
@@ -101,6 +88,11 @@ class Draw {
       .map(number => Number(number));
   }
 
+  setWinning(winning) {
+    this.#valdateWinningNumbers(winning);
+    this.drawnNumber.winning = this.#parseWinnigNumber(winning)
+  }
+
   #valdateBonusNumber(bonusNumber) {
     if(!this.#isNumber(bonusNumber)){
       throw Error('보너스 번호는 숫자여야 합니다.');
@@ -109,6 +101,11 @@ class Draw {
 
   #parseBonusNumber(bonusNumber) {
     return Number(bonusNumber)
+  }
+
+  setBonus(bonus) {
+    this.#valdateBonusNumber(bonus);
+    this.drawnNumber.bonus = this.#parseBonusNumber(bonus)
   }
 
   calculateWinningResults () {
@@ -137,7 +134,7 @@ class Draw {
     this.returnOnInvestment = prize / cost * 100;
   }
 
-  #draw() {
+  draw() {
     this.calculateWinningResults();
     this.calculateReturnOnInvestment();
   }
