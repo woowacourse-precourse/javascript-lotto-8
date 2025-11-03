@@ -231,6 +231,7 @@
     - 보너스 번호 숫자 여부 판별 : `Validator.validateBonusIsNumber()`
     - 보너스 번호 정수 여부 판별 : `Validator.validateBonusIsInteger()`
     - 보너스 번호 범위 판별 : `Validator.validateBonusRange()`
+    - 보너스 번호 당첨번호 중복 여부 판별 : `Validator.validateBonusNotDuplicate()`
 
 - LottoController class
 
