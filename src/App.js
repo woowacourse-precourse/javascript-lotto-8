@@ -2,9 +2,16 @@ import { Console, Random } from "@woowacourse/mission-utils";
 
 class App {
   #lottos;
-
+  #purchaseAmount;
+  
   async run() {
 
+  }
+
+  #validateAndIssueLottos(input) {
+    const amount = this.#parsePurchaseAmount(input);
+    this.#purchaseAmount = amount;
+    this.#issueLottos(amount);
   }
 
   #parsePurchaseAmount(input) {
