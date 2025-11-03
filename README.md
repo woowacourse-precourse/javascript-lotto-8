@@ -159,7 +159,7 @@
   - [X] 과제 요구 사항 정리
   - [X] 분석 내용 정리
   - [X] 테스트 케이스 작성
-  - [ ] Path Tree 작성
+  - [X] Path Tree 작성
   - [ ] 배운점 노션 링크 작성
   - [ ] 회고 작성
   - [ ] 커밋 목록 작성
@@ -298,6 +298,40 @@
 ---
 
 ## Path Tree
+
+```
+javascript-lotto-8
+├─ node_modules
+├─ .npmrc
+├─ package-lock.json
+├─ package.json
+├─ README.md
+├─ src
+│  ├─ App.js
+│  ├─ constants
+│  │  └─ Constants.js
+│  ├─ controller
+│  │  └─ GameController.js
+│  ├─ index.js
+│  ├─ model
+│  │  ├─ Game.js
+│  │  └─ Lotto.js
+│  ├─ utils
+│  │  └─ Validator.js
+│  └─ view
+│     ├─ InputView.js
+│     └─ OutputView.js
+└─ __tests__
+   ├─ ApplicationTest.js
+   ├─ Game.test.js
+   ├─ GameController.test.js
+   ├─ InputView.test.js
+   ├─ LottoIssuance.test.js
+   ├─ LottoTest.js
+   ├─ OutputView.test.js
+   └─ Validator.test.js
+
+```
 
 ## 시행착오 및 배운점
 
