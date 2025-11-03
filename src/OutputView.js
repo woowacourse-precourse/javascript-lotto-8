@@ -27,6 +27,10 @@ class OutputView {
         })
         Console.print(`총 수익률은 ${percent}%입니다.`)
     }
+
+    static printError(message) {
+        Console.print(message);
+    }
 }
 
 export default OutputView;
