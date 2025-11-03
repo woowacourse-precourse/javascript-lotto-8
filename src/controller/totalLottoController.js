@@ -3,6 +3,7 @@ import TotalLotto from "../model/TotalLotto.js";
 import { getRank, makeLotto } from "./lottoController.js";
 import { printLottos } from "../view/totalLottoView.js";
 import WinningNumbers from "../model/WinningNumbers.js";
+import { PRICE } from "../constant/constantValue.js";
 
 const Console = MissionUtils.Console;
 
@@ -55,11 +56,9 @@ export function getTotalWin(gameResult) {
 export function getGainRate(totalWin, totalLotto) {
   let totalGain = 0;
 
-  totalGain += 5000 * totalWin[0];
-  totalGain += 50000 * totalWin[1];
-  totalGain += 1500000 * totalWin[2];
-  totalGain += 30000000 * totalWin[3];
-  totalGain += 2000000000 * totalWin[4];
+  for (let i = 0; i<5; i++) {
+    totalGain += PRICE[i] * totalWin[i];
+  }
 
   const originRate = totalGain/(totalLotto.getTotalNumber()*10);
 

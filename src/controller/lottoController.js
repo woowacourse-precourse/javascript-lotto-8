@@ -1,5 +1,6 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import Lotto from "../model/Lotto.js";
+import { RANK } from "../constant/constantValue.js";
 
 export function makeLotto() {
   const Random = MissionUtils.Random;
@@ -32,10 +33,10 @@ export function getRank(lotto, winningNumbers) {
       correctCnt++;
   });
 
-  if (correctCnt < 3) return 0;
-  if (correctCnt === 3) return 5;
-  if (correctCnt === 4) return 4;
-  if (correctCnt === 6) return 1;
+  if (correctCnt < 3) return RANK.NONE;
+  if (correctCnt === 3) return RANK.FIFTH;
+  if (correctCnt === 4) return RANK.FOURTH;
+  if (correctCnt === 6) return RANK.FIRST;
 
   if (isSecond(lotto.getNums(), winningNumbers.getBonusNumber()))
     return 2;
