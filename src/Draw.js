@@ -1,13 +1,19 @@
 class Draw {
-  winningNumbers;
-  bonusNumber;
+  drawnNumber = {
+    winningNumbers: [],
+    bonusNumber: null,
+  };
 
-  constructor(winningNumbers, bonusNumber){
-    this.#valdateWinningNumbers(winningNumbers);
-    this.winningNumbers = this.#parseWinnigNumber(winningNumbers);
+  constructor({
+    drawnNumber: { winning, bonus }
+  }){
+    this.#valdateWinningNumbers(winning);
+    this.#valdateBonusNumber(bonus);
 
-    this.#valdateBonusNumber(bonusNumber);
-    this.bonusNumber = this.#parseBonusNumber(bonusNumber);
+    this.drawnNumber = {
+      winning: this.#parseWinnigNumber(winning),
+      bonus: this.#parseBonusNumber(bonus),
+    }
 
     this.#draw();
   }

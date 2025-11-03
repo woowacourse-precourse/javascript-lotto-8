@@ -26,7 +26,11 @@ class App {
 
       const {
         winningResults, returnOnInvestment,
-      } = new Draw(winningNumbersMessage, bonusNumberMessage);
+      } = new Draw({
+        drawnNumber: {
+          winning: winningNumbersMessage, bonus: bonusNumberMessage,
+        },
+      });
 
       OutputView.printWinningResults(winningResults);
       OutputView.printReturnOnInvestment(returnOnInvestment);
