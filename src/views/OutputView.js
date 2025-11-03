@@ -6,13 +6,15 @@ class OutputView {
     MissionUtils.Console.print(message);
   }
 
-  static printPurchaseCount(count) {
-    this.print(MESSAGE.PURCHASE_RESULT(count));
+  static printPurchaseCount(purchaseAmount) {
+    const purchaseCount = Math.floor(purchaseAmount / RULE.LOTTO_PRICE);
+    this.print(MESSAGE.PURCHASE_RESULT(purchaseCount));
   }
 
   static printLottos(lottos) {
     lottos.forEach((lotto) => {
-      this.print(MESSAGE.LOTTO(lotto));
+      const numbers = lotto.getNumbers();
+      this.print(MESSAGE.LOTTO(numbers));
     });
   }
 

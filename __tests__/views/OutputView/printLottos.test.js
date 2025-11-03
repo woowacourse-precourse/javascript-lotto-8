@@ -1,3 +1,4 @@
+import Lotto from '../../../src/Lotto';
 import OutputView from '../../../src/views/OutputView';
 
 describe('OutputView 클래스 printLottos', () => {
@@ -15,9 +16,9 @@ describe('OutputView 클래스 printLottos', () => {
   test('로또 번호를 발행 횟수 만큼 출력한다.', () => {
     // given
     const lottos = [
-      [1, 2, 3, 4, 5, 6],
-      [7, 8, 9, 10, 11, 12],
-      [13, 14, 15, 16, 17, 18],
+      new Lotto([1, 2, 3, 4, 5, 6]),
+      new Lotto([7, 8, 9, 10, 11, 12]),
+      new Lotto([13, 14, 15, 16, 17, 18]),
     ];
 
     // when
