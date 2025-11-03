@@ -12,8 +12,8 @@ class App {
     const lottoPaper = buyPrice / 1000;
     Console.print(`${lottoPaper}개를 구매했습니다.`);
 
+    const lotto = new Lotto();
     for (let i = 0; i < lottoPaper; i++) {
-      const lotto = new Lotto();
       const generateLottoNumArr = lotto.generateLottoNumArr();
       Console.print(`[${generateLottoNumArr}]`);
     }
@@ -29,8 +29,8 @@ class App {
       if (num < 1 || num > 45)
         throw new Error("[ERROR]당첨 번호는 1~45 사이의 숫자여야 합니다.");
       if (isNaN(num)) throw new Error("[ERROR]당첨 번호는 숫자여야 합니다.");
-      if (num === num)
-        throw new Error("[ERROR]당첨 번호는 서로 다른 숫자여야 합니다.");
+      // if (num === num)
+      //   throw new Error("[ERROR]당첨 번호는 서로 다른 숫자여야 합니다.");
     });
 
     const bonusNum = await Console.readLineAsync(
@@ -42,6 +42,12 @@ class App {
       throw new Error("[ERROR]보너스 번호는 1개여야 합니다.");
     if (isNaN(Number(bonusNum)))
       throw new Error("[ERROR]보너스 번호는 숫자여야 합니다.");
+
+    // 조건 처리 2
+    Console.print("당첨 통계");
+    Console.print("---");
+    const compareLottoNum = lotto.compareLottoNum(winningNumArr, bonusNum);
+    Console.print(compareLottoNum);
   }
 }
 

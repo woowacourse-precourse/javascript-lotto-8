@@ -18,6 +18,21 @@ class Lotto {
       throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
     }
   }
+
+  // 조건 처리 2 - 당첨 번호 비교 (한 장과만 비교)
+  compareLottoNum(winningNumArr, bonusNum) {
+    const matchWinNumCount = this.#numbers.filter((num) =>
+      winningNumArr.includes(num)
+    ).length;
+    const matchBonusNum = this.#numbers.includes(Number(bonusNum)); // T/F
+
+    if (matchWinNumCount === 3) return "5등";
+    if (matchWinNumCount === 4) return "4등";
+    if (matchWinNumCount === 5) return "3등";
+    if (matchWinNumCount === 5 && matchBonusNum) return "2등";
+    if (matchWinNumCount === 6) return "1등";
+    return "꽝";
+  }
 }
 
 export default Lotto;
