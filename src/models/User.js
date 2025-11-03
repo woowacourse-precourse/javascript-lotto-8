@@ -1,4 +1,3 @@
-//사용자가 보유한 로또 티켓들만 소유하고 있는 도메인 객체.
 export class User {
   #tickets;
   #purchaseAmount;
