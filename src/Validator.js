@@ -37,7 +37,7 @@ export default class Validator {
     this.validateThousandUnit(purchaseInput);
     this.validateMinimum(purchaseInput);
 
-    return purchaseInput;
+    return Number(purchaseInput);
   }
 
   static validateWinningNumberNotEmpty(winningNumbersInput) {
