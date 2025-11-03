@@ -3,6 +3,13 @@ import InputValidator from "./InputValidator.js";
 import Lotto from "./Lotto.js";
 import WinningNum from "./WinningNum.js";
 import LottoResult from "./LottoResult.js";
+import {
+  LOTTO_PRICE,
+  MIN_LOTTO_NUMBER,
+  MAX_LOTTO_NUMBER,
+  LOTTO_NUMBER_COUNT,
+  WINNING_MESSAGE,
+} from "./constants.js";
 
 class App {
   async run() {
@@ -20,7 +27,11 @@ class App {
     let lottos = [];
     Console.print(`\n${cnt}개를 구매했습니다.`);
     for (let i = 0; i < cnt; i++) {
-      let numbers = Random.pickUniqueNumbersInRange(1, 45, 6);
+      let numbers = Random.pickUniqueNumbersInRange(
+        MIN_LOTTO_NUMBER,
+        MAX_LOTTO_NUMBER,
+        LOTTO_NUMBER_COUNT
+      );
       numbers.sort((a, b) => a - b);
       let lotto = new Lotto(numbers);
       lottos.push(lotto);
@@ -58,29 +69,12 @@ class App {
     const result = new LottoResult(lottos, winningNum);
     const winningCnt = result.getWinningCnt();
     const totalPrice = result.getTotalPrice();
-    const winningPriceS = [
-      "5,000",
-      "50,000",
-      "1,500,000",
-      "30,000,000",
-      "2,000,000,000",
-    ];
 
-    for (let i = 0; i < 5; i++) {
-      if (i === 0)
-        Console.print(`3개 일치 (${winningPriceS[i]}원) - ${winningCnt[i]}개`);
-      if (i === 1)
-        Console.print(`4개 일치 (${winningPriceS[i]}원) - ${winningCnt[i]}개`);
-      if (i === 2)
-        Console.print(`5개 일치 (${winningPriceS[i]}원) - ${winningCnt[i]}개`);
-      if (i === 3)
-        Console.print(
-          `5개 일치, 보너스 볼 일치 (${winningPriceS[i]}원) - ${winningCnt[i]}개`
-        );
-      if (i === 4)
-        Console.print(`6개 일치 (${winningPriceS[i]}원) - ${winningCnt[i]}개`);
-    }
-    const rate = (totalPrice / (cnt * 1000)) * 100;
+    winningCnt.forEach((count, index) => {
+      Console.print(`${WINNING_MESSAGE[index]}${count}개`);
+    });
+
+    const rate = (totalPrice / (cnt * LOTTO_PRICE)) * 100;
     Console.print(`총 수익률은 ${rate.toFixed(1)}%입니다.`);
   }
 }

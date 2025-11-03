@@ -1,3 +1,5 @@
+import { RANK, PRIZE_MONEY } from "./constants.js";
+
 class LottoResult {
   #lottos;
   #winningNum;
@@ -13,12 +15,11 @@ class LottoResult {
   }
 
   #calculate() {
-    const winningPrice = [5000, 50000, 1500000, 30000000, 2000000000];
     this.#lottos.forEach((lotto) => {
       const rank = this.#countWinning(lotto);
       if (rank !== -1) {
         this.#winningCnt[rank]++;
-        this.#totalPrice += winningPrice[rank];
+        this.#totalPrice += PRIZE_MONEY[rank];
       }
     });
   }
@@ -32,11 +33,11 @@ class LottoResult {
     ).length;
     const hasBonus = lottoNumber.includes(bonusNumber);
 
-    if (winningCount == 3) return 0;
-    if (winningCount == 4) return 1;
-    if (winningCount == 5 && !hasBonus) return 2;
-    if (winningCount == 5) return 3;
-    if (winningCount == 6) return 4;
+    if (winningCount == 3) return RANK.FIFTH;
+    if (winningCount == 4) return RANK.FOURTH;
+    if (winningCount == 5 && !hasBonus) return RANK.THIRD;
+    if (winningCount == 5) return RANK.SECOND;
+    if (winningCount == 6) return RANK.FIRST;
     return -1;
   }
 

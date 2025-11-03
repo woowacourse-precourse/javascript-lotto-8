@@ -1,11 +1,4 @@
-export const LOTTO_PRICE = 1000;
-const ERROR_PREFIX = "[ERROR]";
-
-const ERROR_MESSAGES = {
-  INVALID_AMOUNT_UNIT: `${ERROR_PREFIX} 구입금액은 ${LOTTO_PRICE}원 단위로 입력해야 합니다.`,
-  INVALID_AMOUNT_TYPE: `${ERROR_PREFIX} 구입금액은 숫자(자연수)로 입력해야 합니다.`,
-  INVALID_AMOUNT_MIN: `${ERROR_PREFIX} 구입금액은 ${LOTTO_PRICE}원 이상이어야 합니다.`,
-};
+import { LOTTO_PRICE, ERROR_MESSAGES } from "./constants.js";
 
 class InputValidator {
   #cnt;

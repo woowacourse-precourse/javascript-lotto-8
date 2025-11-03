@@ -1,3 +1,10 @@
+import {
+  LOTTO_NUMBER_COUNT,
+  MIN_LOTTO_NUMBER,
+  MAX_LOTTO_NUMBER,
+  ERROR_MESSAGES,
+} from "./constants.js";
+
 class WinningNum {
   #numbers;
   #bonusNumber;
@@ -9,28 +16,33 @@ class WinningNum {
 
   #validateNum(numbers) {
     if (numbers.some(isNaN)) {
-      throw new Error("[ERROR] 당첨 번호는 숫자여야 합니다.");
+      throw new Error(ERROR_MESSAGES.WINNING_NAN);
     }
-    if (numbers.length !== 6) {
-      throw new Error("[ERROR] 당첨 번호는 6개여야 합니다.");
+    if (numbers.length !== LOTTO_NUMBER_COUNT) {
+      throw new Error(ERROR_MESSAGES.WINNING_COUNT);
     }
-    if (!numbers.every((num) => num >= 1 && num <= 45)) {
-      throw new Error("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
+    if (
+      !numbers.every(
+        (num) => num >= MIN_LOTTO_NUMBER && num <= MAX_LOTTO_NUMBER
+      )
+    ) {
+      throw new Error(ERROR_MESSAGES.WINNING_RANGE);
     }
     if (new Set(numbers).size !== numbers.length) {
-      throw new Error("[ERROR] 당첨 번호에 중복된 숫자가 있으면 안 됩니다.");
+      throw new Error(ERROR_MESSAGES.WINNING_DUPLICATE);
     }
   }
 
   #validateBonusNumber(bonusNum) {
     if (isNaN(bonusNum)) {
-      throw new Error("[ERROR] 보너스 번호는 숫자여야 합니다.");
+      throw new Error(ERROR_MESSAGES.BONUS_NAN);
+      Boolean;
     }
-    if (bonusNum < 1 || bonusNum > 45) {
-      throw new Error("[ERROR] 보너스 번호는 1~45 범위의 숫자여야 합니다.");
+    if (bonusNum < MIN_LOTTO_NUMBER || bonusNum > MAX_LOTTO_NUMBER) {
+      throw new Error(ERROR_MESSAGES.BONUS_RANGE);
     }
     if (this.#numbers.includes(bonusNum)) {
-      throw new Error("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+      throw new Error(ERROR_MESSAGES.BONUS_DUPLICATE);
     }
   }
 
