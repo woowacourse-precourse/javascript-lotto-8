@@ -7,7 +7,7 @@ class OutputPrompt {
     }
 
     printLotto(lottoArray) {
-        Console.print(lottoArray);
+        Console.print(`[${lottoArray.join(", ")}]`);
     }
 
     printStatisticsNotify() {
