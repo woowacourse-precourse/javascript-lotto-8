@@ -1,9 +1,11 @@
 import { Console } from '@woowacourse/mission-utils';
 
+import InputView from './InputView.js';
+
 class App {
   async run() {
     try {
-      const cost = await Console.readLineAsync('');
+      const cost = await InputView.readCost();
 
       if (cost === '1000j') {
         throw Error('문자열 포함안됨');
