@@ -148,8 +148,7 @@ graph TD
 
 **Controller**
 > 데이터의 흐름 관리
-- LottoController (로또 구매/판매)
-- ResultController (결과)
+- LottoController (로또 구매, 결과)
 
 **Service**
 > Model과 상호작용하며, 로직을 계산
@@ -159,49 +158,49 @@ graph TD
 
 ### 1. Lotto
 > 로또 티켓 하나를 관리
-- [ ] 로또 숫자(numbers) 6개 관리
-- [ ] 로또 번호 오름차순 정렬 기능 (sort)
-- [ ] 로또 번호 유효성 검사 (validate)
-  - [ ] 당첨 번호, 보너스 번호에는 중복이 없어야 한다.
-  - [ ] 당첨 번호, 보너스 번호 는 1 ~ 45 까지이다.
-  - [ ] 당첨 번호는 쉼표(,)를 기준으로 구분한다.
-  - [ ] 당첨 번호는 6개를 입력해야 한다.
-  - [ ] 당첨 번호, 보너스 번호는 숫자이어야 한다.
+- [x] 로또 숫자(numbers) 6개 관리
+- [x] 로또 번호 오름차순 정렬 기능 (sort)
+- [x] 로또 번호 유효성 검사 (validate)
+  - [x] 당첨 번호, 보너스 번호에는 중복이 없어야 한다.
+  - [x] 당첨 번호, 보너스 번호 는 1 ~ 45 까지이다.
+  - [x] 당첨 번호는 쉼표(,)를 기준으로 구분한다.
+  - [x] 당첨 번호는 6개를 입력해야 한다.
+  - [x] 당첨 번호, 보너스 번호는 숫자이어야 한다.
 
 ### 2. Shop
 > 로또를 판매한 내용 관리
-- [ ] 구입한 금액(purchaseAmount), 판매한 로또 티켓 (tickets : Lotto[]) 저장 관리
-- [ ] 구입한 금액 유효성 검사 (validate)
-  - [ ] 로또 구입 금액은 입력은 1,000원 단위로 받아야 한다. 
-  - [ ] 로또 구입 금액의 입력은 숫자이어야 한다.
+- [x] 구입한 금액(purchaseAmount), 판매한 로또 티켓 (tickets : Lotto[]) 저장 관리
+- [x] 구입한 금액 유효성 검사 (validate)
+  - [x] 로또 구입 금액은 입력은 1,000원 단위로 받아야 한다. 
+  - [x] 로또 구입 금액의 입력은 숫자이어야 한다.
 
 ### 3. WinningLotto
 > 당첨 번호, 보너스 번호를 관리
-- [ ] 당첨 번호(winningLotto), 보너스 번호(bonusNumber) 저장 관리
-- [ ] 당첨 번호, 보너스 번호 유효성 검사 (validate)
+- [x] 당첨 번호(winningLotto), 보너스 번호(bonusNumber) 저장 관리
+- [x] 당첨 번호, 보너스 번호 유효성 검사 (validate)
 
 ### 3. LottoResult
 > 당첨 결과, 수익률 데이터 관리
-- [ ] 당첨 결과 (rankCounts) (일치 수에 따라), 수익률 저장 관리
-- [ ] 총 당첨 금액 계산 기능 (getTotalPrize)
-- [ ] 수익률 계산 기능 (calculate)
+- [x] 당첨 결과 (rankCounts) (일치 수에 따라), 수익률 저장 관리
+- [x] 총 당첨 금액 계산 기능 (getTotalPrize)
+- [x] 수익률 계산 기능 (calculate)
   
 ### 4. InputView, OutputView
 > 사용자 입력과, 출력 기능 제공
-- [ ] 로또 구입 금액 입력 (readPurchaseAmount)
-- [ ] 당첨번호 입력 (readWinningNumbers)
-- [ ] 보너스 번호 입력 (readBonusNumber)
-- [ ] 발행한 로또 수량 및 번호 출력 (printPurchase)
-- [ ] 당첨 내역, 수익률 출력 (printWinningStatistics)
-- [ ] 에러 문구 출력 (printError)
+- [x] 로또 구입 금액 입력 (readPurchaseAmount)
+- [x] 당첨번호 입력 (readWinningNumbers)
+- [x] 보너스 번호 입력 (readBonusNumber)
+- [x] 발행한 로또 수량 및 번호 출력 (printPurchase)
+- [x] 당첨 내역, 수익률 출력 (printWinningStatistics)
+- [x] 에러 문구 출력 (printError)
 
 ### 5. LottoController
 > 로또 판매/당첨확인/결과 출력 담당하는 기능
-- [ ] 로또 판매 기능 (sellLotto)
+- [x] 로또 판매 기능 (sellLotto)
   - 로또 구입 금액 입력
   - 구입한 금액만큼 구매
   - 로또 구매 결과 출력
-- [ ] 당첨 결과 기능 (resultLotto)
+- [x] 당첨 결과 기능 (resultLotto)
   - 로또 당첨 번호, 보너스 번호 입력
   - 당첨 winningService 에서 판단 실행
   - 당첨 내역, 수익률 출력
@@ -209,19 +208,19 @@ graph TD
 
 ### 6. LottoService
 >  로또 번호 생성
-- [ ] 로또 번호 (1~45)를 렌덤해서 생성
-- [ ] 중복없는 6개 배열 생성
-- [ ] Lotto 반환
+- [x] 로또 번호 (1~45)를 렌덤해서 생성
+- [x] 중복없는 6개 배열 생성
+- [x] Lotto 반환
 
 
 ### 7. WinningService
 > 당첨 확인 로직
-- [ ] 특정 Lotto와 WinningLotto 비교
-- [ ] 일치 개수 + 보너스 여부로 등수 확인
-- [ ] rankCount 계산
-- [ ] 등수 별 총 당첨금 계산
-- [ ] 수익률 계산
-- [ ] LottoResult 반환
+- [x] 특정 Lotto와 WinningLotto 비교
+- [x] 일치 개수 + 보너스 여부로 등수 확인
+- [x] rankCount 계산
+- [x] 등수 별 총 당첨금 계산
+- [x] 수익률 계산
+- [x] LottoResult 반환
 
 
 
