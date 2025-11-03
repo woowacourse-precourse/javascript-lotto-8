@@ -44,11 +44,11 @@ class App {
   }
 
   #parsePurchaseAmount(input) {
-    const raw = (input ?? "").trim();
-    if (!/^\d+$/.test(raw)) {
+    const trimmedInput = (input ?? "").trim();
+    if (!/^\d+$/.test(trimmedInput)) {
       throw new Error("[ERROR] 구입 금액은 숫자여야 합니다.");
     }
-    const amount = Number(raw);
+    const amount = Number(trimmedInput);
     if (amount < LOTTO_PRICE) {
       throw new Error("[ERROR] 구입 금액은 1,000원 이상이어야 합니다.");
     }
@@ -62,7 +62,7 @@ class App {
     const tickets = [];
     for (let i = 0; i < count; i += 1) {
       const numbers = Random.pickUniqueNumbersInRange(LOTTO_MIN, LOTTO_MAX, 6);
-      const sorted = [...numbers].sort((a, b) => a - b);
+      const sorted = [...numbers].sort((first, second) => first - second);
       new Lotto(sorted);
       tickets.push(sorted);
     }
@@ -89,13 +89,15 @@ class App {
   }
 
   #parseWinningNumbers(input) {
-    const raw = (input ?? "").trim();
-    const parts = raw.split(",").map((v) => v.trim());
+    const trimmedInput = (input ?? "").trim();
+    const parts = trimmedInput.split(",").map((value) => value.trim());
     if (parts.length !== 6) {
       throw new Error("[ERROR] 당첨 번호는 6개여야 합니다.");
     }
 
-    const numbers = parts.map((v) => this.#parseNumber(v));
+    const numbers = parts.map((numberString) =>
+      this.#parseNumber(numberString)
+    );
     this.#validateLottoNumbers(numbers);
 
     const unique = new Set(numbers);
@@ -115,7 +117,8 @@ class App {
   #validateLottoNumbers(numbers) {
     if (
       !numbers.every(
-        (n) => Number.isInteger(n) && n >= LOTTO_MIN && n <= LOTTO_MAX
+        (number) =>
+          Number.isInteger(number) && number >= LOTTO_MIN && number <= LOTTO_MAX
       )
     ) {
       throw new Error("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
@@ -137,8 +140,8 @@ class App {
   }
 
   #parseBonusNumber(input, winningNumbers) {
-    const raw = (input ?? "").trim();
-    const bonus = this.#parseNumber(raw);
+    const trimmedInput = (input ?? "").trim();
+    const bonus = this.#parseNumber(trimmedInput);
     this.#validateLottoNumbers([bonus]);
 
     if (winningNumbers.includes(bonus)) {
@@ -165,34 +168,34 @@ class App {
   }
 
   #countMatch(ticket, winningNumbers) {
-    let count = 0;
-    for (const num of ticket) {
-      if (winningNumbers.includes(num)) {
-        count += 1;
+    let matchedCount = 0;
+    for (const number of ticket) {
+      if (winningNumbers.includes(number)) {
+        matchedCount += 1;
       }
     }
-    return count;
+    return matchedCount;
   }
 
-  #applyStat(stats, matchCount, hasBonus) {
-    if (matchCount === 6) {
+  #applyStat(stats, matchedCount, hasBonus) {
+    if (matchedCount === 6) {
       stats.six += 1;
       return;
     }
-    if (matchCount === 5 && hasBonus) {
+    if (matchedCount === 5 && hasBonus) {
       stats.fiveBonus += 1;
       return;
     }
-    if (matchCount === 5) {
+    if (matchedCount === 5) {
       stats.five += 1;
       return;
     }
 
-    if (matchCount === 4) {
+    if (matchedCount === 4) {
       stats.four += 1;
       return;
     }
-    if (matchCount === 3) {
+    if (matchedCount === 3) {
       stats.three += 1;
     }
   }
