@@ -6,6 +6,10 @@ class App {
     const payAmount = await this.readPayAmount();
     const numberOfLottos = this.calculateNumberOfLottos(payAmount);
     const lottos = this.generateLottos(numberOfLottos);
+    const winningNumbers = await this.readWinningNumbers();
+    const bonusNumber = await this.readBonusNumber();
+    Console.print(winningNumbers);
+    Console.print(bonusNumber);
   }
   async readPayAmount() {
     const userInput = await Console.readLineAsync(
@@ -41,6 +45,58 @@ class App {
       Console.print(lotto.toString());
     }
     return lottos;
+  }
+
+  async readWinningNumbers() {
+    const userInput = await Console.readLineAsync(
+      "\n당첨 번호를 입력해 주세요.\n"
+    );
+    if (!userInput.includes(",")) {
+      throw new Error("[ERROR] 당첨 번호는 쉼표로 구분하여 입력해 주세요.");
+    }
+    const numberStrings = userInput.split(",").map((num) => num.trim());
+    return this.validateWinningNumbersInput(numberStrings);
+  }
+
+  validateWinningNumbersInput(numberStrings) {
+    if (numberStrings.length !== 6) {
+      throw new Error("[ERROR] 당첨 번호는 6개여야 합니다.");
+    }
+
+    const numbers = numberStrings.map(Number);
+    if (numbers.some((num) => isNaN(num))) {
+      throw new Error("[ERROR] 당첨 번호는 숫자여야 합니다.");
+    }
+
+    if (new Set(numbers).size !== 6) {
+      throw new Error("[ERROR] 당첨 번호는 중복될 수 없습니다.");
+    }
+
+    return this.validateNumberRange(numbers, "당첨 번호");
+  }
+
+  async readBonusNumber() {
+    const userInput = await Console.readLineAsync(
+      "\n보너스 번호를 입력해 주세요.\n"
+    );
+    return this.validateBonusNumberInput(userInput.trim())[0];
+  }
+
+  validateBonusNumberInput(numberString) {
+    const number = Number(numberString);
+    if (isNaN(number)) {
+      throw new Error("[ERROR] 보너스 번호는 숫자여야 합니다.");
+    }
+    return this.validateNumberRange([number], "보너스 번호");
+  }
+
+  validateNumberRange(numbers, fieldName) {
+    if (numbers.some((num) => num < 1 || num > 45)) {
+      throw new Error(
+        `[ERROR] ${fieldName}는 1부터 45 사이의 숫자여야 합니다.`
+      );
+    }
+    return numbers;
   }
 }
 
