@@ -2,25 +2,25 @@ import { ERROR } from '../constants/Constants.js';
 
 class PurChaseValidator {
   validate(input) {
-    this.validateEmpty(input);
-    this.validateNumber(input);
-    this.validatePositive(input);
-    this.validateUnit(input);
+    this.#validateEmpty(input);
+    this.#validateNumber(input);
+    this.#validatePositive(input);
+    this.#validateUnit(input);
   }
 
-  validateEmpty(input) {
+  #validateEmpty(input) {
     if (!input || input.trim() === '') throw new Error(ERROR.EMPTY_INPUT);
   }
 
-  validateNumber(input) {
+  #validateNumber(input) {
     if (isNaN(Number(input))) throw new Error(ERROR.NOT_A_NUMBER);
   }
 
-  validatePositive(input) {
+  #validatePositive(input) {
     if (Number(input) <= 0) throw new Error(ERROR.NEGATIVE_NUMBER);
   }
 
-  validateUnit(input) {
+  #validateUnit(input) {
     if (Number(input) % 1000 !== 0) throw new Error(ERROR.INVALID_UNIT);
   }
 }

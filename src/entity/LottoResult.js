@@ -1,11 +1,13 @@
 import { PRIZE } from '../constants/LottoConstants.js';
 
 class LottoResult {
+  #rank;
+
   constructor(lottos, lottoDraw) {
-    this.rank = this.calculateRanks(lottos, lottoDraw);
+    this.#rank = this.#calculateRanks(lottos, lottoDraw);
   }
 
-  calculateRanks(lottos, lottoDraw) {
+  #calculateRanks(lottos, lottoDraw) {
     const counts = {
       1: 0,
       2: 0,
@@ -16,7 +18,7 @@ class LottoResult {
 
     lottos.forEach((lotto) => {
       const { matchCount, hasBonus } = lottoDraw.match(lotto);
-      const rank = this.determineRank(matchCount, hasBonus);
+      const rank = this.#determineRank(matchCount, hasBonus);
 
       if (rank !== null) {
         counts[rank] += 1;
@@ -26,7 +28,7 @@ class LottoResult {
     return counts;
   }
 
-  determineRank(matchCount, hasBonus) {
+  #determineRank(matchCount, hasBonus) {
     if (matchCount === 6) return 1;
     if (matchCount === 5 && hasBonus) return 2;
     if (matchCount === 5) return 3;
@@ -36,7 +38,7 @@ class LottoResult {
     return null;
   }
 
-  getPrize() {
+  #getPrize() {
     let total = 0;
 
     for (let i = 1; i <= 5; i++) {
@@ -47,7 +49,7 @@ class LottoResult {
   }
 
   calculateProfit(purchaseAmount) {
-    const total = this.getPrize();
+    const total = this.#getPrize();
     const rate = (total / purchaseAmount) * 100;
     return Math.round(rate * 100) / 100;
   }

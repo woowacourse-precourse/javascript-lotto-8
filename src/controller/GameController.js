@@ -10,6 +10,7 @@ import Output from './Output.js';
 class GameController {
   #input;
   #output;
+  #issuer;
   #purchaseValidator;
   #drawNumberValidator;
   #bonusNumberValidator;
@@ -17,7 +18,7 @@ class GameController {
   constructor() {
     this.#input = new Input();
     this.#output = new Output();
-    this.issuer = new LottoIssuer();
+    this.#issuer = new LottoIssuer();
     this.#purchaseValidator = new PurChaseValidator();
     this.#drawNumberValidator = new DrawNumberValidator();
     this.#bonusNumberValidator = new BonusNumberValidator();
@@ -45,7 +46,7 @@ class GameController {
   }
 
   issueLottos(amount) {
-    const lottos = this.issuer.issue(amount);
+    const lottos = this.#issuer.issue(amount);
     this.#output.printCount(lottos.length);
     this.#output.printLottos(lottos);
 

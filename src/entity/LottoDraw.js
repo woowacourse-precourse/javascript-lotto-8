@@ -1,4 +1,7 @@
 class LottoDraw {
+  #drawNumbers;
+  #bonusNumber;
+
   constructor(drawNumbers, bonusNumber) {
     this.drawNumbers = drawNumbers;
     this.bonusNumber = bonusNumber;
@@ -6,17 +9,17 @@ class LottoDraw {
 
   match(lotto) {
     const lottoNumbers = lotto.getNumbers();
-    const matchCount = this.countMatches(lottoNumbers);
-    const hasBonus = this.hasBonusNumber(lottoNumbers);
+    const matchCount = this.#countMatches(lottoNumbers);
+    const hasBonus = this.#hasBonusNumber(lottoNumbers);
 
     return { matchCount, hasBonus };
   }
 
-  countMatches(lottoNumbers) {
+  #countMatches(lottoNumbers) {
     return lottoNumbers.filter((x) => this.drawNumbers.includes(x)).length;
   }
 
-  hasBonusNumber(lottoNumbers) {
+  #hasBonusNumber(lottoNumbers) {
     return lottoNumbers.includes(this.bonusNumber);
   }
 
