@@ -6,6 +6,56 @@ class Draw {
 
   tickets = [];
 
+  places = {
+    // 5등: 3개 일치 (5,000원) - 0개
+    5: (ticket) => {
+      const { winning, bonus } = this.drawnNumber;
+
+      const matchCount = ticket.filter((ticktNumber) => winning.includes(ticktNumber));
+
+      if(matchCount.length === 3) return true;
+      return false;
+    },
+    // 4등: 4개 일치 (50,000원) - 0개
+    4: (ticket) => {
+      const { winning, bonus } = this.drawnNumber;
+
+      const matchCount = ticket.filter((ticktNumber) => winning.includes(ticktNumber));
+
+      if(matchCount.length === 4) return true;
+      return false;
+    },
+    // 3등: 5개 일치 (1,500,000원) - 0개
+    3: (ticket) => {
+      const { winning, bonus } = this.drawnNumber;
+
+      const matchCount = ticket.filter((ticktNumber) => winning.includes(ticktNumber));
+      const bonusMatched = ticket.includes(bonus);
+
+      if(matchCount.length === 5 && !bonusMatched) return true;
+      return false;
+    },
+    // 2등: 5개 일치, 보너스 볼 일치 (30,000,000원) - 0개
+    2: (ticket) => {
+      const { winning, bonus } = this.drawnNumber;
+
+      const matchCount = ticket.filter((ticktNumber) => winning.includes(ticktNumber));
+      const bonusMatched = ticket.includes(bonus);
+
+      if(matchCount.length === 5 && bonusMatched) return true;
+      return false;
+    },
+    // 1등: 6개 일치 (2,000,000,000원) - 0개
+    1: (ticket) => {
+      const { winning, bonus } = this.drawnNumber;
+
+      const matchCount = ticket.filter((ticktNumber) => winning.includes(ticktNumber));
+
+      if(matchCount.length === 6) return true;
+      return false;
+    },
+  }
+
   constructor({
     drawnNumber: { winning, bonus },
     tickets,
@@ -59,55 +109,14 @@ class Draw {
   }
 
   #draw() {
-
-    const { winning, bonus } = this.drawnNumber;
-
-    // 5등: 3개 일치 (5,000원) - 0개
-    const drawTicket5 = (ticket) => {
-      const matchCount = ticket.filter((ticktNumber) => winning.includes(ticktNumber));
-      
-      if(matchCount.length === 3) return true;
-      return false;
-    };
-    // 4등: 4개 일치 (50,000원) - 0개
-    const drawTicket4 = (ticket) => {
-      const matchCount = ticket.filter((ticktNumber) => winning.includes(ticktNumber));
-
-      if(matchCount.length === 4) return true;
-      return false;
-    };
-    // 3등: 5개 일치 (1,500,000원) - 0개
-    const drawTicket3 = (ticket) => {
-      const matchCount = ticket.filter((ticktNumber) => winning.includes(ticktNumber));
-      const bonusMatched = ticket.includes(bonus);
-
-      if(matchCount.length === 5 && !bonusMatched) return true;
-      return false;
-    };
-    // 2등: 5개 일치, 보너스 볼 일치 (30,000,000원) - 0개
-    const drawTicket2 = (ticket) => {
-      const matchCount = ticket.filter((ticktNumber) => winning.includes(ticktNumber));
-      const bonusMatched = ticket.includes(bonus);
-
-      if(matchCount.length === 5 && bonusMatched) return true;
-      return false;
-    };
-    // 1등: 6개 일치 (2,000,000,000원) - 0개
-   const drawTicket1 = (ticket) => {
-      const matchCount = ticket.filter((ticktNumber) => winning.includes(ticktNumber));
-      
-      if(matchCount.length === 6) return true;
-      return false;
-    };
-
     const winningResults = [0, 0, 0, 0, 0];
 
     this.tickets.forEach((ticket) => {
-      if(drawTicket5(ticket)) return winningResults[0]++;
-      if(drawTicket4(ticket)) return winningResults[1]++;
-      if(drawTicket3(ticket)) return winningResults[2]++;
-      if(drawTicket2(ticket)) return winningResults[3]++;
-      if(drawTicket1(ticket)) return winningResults[4]++;
+      winningResults.forEach((_, index) => {
+        const place = this.places[winningResults.length - index];
+        if (!place) return;
+        if (place(ticket)) return winningResults[index]++;
+      });
     });
 
     this.winningResults = winningResults;
