@@ -94,4 +94,18 @@ describe("로또 테스트", () => {
   test("예외 테스트", async () => {
     await runException("1000j");
   });
+
+  test("예외 테스트: 재실행 테스트", async () => {
+    try {
+      mockQuestions(["8a"]);
+
+      const app = new App();
+      await app.run();
+
+      expect(MissionUtils.Console.readLineAsync).toHaveBeenCalledWith('구입금액을 입력해 주세요.');
+      expect(MissionUtils.Console.readLineAsync).toHaveBeenCalledTimes(2);
+    } catch(e) {
+      expect(() => app.toThrow());
+    }
+  });
 });
