@@ -27,15 +27,12 @@ export default class LottoModel{
         }
         const WINNING_NUMBER = winning_nums.split(',').map(n=>{
             const num = Number(n.trim());
-
             if (isNaN(num)) {
                 throw new Error(`[ERROR] "${n}"은(는) 유효한 숫자가 아닙니다.`);
             }
-
             if (num < 1 || num > 45) {
                 throw new Error(`[ERROR] "${num}"은(는) 1~45 범위를 벗어났습니다.`);
             }
-
             return num;
         });
         return WINNING_NUMBER;
@@ -68,5 +65,15 @@ export default class LottoModel{
             } else if (MATCH_NUM === 6) RESULT[4]++;
         }
         return RESULT;
+    }
+
+    static calROI(lotto_rank,amount){
+        const MONEY = 5000*lotto_rank[0]
+                    + 50000*lotto_rank[1]
+                    + 1500000*lotto_rank[2]
+                    + 30000000*lotto_rank[3]
+                    + 2000000000*lotto_rank[4];
+        const ROI = MONEY/amount;
+        return Number(ROI.toFixed(2));
     }
 }

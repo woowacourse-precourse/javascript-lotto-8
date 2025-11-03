@@ -16,6 +16,7 @@ export default class LottoController{
             const BONUS_NUMBER = await InputView.readBonusNumber();
             LottoModel.isValidBonusNumber(WINNING_NUMBERS,BONUS_NUMBER);
             const WINNING_TICKETS=LottoModel.countWinningTickets(MY_LOTTOS_NUMBERS,WINNING_NUMBER.numbers,BONUS_NUMBER,NUMOFLOTTO);
+            const ROI = LottoModel.calROI(WINNING_TICKETS,AMOUNT);
         }catch(error){
             Console.print(error.message);
         }
