@@ -1,4 +1,13 @@
 class Parser {
+  static parsePurchaseAmount(input) {
+    const result = parseInt(input, 10);
+    if (Number.isNaN(result))
+      throw new Error("[ERROR] 구매 금액은 숫자형 문자열이어야 합니다.");
+    if (result % 1000 !== 0)
+      throw new Error("[ERROR] 구매 금액은 1000원 단위여야 합니다.");
+    return result;
+  }
+
   static parseWinningNumbers(input) {
     const splittedInput = input.split(",");
     if (splittedInput.length !== 6)
