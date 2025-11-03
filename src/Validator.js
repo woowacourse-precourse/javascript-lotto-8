@@ -78,4 +78,12 @@ export default class Validator {
 
     return numbers;
   }
+
+  static validateBonusNotEmpty(bonusRaw) {
+    if (!bonusRaw) throw new Error("[ERROR] 보너스 번호가 비어 있습니다.");
+  }
+
+  static validBonusNumberInput(bonusRaw, winningNumbers) {
+    this.validateBonusNotEmpty(bonusRaw);
+  }
 }

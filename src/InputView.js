@@ -15,11 +15,16 @@ export default class InputView {
     const winningNumbersInput = await MissionUtils.Console.readLineAsync(
       INPUT_MESSAGE.WINNING_NUMBERS
     );
-
-    return winningNumbersInput;
+    const winningNumbers =
+      Validator.validWinningNumbersInput(winningNumbersInput);
+    return winningNumbers;
   }
 
-  static readBonusNumberInput() {
-    return MissionUtils.Console.readLineAsync(INPUT_MESSAGE.BONUS_NUMBER);
+  static async readBonusNumberInput(winningNumbers) {
+    const bonusNumberInput = await MissionUtils.Console.readLineAsync(
+      INPUT_MESSAGE.BONUS_NUMBER
+    );
+    const bonus = Validator.validBonusNumber(bonusNumberInput, winningNumbers);
+    return bonus;
   }
 }

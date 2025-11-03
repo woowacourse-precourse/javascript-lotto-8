@@ -14,13 +14,9 @@ class App {
       const lottoArray = LottoController.generateLottos(lottoCount);
       OutputView.printLottoInfo(lottoArray);
 
-      const winningNumbersInput = await InputView.readWinningNumbersInput();
+      const winningNumbers = await InputView.readWinningNumbersInput();
 
-      const winningNumbers = winningNumbersInput
-        .split(",")
-        .map((winningNumber) => Number(winningNumber));
-
-      const bonusNumberInput = await InputView.readBonusNumberInput();
+      const bonusNumber = await InputView.readBonusNumberInput(winningNumbers);
 
       let winningAmount = 0;
       const counts = { FIRST: 0, SECOND: 0, THIRD: 0, FOURTH: 0, FIFTH: 0 };
@@ -33,7 +29,7 @@ class App {
 
         let rank = null;
         if (correctNumber === 6) rank = "FIRST";
-        else if (correctNumber === 5 && numbers.includes(bonusNumberInput))
+        else if (correctNumber === 5 && numbers.includes(bonusNumber))
           rank = "SECOND";
         else if (correctNumber === 5) rank = "THIRD";
         else if (correctNumber === 4) rank = "FOURTH";
