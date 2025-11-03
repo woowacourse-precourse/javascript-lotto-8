@@ -3,6 +3,8 @@ export const LOTTO_MIN = 1;
 export const LOTTO_MAX = 45;
 export const LOTTO_COUNT = 6;
 
+export const NUMBER_REGEX = /^\d+$/;
+
 export const PRIZE_TABLE = {
   three: { match: 3, money: 5000, label: "3개 일치 (5,000원) - " },
   four: { match: 4, money: 50000, label: "4개 일치 (50,000원) - " },
