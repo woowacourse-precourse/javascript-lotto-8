@@ -134,6 +134,19 @@ class App {
     return Number(rate.toFixed(1));
   }
 
+  #printStatistics(rankCounts, profitRate) {
+    Console.print("당첨 통계");
+    Console.print("---");
+    Console.print(`3개 일치 (5,000원) - ${rankCounts[4]}개`);
+    Console.print(`4개 일치 (50,000원) - ${rankCounts[3]}개`);
+    Console.print(`5개 일치 (1,500,000원) - ${rankCounts[2]}개`);
+    Console.print(
+      `5개 일치, 보너스 볼 일치 (30,000,000원) - ${rankCounts[1]}개`
+    );
+    Console.print(`6개 일치 (2,000,000,000원) - ${rankCounts[0]}개`);
+    Console.print(`총 수익률은 ${profitRate}%입니다.`);
+  }
+
   async run() {
     const amount = await this.#readPurchaseAmount();
     const tickets = this.#issueTickets(amount / 1000);
@@ -141,6 +154,12 @@ class App {
 
     const winningSet = await this.#readWinningNumbers();
     const bonus = await this.#readBonusNumber(winningSet);
+
+    const rankCounts = this.#getRankCounts(tickets, winningSet, bonus);
+    const totalPrize = this.#getTotalPrize(rankCounts);
+    const profitRate = this.#calcProfitRate(totalPrize, amount);
+
+    this.#printStatistics(rankCounts, profitRate);
   }
 }
 
