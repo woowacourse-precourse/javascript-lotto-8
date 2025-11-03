@@ -3,9 +3,19 @@ import { Console, Random } from "@woowacourse/mission-utils";
 class App {
   #lottos;
   #purchaseAmount;
-  
-  async run() {
 
+  async run() {
+    await this.#readPurchaseAmount();
+  }
+
+  async #readPurchaseAmount() {
+    try {
+      const input = await Console.readLineAsync("구입금액을 입력해 주세요.\n");
+      this.#validateAndIssueLottos(input);
+    } catch (error) {
+      Console.print(error.message);
+      await this.#readPurchaseAmount();
+    }
   }
 
   #validateAndIssueLottos(input) {
