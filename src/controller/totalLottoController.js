@@ -1,7 +1,10 @@
+import { MissionUtils } from "@woowacourse/mission-utils";
 import TotalLotto from "../model/TotalLotto.js";
 import { getRank, makeLotto } from "./lottoController.js";
 import { printLottos } from "../view/totalLottoView.js";
 import WinningNumbers from "../model/WinningNumbers.js";
+
+const Console = MissionUtils.Console;
 
 /**
  * 
@@ -70,4 +73,17 @@ export function getGainRate(totalWin, totalLotto) {
   totalGain += 2000000000 * totalWin[4];
 
   return totalGain/(totalLotto.getTotalNumber()*10);
+}
+
+export async function inputMoney(line) {
+  while (true) {
+    try {
+      const money = await Console.readLineAsync(line);
+      const totalLotto = new TotalLotto(Number(money));
+      
+      return totalLotto;
+    } catch (error) {
+      Console.print(error);
+    }
+  }
 }
