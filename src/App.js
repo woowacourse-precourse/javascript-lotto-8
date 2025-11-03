@@ -17,9 +17,17 @@ class App {
       const bonusNumber = await this.inputHandler.readBonusNumber(
         winningNumbers
       );
+      this.compareLottos(lottos, winningNumbers, bonusNumber);
     } catch (error) {
       Console.print(error.message);
     }
+  }
+
+  compareLottos(lottos, winningNumbers, bonusNumber) {
+    lottos.forEach((lotto) => {
+      const matchCount = lotto.countMatchingNumbers(winningNumbers);
+      const hasBonus = lotto.hasBonusNumber(bonusNumber);
+    });
   }
 }
 
