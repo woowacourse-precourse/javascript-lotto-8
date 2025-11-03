@@ -87,6 +87,25 @@ class App {
     return null;
   }
   
+  #printResults(results) {
+    Console.print("\n당첨 통계\n---");
+    const rewards = [
+      { count: results[5], message: "3개 일치 (5,000원)" },
+      { count: results[4], message: "4개 일치 (50,000원)" },
+      { count: results[3], message: "5개 일치 (1,500,000원)" },
+      { count: results[2], message: "5개 일치, 보너스 볼 일치 (30,000,000원)" },
+      { count: results[1], message: "6개 일치 (2,000,000,000원)" },
+    ];
+
+    rewards.forEach(reward => {
+      Console.print(`${reward.message} - ${reward.count}개`);
+    });
+
+    const totalReward = this.#calculateTotalReward(results);
+    const profitRate = ((totalReward / this.#purchaseAmount) * 100).toFixed(1);
+    Console.print(`총 수익률은 ${profitRate}%입니다.`);
+  }
+  
   #calculateTotalReward(results) {
     const rewardPerRank = [0, 2000000000, 30000000, 1500000, 50000, 5000];
     let total = 0;
