@@ -20,6 +20,10 @@ class OutputPrompt {
             Console.print(`${MESSAGE.WINNING_HISTORY[i]} - ${history[i]}개`);
         }
     }
+
+    printProfit(profit) {
+        Console.print(`${MESSAGE.RETURN_OF_RATE_NOTIFY}은 ${profit}%입니다.`)
+    }
 }
 
 export default OutputPrompt;

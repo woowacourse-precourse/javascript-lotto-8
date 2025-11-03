@@ -1,4 +1,4 @@
-import { REWARD_RANK } from "../Constant/Constant.js";
+import { REWARD_RANK, WINNING_AMOUNT } from "../Constant/Constant.js";
 
 class Statistics {
     #winningNumbersLength;
@@ -30,13 +30,13 @@ class Statistics {
         const correct = this.#correctNumber(lotto);
         const isCorrectBonus = this.#hasbonusNumber(lotto);
 
-        console.log('lotto:', lotto, 'correct:', correct, 'bonus:', isCorrectBonus);
+        if (correct === 3) this.#history[0] += 1;
+        if (correct === 4) this.#history[1] += 1;
+        if (correct === 5 && !isCorrectBonus) this.#history[2] += 1;
+        if (correct === 5 && isCorrectBonus) this.#history[3] += 1;
+        if (correct === 6) this.#history[4] += 1;
 
-        if (correct === 3) this.#history[0] += 1
-        if (correct === 4) this.#history[1] += 1
-        if (correct === 5 && !isCorrectBonus) this.#history[2] += 1
-        if (correct === 5 && isCorrectBonus) this.#history[3] += 1
-        if (correct === 6) this.#history[4] += 1
+        console.log(this.#history);
     }
 
     allComparision() {
@@ -44,7 +44,25 @@ class Statistics {
             this.#comparison(this.lottos[i]);
         }
         return this.#history;
-    }    
+    }
+
+    #getWinningMoney() {
+        const history = this.#history.map((num) => Number(num));
+        const winningMoney = 
+            history[0] * WINNING_AMOUNT.FIFTH + 
+            history[1] * WINNING_AMOUNT.FOURTH + 
+            history[2] * WINNING_AMOUNT.THIRD + 
+            history[3] * WINNING_AMOUNT.SECOND + 
+            history[4] * WINNING_AMOUNT.FIRST;
+        return Number(winningMoney)    
+    }
+    
+    getProfit(buyMoney) {
+        const winningAmount = this.#getWinningMoney();
+        const profit = winningAmount / Number(buyMoney);
+        console.log(winningAmount, profit);
+        return profit.toFixed(1);
+    }
 }
 
 export default Statistics;

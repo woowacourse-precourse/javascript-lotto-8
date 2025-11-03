@@ -1,4 +1,3 @@
-import { REWARD_RANK } from "./Constant/Constant.js";
 import Exchanger from "./Exchanger/Exchanger.js";
 import Lotto from "./Lotto.js";
 import InputPrompt from "./Prompt/Input.js";
@@ -31,10 +30,12 @@ class App {
     
       const statistics = new Statistics(lottos, totalWinningNumber);
       const history = statistics.allComparision();
-      console.log(history);
 
       output.printStatisticsNotify();
       output.printWinningHistory(history);
+
+      const profit = statistics.getProfit(money);
+      output.printProfit(profit);
 
     } catch (error) {
       throw new Error(error);

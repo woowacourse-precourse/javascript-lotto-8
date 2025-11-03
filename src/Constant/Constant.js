@@ -1,2 +1,9 @@
 export const REWARD_RANK = 5; 
 export const LAST_LOTTO_NUMBER = 45;
+export const WINNING_AMOUNT = {
+    FIRST: 2000000000,
+    SECOND: 30000000,
+    THIRD: 1500000,
+    FOURTH: 50000,
+    FIFTH: 5000,
+}
