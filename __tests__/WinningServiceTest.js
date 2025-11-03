@@ -52,4 +52,41 @@ describe("WinningService 클래스 테스트", () => {
       expect(isMatched).toBe(true);
     });
   });
+
+  describe("calculateEarningRate 메서드 테스트", () => {
+    test("당첨 결과와 구매 금액을 입력받아 수익률을 반환한다.", () => {
+      const winningResults = {
+        3: 2,
+        4: 1,
+        "5+bonus": 0,
+        5: 1,
+        6: 0,
+      };
+      const purchaseAmount = 8000;
+
+      const earningRate = WinningService.calculateEarningRate(
+        winningResults,
+        purchaseAmount,
+      );
+
+      expect(earningRate).toBe(19500);
+    });
+    test("수익률은 반올림하여 소수점 둘째 자리까지 반환한다.", () => {
+      const winningResults = {
+        3: 1,
+        4: 0,
+        "5+bonus": 0,
+        5: 0,
+        6: 1,
+      };
+      const purchaseAmount = 15000;
+
+      const earningRate = WinningService.calculateEarningRate(
+        winningResults,
+        purchaseAmount,
+      );
+
+      expect(earningRate).toBe(13333366.67);
+    });
+  });
 });
