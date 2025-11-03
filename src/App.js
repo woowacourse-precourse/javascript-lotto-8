@@ -68,6 +68,28 @@ class App {
     return numbers;
   }
 
+  #calculateResults(winningLotto) {
+    const results = {
+      1: 0,
+      2: 0,
+      3: 0,
+      4: 0,
+      5: 0,
+    };
+
+    this.#lottos.forEach(lotto => {
+      const matchCount = lotto.getMatchCount(winningLotto.getNumbers());
+      const hasBonus = lotto.hasBonus(winningLotto.getBonusNumber());
+      const rank = this.#getRank(matchCount, hasBonus);
+
+      if (rank) {
+        results[rank]++;
+      }
+    });
+
+    return results;
+  }
+  
   #getRank(matchCount, hasBonus) {
     if (matchCount === 6) {
       return 1;
@@ -105,7 +127,7 @@ class App {
     const profitRate = ((totalReward / this.#purchaseAmount) * 100).toFixed(1);
     Console.print(`총 수익률은 ${profitRate}%입니다.`);
   }
-  
+
   #calculateTotalReward(results) {
     const rewardPerRank = [0, 2000000000, 30000000, 1500000, 50000, 5000];
     let total = 0;
