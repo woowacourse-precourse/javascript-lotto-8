@@ -162,5 +162,4 @@ describe('totalLottoController 테스트', () => {
     expect(spyLog).toHaveBeenCalledWith(expect.stringContaining(`[ERROR] ${MONEY_UNIT} ~ ${MAX_MONEY} 범위의 숫자를 입력해주세요.`));
   });
 
-
 });
