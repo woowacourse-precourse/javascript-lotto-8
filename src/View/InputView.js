@@ -1,5 +1,4 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
-import Validator from '../utils/Validator.js'; // 경로 및 이름 수정
 
 const InputView = {
   async readPurchaseAmount() {
