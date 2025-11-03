@@ -38,7 +38,7 @@ class App {
       output.printProfit(profit);
 
     } catch (error) {
-      throw new Error(error);
+      throw error;
     }
   }
 }

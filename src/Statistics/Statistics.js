@@ -35,8 +35,6 @@ class Statistics {
         if (correct === 5 && !isCorrectBonus) this.#history[2] += 1;
         if (correct === 5 && isCorrectBonus) this.#history[3] += 1;
         if (correct === 6) this.#history[4] += 1;
-
-        console.log(this.#history);
     }
 
     allComparision() {
@@ -59,8 +57,7 @@ class Statistics {
     
     getProfit(buyMoney) {
         const winningAmount = this.#getWinningMoney();
-        const profit = winningAmount / Number(buyMoney);
-        console.log(winningAmount, profit);
+        const profit = winningAmount / Number(buyMoney) * 100;
         return profit.toFixed(1);
     }
 }
