@@ -80,12 +80,30 @@ class App {
     }
   }
 
+  async #readBonusNumber(winningSet) {
+    while (true) {
+      Console.print("보너스 번호를 입력해 주세요.");
+      const raw = await Console.readLineAsync();
+      const n = Number(raw?.trim());
+      if (!Number.isInteger(n) || n < 1 || n > 45) {
+        Console.print("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+        continue;
+      }
+      if (winningSet.has(n)) {
+        Console.print("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        continue;
+      }
+      return n;
+    }
+  }
+
   async run() {
     const amount = await this.#readPurchaseAmount();
     const tickets = this.#issueTickets(amount / 1000);
     this.#printPurchase(tickets);
 
     const winningSet = await this.#readWinningNumbers();
+    const bonus = await this.#readBonusNumber(winningSet);
   }
 }
 
