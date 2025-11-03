@@ -9,4 +9,16 @@ describe("Draw 클래스 테스트", () => {
     expect(winningNumbers).toEqual([1, 2, 3, 4, 5, 6]);
     expect(bonusNumber).toBe(7);
   });
+
+  test("예외 테스트: wiinningNumbers - 로또 번호는 숫자여야 합니다.", () => {
+    expect(() => new Draw("1,2,3,4,5,a", "7")).toThrow();
+  });
+
+  test("예외 테스트: wiinningNumbers - 로또 번호는 6개여야 합니다.", () => {
+    expect(() => new Draw("1,2,3,4,5,6,7", "7")).toThrow();
+  });
+
+  test("예외 테스트: wiinningNumbers - 로또 번호는 1과 45 사이의 숫자여야 합니다.", () => {
+    expect(() => new Draw("1,2,3,4,5,60", "7")).toThrow();
+  });
 });
