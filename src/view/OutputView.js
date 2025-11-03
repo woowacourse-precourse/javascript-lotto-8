@@ -18,9 +18,7 @@ class OutputView {
     Console.print(`${MSG.L2_LABEL} - ${rankCounts[1]}개`);
     Console.print(`${MSG.L1_LABEL} - ${rankCounts[0]}개`);
     Console.print(
-      `${MSG.TOTAL_RATE_PREFIX} ${profitRate.toFixed(1)}${
-        MSG.TOTAL_RATE_SUFFIX
-      }`
+      `${MSG.TOTAL_RATE_PREFIX}${profitRate.toFixed(1)}${MSG.TOTAL_RATE_SUFFIX}`
     );
   }
 }
