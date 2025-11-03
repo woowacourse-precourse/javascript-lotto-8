@@ -1,3 +1,5 @@
+import { ERROR_MESSAGE, LOTTO_RULES } from './Constant.js';
+
 class Lotto {
   #numbers;
 
@@ -7,12 +9,29 @@ class Lotto {
   }
 
   #validate(numbers) {
-    if (numbers.length !== 6) {
-      throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
+    if (numbers.length !== LOTTO_RULES.NUMBERS_COUNT) {
+      throw new Error(ERROR_MESSAGE.INVALID_WINNING_NUMBER_COUNT);
+    }
+
+    const isOutOfRange = numbers.some(
+      (number) =>
+        isNaN(number) ||
+        number < LOTTO_RULES.MIN_NUMBER ||
+        number > LOTTO_RULES.MAX_NUMBER,
+    );
+    if (isOutOfRange) {
+      throw new Error(ERROR_MESSAGE.INVALID_NUMBER_RANGE);
+    }
+
+    const uniqueNumbers = new Set(numbers);
+    if (uniqueNumbers.size !== numbers.length) {
+      throw new Error(ERROR_MESSAGE.DUPLICATE_WINNING_NUMBERS);
     }
   }
 
-  // TODO: 추가 기능 구현
+  getNumber() {
+    return [...this.#numbers].sort((a, b) => a - b);  
+  }
 }
 
 export default Lotto;
