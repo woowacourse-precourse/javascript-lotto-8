@@ -1,15 +1,15 @@
 import {Console} from '@woowacourse/mission-utils';
 import {InputView} from '../views/InputView.js';
 import {OutputView} from '../views/OutputView.js';
-import {PurchaseService} from '../services/PurchaseService.js';
 import {LottoService} from '../services/LottoService.js';
 import {ResultService} from '../services/ResultService.js';
+import {RULES} from '../constants/index.js';
 import {validatePurchaseAmount, parseWinningNumbers, validateBonusNumber} from '../utils/validators.js';
 
 export class LottoController {
     async run() {
         const purchaseAmount = await this.#readPurchaseAmountWithRetry();
-        const purchaseCount = PurchaseService.calculateTicketCount(purchaseAmount);
+        const purchaseCount = Math.floor(purchaseAmount / RULES.PRICE_PER_TICKET);
 
         const tickets = LottoService.generateTickets(purchaseCount);
         OutputView.printPurchasedTickets(tickets.map((t) => t.getNumbers()));
