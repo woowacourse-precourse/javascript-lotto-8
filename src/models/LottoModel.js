@@ -49,4 +49,24 @@ export default class LottoModel{
             throw new Error("[ERROR] 보너스 번호는 로또 번호와 중복될 수 없습니다.");
         }
     }
+
+    static countMatchingNumbers(lotto_num, winning_num){
+        return lotto_num.filter(num => winning_num.includes(num)).length;
+    }
+
+    static countWinningTickets(lotto_nums,winning_num,bonus_num,ticket_amount){
+        const RESULT = Array(5).fill(0);
+        for(let i=0;i<ticket_amount;i++){
+            const MATCH_NUM = this.countMatchingNumbers(lotto_nums[i],winning_num);
+            const hasBonus = lotto_nums[i].includes(bonus_num);
+            
+            if (MATCH_NUM === 3) RESULT[0]++;
+            else if (MATCH_NUM=== 4) RESULT[1]++;
+            else if (MATCH_NUM === 5) {
+                if (hasBonus) RESULT[3]++;
+                else RESULT[2]++;
+            } else if (MATCH_NUM === 6) RESULT[4]++;
+        }
+        return RESULT;
+    }
 }
