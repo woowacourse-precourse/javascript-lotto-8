@@ -1,4 +1,5 @@
-import { Console } from "@woowacourse/mission-utils";
+import { Console, Random } from "@woowacourse/mission-utils";
+import Lotto from "./Lotto.js";
 
 class App {
   async #readPurchaseAmount() {
@@ -16,8 +17,28 @@ class App {
     }
   }
 
+  #issueTickets(count) {
+    const tickets = [];
+    for (let i = 0; i < count; i++) {
+      const nums = Random.pickUniqueNumbersInRange(1, 45, 6).sort(
+        (a, b) => a - b
+      );
+      tickets.push(new Lotto(nums));
+    }
+    return tickets;
+  }
+
+  #printPurchase(tickets) {
+    Console.print(`${tickets.length}개를 구매했습니다.`);
+    for (const t of tickets) {
+      Console.print(`[${t.getNumbers().join(", ")}]`);
+    }
+  }
+
   async run() {
     const amount = await this.#readPurchaseAmount();
+    const tickets = this.#issueTickets(amount / 1000);
+    this.#printPurchase(tickets);
   }
 }
 
