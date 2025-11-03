@@ -37,17 +37,15 @@ export class LottoResult {
         }
     }
 
-    getCounts() {
-        return {...this.#counts};
+    getStatistics() {
+        return [...RANKS].reverse().map((rank) => ({
+            match: rank.match, prize: rank.prize, hasBonus: rank.bonus, count: this.#counts[rank.id],
+        }));
     }
 
     getTotalPrize() {
-        let sum = 0;
-        for (const info of RANKS) {
-            const id = info.id;
-            const count = this.#counts[id] ?? 0;
-            sum += info.prize * count;
-        }
-        return sum;
+        return RANKS.reduce((sum, rank) => {
+            return sum + rank.prize * this.#counts[rank.id];
+        }, 0);
     }
 }

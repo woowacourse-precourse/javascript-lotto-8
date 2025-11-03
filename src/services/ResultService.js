@@ -1,7 +1,7 @@
 import {LottoResult} from '../models/LottoResult.js';
 
 export const ResultService = {
-    evaluateResults(tickets, winningNumbers, bonusNumber) {
+    evaluateResults(tickets, winningNumbers, bonusNumber, purchaseAmount) {
         const result = new LottoResult();
 
         for (const ticket of tickets) {
@@ -10,6 +10,10 @@ export const ResultService = {
             result.add(match, bonusMatched);
         }
 
-        return result;
+        const stats = result.getStatistics();
+        const totalPrize = result.getTotalPrize();
+        const yieldRate = ((totalPrize / purchaseAmount) * 100).toFixed(1) + '%';
+
+        return {stats, yield: yieldRate};
     },
 };
