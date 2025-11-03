@@ -1,5 +1,5 @@
-import { RULE } from '../utils/constants';
-import LottoGenerator from './LottoGenerator';
+import { RULE } from '../utils/constants.js';
+import LottoGenerator from './LottoGenerator.js';
 
 class LottoEngine {
   static generateLottos(purchaseAmount) {

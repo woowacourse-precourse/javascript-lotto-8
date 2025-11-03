@@ -1,4 +1,4 @@
-import LottoValidator from './models/LottoValidator';
+import LottoValidator from './models/LottoValidator.js';
 
 class Lotto {
   #numbers;

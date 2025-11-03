@@ -1,4 +1,4 @@
-import { ERROR_MESSAGE, RULE } from '../utils/constants';
+import { ERROR_MESSAGE, RULE } from '../utils/constants.js';
 
 class PurchaseAmountValidator {
   static assertValid(amount) {

@@ -6,7 +6,7 @@ export const MESSAGE = Object.freeze({
 
   // 출력 메시지
   NEW_LINE: '\n',
-  PURCHASE_RESULT: (count) => `${count}개를 구매했습니다.`,
+  PURCHASE_RESULT: (count) => `\n${count}개를 구매했습니다.`,
   LOTTO(numbers) {
     return `[${numbers.join(', ')}]`;
   },
