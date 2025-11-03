@@ -1,4 +1,4 @@
-import { REWARD_RANK, WINNING_AMOUNT } from "../Constant/Constant.js";
+import { REWARD_RANK, WINNING_AMOUNT } from "../../Constant/Constant.js";
 
 class Statistics {
     #winningNumbersLength;

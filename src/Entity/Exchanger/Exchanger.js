@@ -1,5 +1,5 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import ERROR from "../Constant/Error.js";
+import ERROR from "../../Constant/Error.js";
 
 class Exchanger {
     constructor(money) {

@@ -1,4 +1,4 @@
-import ERROR from "../../Constant/Error";
+import ERROR from "../../Constant/Error.js";
 
 class Lotto {
   #numbers;

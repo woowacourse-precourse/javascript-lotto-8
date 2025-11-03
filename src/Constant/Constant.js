@@ -7,3 +7,4 @@ export const WINNING_AMOUNT = {
     FOURTH: 50000,
     FIFTH: 5000,
 }
+export const WINNING_AND_BONUS_NUMBER_COUNT = 7;
