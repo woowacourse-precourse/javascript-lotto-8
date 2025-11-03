@@ -10,12 +10,11 @@ class App {
     try {
       const costMessage = await InputView.readCost();
       const costInstance = new Cost(costMessage);
-      const { cost } = costInstance;
+      const { count } = costInstance;
 
       const {
-        count, numbers, winningResults, returnOnInvestment,
+        numbers, winningResults, returnOnInvestment,
       } = {
-        count: 8,
         numbers: [
           [8, 21, 23, 41, 42, 43],
           [3, 5, 11, 16, 32, 38],
