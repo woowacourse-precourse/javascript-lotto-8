@@ -1,6 +1,7 @@
 import { Console } from '@woowacourse/mission-utils';
 
 import InputView from './InputView.js';
+import OutputView from './OutputView.js';
 
 class App {
   async run() {
@@ -29,29 +30,11 @@ class App {
         returnOnInvestment: 62.5,
       };
 
-      Console.print(`${count}개를 구매했습니다.`);
+      OutputView.printCount(count);
+      OutputView.printNumbers(numbers);
 
-      numbers
-        .map((nums) => `[${nums.join(', ')}]`)
-        .forEach((item) => {
-          Console.print(item);
-        });
-
-      const winningResultMessages = [
-        (winningResult) => `3개 일치 (5,000원) - ${winningResult}개`,
-        (winningResult) => `4개 일치 (50,000원) - ${winningResult}개`,
-        (winningResult) => `5개 일치 (1,500,000원) - ${winningResult}개`,
-        (winningResult) => `5개 일치, 보너스 볼 일치 (30,000,000원) - ${winningResult}개`,
-        (winningResult) => `6개 일치 (2,000,000,000원) - ${winningResult}개`,
-      ];
-
-      winningResults
-        .map((winningResult, index) => winningResultMessages[index](winningResult))
-        .forEach((item) => {
-          Console.print(item);
-        });
-
-      Console.print(`총 수익률은 ${returnOnInvestment}%입니다.`);
+      OutputView.printWinningResults(winningResults);
+      OutputView.printReturnOnInvestment(returnOnInvestment);
     } catch (err) {
       Console.print(`[ERROR] ${err}`);
     }
