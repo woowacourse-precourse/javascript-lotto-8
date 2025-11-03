@@ -93,9 +93,15 @@ export default class Validator {
       throw new Error("[ERROR] 보너스 번호는 숫자여야 합니다.");
   }
 
+  static validateBonusIsInteger(bonusRaw) {
+    if (!Number.isInteger(bonusRaw))
+      throw new Error("[ERROR] 보너스 번호는 정수여야 합니다.");
+  }
+
   static validBonusNumberInput(bonusRaw, winningNumbers) {
     this.validateBonusNotEmpty(bonusRaw);
     this.validateBonusSingleValue(bonusRaw);
     this.validateBonusIsNumber(bonusRaw);
+    this.validateBonusIsInteger(bonusRaw);
   }
 }
