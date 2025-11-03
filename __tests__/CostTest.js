@@ -38,4 +38,12 @@ describe('Cost 클래스 테스트', () => {
 
     expect(() => new Cost(costMessage)).toThrow();
   });
+
+  test("예외 테스트: 추첨 횟수로 딱 나누어지지 않는 경우", () => {
+    const costMessage = '1100';
+
+    mockCost(costMessage);
+
+    expect(() => new Cost(costMessage)).toThrow();
+  });
 });
