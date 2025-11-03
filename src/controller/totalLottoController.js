@@ -6,11 +6,6 @@ import WinningNumbers from "../model/WinningNumbers.js";
 
 const Console = MissionUtils.Console;
 
-/**
- * 
- * @param {TotalLotto} totalLotto 
- * @param {Number} totalNumber 
- */
 export function setLottos(totalLotto, totalNumber) {
   const lottos = [];
 
@@ -57,12 +52,6 @@ export function getTotalWin(gameResult) {
   return totalWin;
 }
 
-/**
- * 
- * @param {Array} totalWin 
- * @param {TotalLotto} totalLotto 
- * @returns 
- */
 export function getGainRate(totalWin, totalLotto) {
   let totalGain = 0;
 
@@ -72,14 +61,17 @@ export function getGainRate(totalWin, totalLotto) {
   totalGain += 30000000 * totalWin[3];
   totalGain += 2000000000 * totalWin[4];
 
-  return totalGain/(totalLotto.getTotalNumber()*10);
+  const originRate = totalGain/(totalLotto.getTotalNumber()*10);
+
+  if ((originRate * 10) % 1 != 0) return originRate.toFixed(2);
+  return originRate;
 }
 
 export async function inputMoney(line) {
   while (true) {
     try {
       const money = await Console.readLineAsync(line);
-      const totalLotto = new TotalLotto(Number(money));
+      const totalLotto = new TotalLotto(Number.parseInt(money));
       
       return totalLotto;
     } catch (error) {
