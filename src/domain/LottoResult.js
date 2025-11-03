@@ -29,14 +29,14 @@ class LottoResult {
   }
 
   #countMatches(lotto) {
-    return lotto
-      .getNumbers()
-      .filter((num) => this.winningNumbers.includes(num)).length;
+    return lotto.getNumbers().filter((num) => this.winningNumbers.includes(num))
+      .length;
   }
 
   #determineRank(matchCount, lotto) {
     if (matchCount === PRIZE.FIRST.MATCH) return 'FIRST';
-    if (matchCount === PRIZE.SECOND.MATCH && this.#isBonusMatched(lotto)) return 'SECOND';
+    if (matchCount === PRIZE.SECOND.MATCH && this.#isBonusMatched(lotto))
+      return 'SECOND';
     if (matchCount === PRIZE.THIRD.MATCH) return 'THIRD';
     if (matchCount === PRIZE.FOURTH.MATCH) return 'FOURTH';
     if (matchCount === PRIZE.FIFTH.MATCH) return 'FIFTH';
