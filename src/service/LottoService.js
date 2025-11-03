@@ -1,13 +1,16 @@
 import { Random } from "@woowacourse/mission-utils";
 import Lotto from "../Lotto.js";
+import { LOTTO } from "../constants/Const.js";
 
 class LottoService {
   issueTickets(count) {
     const tickets = [];
     for (let i = 0; i < count; i++) {
-      const nums = Random.pickUniqueNumbersInRange(1, 45, 6).sort(
-        (a, b) => a - b
-      );
+      const nums = Random.pickUniqueNumbersInRange(
+        LOTTO.MIN,
+        LOTTO.MAX,
+        LOTTO.SIZE
+      ).sort((a, b) => a - b);
       tickets.push(new Lotto(nums));
     }
     return tickets;
@@ -20,11 +23,11 @@ class LottoService {
   }
 
   decideRank(matchCount, hasBonus) {
-    if (matchCount === 6) return 0;
-    if (matchCount === 5 && hasBonus) return 1;
-    if (matchCount === 5) return 2;
-    if (matchCount === 4) return 3;
-    if (matchCount === 3) return 4;
+    if (matchCount === 6) return 0; // 1등
+    if (matchCount === 5 && hasBonus) return 1; // 2등
+    if (matchCount === 5) return 2; // 3등
+    if (matchCount === 4) return 3; // 4등
+    if (matchCount === 3) return 4; // 5등
     return -1;
   }
 
@@ -40,9 +43,8 @@ class LottoService {
   }
 
   getTotalPrize(rankCounts) {
-    const prizes = [2000000000, 30000000, 1500000, 50000, 5000];
     let sum = 0;
-    for (let i = 0; i < 5; i++) sum += rankCounts[i] * prizes[i];
+    for (let i = 0; i < 5; i++) sum += rankCounts[i] * LOTTO.PRIZES[i];
     return sum;
   }
 
