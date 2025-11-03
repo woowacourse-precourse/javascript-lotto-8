@@ -1,5 +1,8 @@
 import { Random } from '@woowacourse/mission-utils';
-import { LOTTO_ERROR_MESSAGES, GAME_PARAMETER } from './Constants.js';
+import {
+  LOTTO_ERROR_MESSAGES,
+  GAME_PARAMETER,
+} from '../constants/Constants.js';
 
 class Lotto {
   #numbers;
@@ -27,7 +30,11 @@ class Lotto {
   }
 
   #randomPicker() {
-    const numbers = Random.pickUniqueNumbersInRange(GAME_PARAMETER.MIN_LOTTO_RANGE, GAME_PARAMETER.MAX_LOTTO_RANGE, GAME_PARAMETER.LOTTO_NUMBERS_COUNT);
+    const numbers = Random.pickUniqueNumbersInRange(
+      GAME_PARAMETER.MIN_LOTTO_RANGE,
+      GAME_PARAMETER.MAX_LOTTO_RANGE,
+      GAME_PARAMETER.LOTTO_NUMBERS_COUNT
+    );
     return numbers;
   }
 }

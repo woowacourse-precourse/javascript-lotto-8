@@ -1,4 +1,4 @@
-import { GAME_PARAMETER, INVESTMENT_ERROR_MESSAGES, MAIN_NUMBERS_ERROR_MESSAGES, BONUS_NUMBER_ERROR_MESSAGES } from './Constants.js';
+import { GAME_PARAMETER, INVESTMENT_ERROR_MESSAGES, MAIN_NUMBERS_ERROR_MESSAGES, BONUS_NUMBER_ERROR_MESSAGES } from '../constants/Constants.js';
 
 class Validator {
     static validateInvestment(input) {

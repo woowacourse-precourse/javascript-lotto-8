@@ -1,5 +1,5 @@
 import { Console } from '@woowacourse/mission-utils';
-import { INPUT_MESSAGES } from './Constants.js';
+import { INPUT_MESSAGES } from '../constants/Constants.js';
 
 class InputView {
     static async readInvestment() {

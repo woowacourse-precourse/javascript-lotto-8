@@ -1,4 +1,4 @@
-import Validator from '../src/Validator';
+import Validator from '../src/utils/Validator';
 
 describe('로또 구매 비용의 입력이 특이한 경우', () => {
     test('로또 구매 비용이 숫자가 아닌 경우 예외를 발생시킨다.', () => {

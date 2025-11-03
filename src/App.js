@@ -1,5 +1,5 @@
-import GameController from './GameController.js';
-import OutputView from './OutputView.js';
+import GameController from './controller/GameController.js';
+import OutputView from './view/OutputView.js';
 
 class App {
   async run() {

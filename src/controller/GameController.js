@@ -1,7 +1,7 @@
-import Game from './Game.js';
-import InputView from './InputView.js';
-import OutputView from './OutputView.js';
-import Validator from './Validator.js';
+import Game from '../model/Game.js';
+import InputView from '../view/InputView.js';
+import OutputView from '../view/OutputView.js';
+import Validator from '../utils/Validator.js';
 
 class GameController {
     #game;

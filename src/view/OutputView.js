@@ -1,5 +1,5 @@
 import { Console } from '@woowacourse/mission-utils';
-import { PRIZE_MONEY, OUTPUT_MESSAGES } from './Constants.js';
+import { PRIZE_MONEY, OUTPUT_MESSAGES } from '../constants/Constants.js';
 
 class OutputView {
     static printGame(numbers) {
