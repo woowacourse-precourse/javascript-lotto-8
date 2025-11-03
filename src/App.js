@@ -16,7 +16,7 @@ class App {
     for (let i = 0; i < lottoPaper; i++) {
       const lotto = new Lotto();
       lottos.push(lotto); // 이 부분이 없으면 최종적으로 마지막 번호 배열만 저장됨 (로또 번호 비교 불가)
-      Console.print(`[${lotto.getNumbers()}]`); // getter가 없으면 generateLottoNumArr를 두 번 호출하게 되어서 출력된 이후 랜덤 숫자가 바뀜
+      Console.print(`[${lotto.getNumbers().join(", ")}]`); // getter가 없으면 generateLottoNumArr를 두 번 호출하게 되어서 출력된 이후 랜덤 숫자가 바뀜
     }
 
     // 사용자 입력 2 - 당첨 번호, 보너스 번호
@@ -89,11 +89,13 @@ class App {
           rankCounts[0]++;
       }
     }
-    Console.print(`3개 일치 (5,000원) - ${rankCounts[5]}`);
-    Console.print(`4개 일치 (50,000원) - ${rankCounts[4]}`);
-    Console.print(`5개 일치 (1,500,000원) - ${rankCounts[3]}`);
-    Console.print(`5개 일치, 보너스 볼 일치 (30,000,000원) - ${rankCounts[2]}`);
-    Console.print(`6개 일치 (2,000,000,000원) - ${rankCounts[1]}`);
+    Console.print(`3개 일치 (5,000원) - ${rankCounts[5]}개`);
+    Console.print(`4개 일치 (50,000원) - ${rankCounts[4]}개`);
+    Console.print(`5개 일치 (1,500,000원) - ${rankCounts[3]}개`);
+    Console.print(
+      `5개 일치, 보너스 볼 일치 (30,000,000원) - ${rankCounts[2]}개`
+    );
+    Console.print(`6개 일치 (2,000,000,000원) - ${rankCounts[1]}개`);
 
     // 조건 처리 3
     let totalReward = 0;
