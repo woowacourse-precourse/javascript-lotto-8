@@ -9,8 +9,7 @@ class Draw {
     this.#valdateBonusNumber(bonusNumber);
     this.bonusNumber = this.#parseBonusNumber(bonusNumber);
 
-    this.winningResults = [1, 0, 0, 0, 0];
-    this.returnOnInvestment = 62.5;
+    this.#draw();
   }
 
   #isNumber(value){
@@ -46,6 +45,11 @@ class Draw {
 
   #parseBonusNumber(bonusNumber) {
     return Number(bonusNumber)
+  }
+
+  #draw() {
+    this.winningResults = [1, 0, 0, 0, 0];
+    this.returnOnInvestment = 62.5;
   }
 }
 
