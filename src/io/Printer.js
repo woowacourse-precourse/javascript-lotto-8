@@ -6,10 +6,7 @@ import {
     PRIZE_TABLE,
     PRIZE_KEYS
 } from "../utils/Constants.js";
-import {
-    formatNumber,
-    formatPercent
-} from "../utils/Formatter.js";
+import Formatter from '../utils/Formatter.js';
 
 export const printBought = (count) => {
     Console.print(`${count}${MESSAGE.BOUGHT_PREFIX}`);
@@ -29,14 +26,29 @@ export const printStats = (tally) => {
             label
         } = PRIZE_TABLE[key];
         const count = tally[key] || 0;
-        Console.print(`${lable} - ${count}개`);
+        Console.print(`${label} - ${count}개`);
     }
 }
 
 export const printROI = (roi) => {
-    Console.print(`${MESSAGE.ROI_PREFIX}${formatPercent(roi)}${MESSAGE.ROT_SUFFIX}`);
+    Console.print(`${MESSAGE.ROI_PREFIX}${Formatter.prercent(roi)}${MESSAGE.ROT_SUFFIX}`);
 }
 
 export const printError = (e) => {
     Console.print(e.message);
+}
+
+export const askMoney = async () => {
+    const input = await Console.readLineAsync(MESSAGE.ASK_MONEY);
+    return input;
+}
+
+export const askWinnig = async () => {
+    const input = await Console.readLineAsync(MESSAGE.ASK_WINNIG);
+    return input; 
+}
+
+export const askBonus = async () => {
+    const input = await Console.readLineAsync(MESSAGE.ASK_BONUS);
+    return input;
 }
