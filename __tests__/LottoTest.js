@@ -76,4 +76,20 @@ describe('Lotto 클래스 인스턴스 메서드 (당첨 확인)', () => {
       expect(lotto.match(winningNumbers)).toBe(0);
     });
   });
+
+  describe('hasBonus(bonusNumber)', () => {
+    test('로또 번호에 보너스 번호가 포함되어 있으면 true를 반환한다.', () => {
+      // given
+      const bonusNumber = 6;
+      // when & then
+      expect(lotto.hasBonus(bonusNumber)).toBe(true);
+    });
+
+    test('로또 번호에 보너스 번호가 포함되어 있지 않으면 false를 반환한다.', () => {
+      // given
+      const bonusNumber = 7;
+      // when & then
+      expect(lotto.hasBonus(bonusNumber)).toBe(false);
+    });
+  });
 });
