@@ -97,6 +97,12 @@ class App {
     }
   }
 
+  #countMatch(nums, winningSet) {
+    let m = 0;
+    for (const n of nums) if (winningSet.has(n)) m++;
+    return m;
+  }
+
   async run() {
     const amount = await this.#readPurchaseAmount();
     const tickets = this.#issueTickets(amount / 1000);
