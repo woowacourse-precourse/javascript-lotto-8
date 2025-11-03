@@ -25,7 +25,7 @@ class App {
     // 발행한 로또 수량 및 번호 출력
     const lottoBasket = []
    
-    for(let i = 0; i<=lottoCount; i++){
+    for(let i = 0; i<lottoCount; i++){
       const randomLotto =  MissionUtils.Random.pickUniqueNumbersInRange(1, 45, 6);
       const sortedLotto = randomLotto.sort((a,b)=>a-b);
       lottoBasket.push(sortedLotto)
@@ -73,8 +73,32 @@ class App {
     }
     Console.print(``);
 
-    Console.print(`당첨 통계`);
-    Console.print(`---`);
+
+    // 당첨 통계 출력
+    const results = {3:0,4:0,5:0,'5b':0,6:0};
+    for( let lotto of lottoBasket){
+      const matchCount = lotto.filter(num => numbers.includes(num)).length;
+      const hasBonus = lotto.includes(Number(bonusWinnig));
+
+      if(matchCount === 3) results[3] += 1;
+       else if(matchCount === 4) results[4] += 1;
+       else if(matchCount === 5 && hasBonus) results['5b'] += 1;
+       else if(matchCount === 5) results[5] += 1;
+       else if(matchCount === 6) results[6] += 1;
+    }
+
+    Console.print('\n당첨 통계');
+    Console.print('---');
+    Console.print(`3개 일치 (5,000원) - ${results[3]}개`);
+    Console.print(`4개 일치 (50,000원) - ${results[4]}개`);
+    Console.print(`5개 일치 (1,500,000원) - ${results[5]}개`);
+    Console.print(`5개 일치, 보너스 볼 일치 (30,000,000원) - ${results['5b']}개`);
+    Console.print(`6개 일치 (2,000,000,000원) - ${results[6]}개`);
+    
+    // 수익률 계산 및 출력
+    const totalPrize = results[3]*5000 + results[4]*50000 + results[5]*1500000 + results['5b']*30000000 + results[6]*2000000000;
+    const profitRate = ((totalPrize / lottoInput) * 100).toFixed(2);
+    Console.print(`\n총 수익률은 ${profitRate}%입니다.`);
   }
 }
 
