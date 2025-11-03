@@ -122,6 +122,12 @@ class App {
     }
     return counts;
   }
+  #getTotalPrize(rankCounts) {
+    const prizes = [2000000000, 30000000, 1500000, 50000, 5000];
+    let sum = 0;
+    for (let i = 0; i < 5; i++) sum += rankCounts[i] * prizes[i];
+    return sum;
+  }
 
   async run() {
     const amount = await this.#readPurchaseAmount();
