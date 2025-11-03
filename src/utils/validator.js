@@ -1,10 +1,37 @@
 import { ERROR } from '../constants/error.js';
 import { LOTTO } from '../constants/lotto.js';
 
+const isNotNumber = (value) => Number.isNaN(Number(value));
+const isOutOfRange = (num) => num < 1 || num > 45;
+
+/**
+ * 공통 유효성 검사 함수
+ */
+const validateNumbers = (numbers, expectedLength = 6) => {
+  if (numbers.length !== expectedLength) {
+    throw new Error(ERROR.INVALID_WINNING_COUNT);
+  }
+
+  if (numbers.some(isNotNumber)) {
+    throw new Error(ERROR.NOT_A_NUMBER);
+  }
+
+  if (numbers.some(isOutOfRange)) {
+    throw new Error(ERROR.INVALID_NUMBER_RANGE);
+  }
+
+  if (new Set(numbers).size !== numbers.length) {
+    throw new Error(ERROR.DUPLICATED_NUMBER);
+  }
+};
+
+/**
+ * 구입 금액 검증
+ */
 const validatePurchaseAmount = (input) => {
   const amount = Number(input);
 
-  if (Number.isNaN(amount)) {
+  if (isNotNumber(amount)) {
     throw new Error(ERROR.NOT_A_NUMBER);
   }
 
@@ -15,40 +42,30 @@ const validatePurchaseAmount = (input) => {
   return amount;
 };
 
+/**
+ * 당첨 번호 검증
+ */
 const validateWinningNumbers = (input) => {
   const numbers = input.split(',').map((num) => Number(num.trim()));
-
-  if (numbers.length !== 6) {
-    throw new Error(ERROR.INVALID_WINNING_COUNT);
-  }
-
-  if (numbers.some((num) => Number.isNaN(num))) {
-    throw new Error(ERROR.NOT_A_NUMBER);
-  }
-
-  const isOutOfRange = numbers.some((num) => num < 1 || num > 45);
-  if (isOutOfRange) {
-    throw new Error(ERROR.INVALID_NUMBER_RANGE);
-  }
-
-  const hasDuplicates = new Set(numbers).size !== numbers.length;
-  if (hasDuplicates) {
-    throw new Error(ERROR.DUPLICATED_NUMBER);
-  }
-
+  validateNumbers(numbers);
   return numbers;
 };
 
+/**
+ * 보너스 번호 검증
+ */
 const validateBonusNumber = (bonusNumber, winningNumbers) => {
-  if (Number.isNaN(bonusNumber)) {
+  const number = Number(bonusNumber);
+
+  if (isNotNumber(number)) {
     throw new Error(ERROR.NOT_A_NUMBER);
   }
 
-  if (bonusNumber < 1 || bonusNumber > 45) {
+  if (isOutOfRange(number)) {
     throw new Error(ERROR.INVALID_NUMBER_RANGE);
   }
 
-  if (winningNumbers.includes(bonusNumber)) {
+  if (winningNumbers.includes(number)) {
     throw new Error(ERROR.DUPLICATED_BONUS);
   }
 };
