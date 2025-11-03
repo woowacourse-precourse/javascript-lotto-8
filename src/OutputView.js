@@ -10,7 +10,7 @@ class OutputView {
     }
     static printGame(numbers) {
         const count = numbers.length;
-        Console.print(`${count}개를 구매했습니다.`);
+        Console.print(`\n${count}개를 구매했습니다.`);
         numbers.forEach(number => {
             const each = number.join(', ')
             Console.print(`[${each}]`);
