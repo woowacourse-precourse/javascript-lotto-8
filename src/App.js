@@ -5,6 +5,7 @@ class App {
     try {
       const purchaseAmount = await this.readPurchaseAmount();
       const winningNumbers = await this.readWinningNumbers();
+      const bonusNumber = await this.readBonusNumber(winningNumbers);
     } catch (error) {
       Console.print(error.message);
     }
@@ -82,6 +83,43 @@ class App {
     const uniqueNumbers = new Set(numbers);
     if (uniqueNumbers.size !== numbers.length) {
       throw new Error("[ERROR] 당첨 번호는 중복될 수 없습니다.");
+    }
+  }
+
+  async readBonusNumber(winningNumbers) {
+    const input = await Console.readLineAsync("보너스 번호를 입력해 주세요.\n");
+    const bonusNumber = this.parseBonusNumber(input);
+    this.validateBonusNumber(bonusNumber, winningNumbers);
+    return bonusNumber;
+  }
+
+  parseBonusNumber(input) {
+    const trimmed = input.trim();
+    const number = Number(trimmed);
+    this.validateBonusNumberFormat(number);
+    return number;
+  }
+
+  validateBonusNumberFormat(number) {
+    if (isNaN(number)) {
+      throw new Error("[ERROR] 보너스 번호는 숫자여야 합니다.");
+    }
+  }
+
+  validateBonusNumber(bonusNumber, winningNumbers) {
+    this.validateBonusNumberRange(bonusNumber);
+    this.validateBonusNumberDuplicate(bonusNumber, winningNumbers);
+  }
+
+  validateBonusNumberRange(bonusNumber) {
+    if (bonusNumber < 1 || bonusNumber > 45) {
+      throw new Error("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+    }
+  }
+
+  validateBonusNumberDuplicate(bonusNumber, winningNumbers) {
+    if (winningNumbers.includes(bonusNumber)) {
+      throw new Error("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
     }
   }
 }
