@@ -1,7 +1,7 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import { InputView, ResultView } from "../view/index.js";
 import { LOTTO } from "../constants/index.js";
-import { Draw, Lotto, User } from "../models/index.js";
+import { Draw, Lotto, User, Result } from "../models/index.js";
 import {
   PurchaseAmountValidator,
   LottoNumbersValidator,
@@ -25,6 +25,8 @@ export class GameController {
       this.#resultView.printLottos(user.getTickets());
 
       await this.#processDraw();
+
+      this.#processResults(user);
     } catch (error) {
       MissionUtils.Console.print(error.message);
     }
@@ -75,5 +77,11 @@ export class GameController {
     const validator = new BonusNumberValidator();
     validator.validateBonusNumber(input, winningNumbers);
     return Number(input);
+  }
+
+  #processResults(user) {
+    const result = new Result(user.getTickets(), this.#draw);
+    const returnRate = result.getReturnRate(user.getPurchaseAmount());
+    this.#resultView.printResults(result.getResults(), returnRate);
   }
 }
