@@ -27,6 +27,9 @@ class App {
         returnOnInvestment: 62.5,
       };
 
+      const winningNumbersMessage = await InputView.readWinningNumbers();
+      const bonusNumberMessage = await InputView.readBonusNumbers();
+
       OutputView.printWinningResults(winningResults);
       OutputView.printReturnOnInvestment(returnOnInvestment);
     } catch (err) {
