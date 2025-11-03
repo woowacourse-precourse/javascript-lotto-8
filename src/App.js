@@ -3,7 +3,7 @@ import OutputView from './View/OutputView.js';
 import TicketMachine from './model/TicketMachine.js';
 import WinningLotto from './model/WinningLotto.js';
 import Lotto from './model/Lotto.js';
-import Validator from './utils/Validator.js';
+import Validator from './utils/validator.js';
 import { MissionUtils } from '@woowacourse/mission-utils';
 
 const LOTTO_PRICE = 1000;
