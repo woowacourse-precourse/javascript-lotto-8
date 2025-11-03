@@ -1,13 +1,9 @@
-import Lotto from '../Lotto.js';
-import { validateBonusNumber } from '../utils/validators.js';
-
 class WinningNumbers {
   #lotto;
   #bonusNumber;
 
-  constructor(numbers, bonusNumber) {
-    this.#lotto = new Lotto(numbers);
-    validateBonusNumber(bonusNumber, numbers);
+  constructor(lotto, bonusNumber) {
+    this.#lotto = lotto;
     this.#bonusNumber = bonusNumber;
   }
 
@@ -16,7 +12,7 @@ class WinningNumbers {
   }
 
   getBonusNumber() {
-    return this.#bonusNumber;
+    return this.#bonusNumber.getNumber();
   }
 }
 
