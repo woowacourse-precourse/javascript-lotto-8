@@ -24,8 +24,21 @@ describe("Draw 클래스 테스트", () => {
     });
     const { winningResults } = drawnInstance;
 
-    console.log(winningResults)
     expect(winningResults).toEqual([1, 0, 1, 1, 0]);
+  });
+
+  test("뽑은 로또 번호를 set 한다", () => {
+    const drawnInstance = new Draw({
+      drawnNumber: { winning: "1,2,3,4,5,6", bonus: "7" },
+      tickets: [
+        [1, 2, 3, 4, 5, 6],
+      ],
+    });
+    const { tickets } = drawnInstance;
+
+    expect(tickets).toEqual([
+      [1, 2, 3, 4, 5, 6],
+    ]);
   });
 
   test("예외 테스트: wiinningNumbers - 로또 번호는 숫자여야 합니다.", () => {
