@@ -8,15 +8,16 @@ import OutputView from '../views/OutputView.js';
 
 class LottoController {
   static async start() {
-    const purchaseAmount = await this.readPurchaseAmountUntilValid();
-    OutputView.printPurchaseCount(purchaseAmount);
+    const purchaseAmount = await this.#handlePurchasePhase();
+    const { winningLotto, bonusNumber } = await this.#handleWinningPhase();
 
-    const lottos = LottoEngine.generateLottos(purchaseAmount);
-    OutputView.printLottos(lottos);
+    const resultStats = LottoEngine.calculateResult(
+      this.lottos,
+      winningLotto,
+      bonusNumber
+    );
 
-    const winningLotto = await this.readWinningLottoNumbersUntilValid();
-    const bonusNumber = await this.readBonusNumberUntilValid(winningLotto);
-    console.log(bonusNumber);
+    this.#handleResultPhase(resultStats, purchaseAmount);
   }
 
   /**
@@ -71,6 +72,32 @@ class LottoController {
   static async readBonusNumberUntilValid(winningLotto) {
     const validationFn = () => this.validateAndGetBonusNumber(winningLotto);
     return await this.#retryOnFailure(validationFn);
+  }
+
+  static async #handlePurchasePhase() {
+    const purchaseAmount = await this.readPurchaseAmountUntilValid();
+    OutputView.printPurchaseCount(purchaseAmount);
+
+    this.lottos = LottoEngine.generateLottos(purchaseAmount);
+    OutputView.printLottos(this.lottos);
+
+    return purchaseAmount;
+  }
+
+  static async #handleWinningPhase() {
+    const winningLotto = await this.readWinningLottoNumbersUntilValid();
+    const bonusNumber = await this.readBonusNumberUntilValid(winningLotto);
+    return { winningLotto, bonusNumber };
+  }
+
+  static #handleResultPhase(resultStats, purchaseAmount) {
+    OutputView.printResult(resultStats);
+
+    const profitRate = LottoEngine.calculateProfitRate(
+      resultStats,
+      purchaseAmount
+    );
+    OutputView.printProfitRate(profitRate);
   }
 }
 
