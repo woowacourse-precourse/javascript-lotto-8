@@ -7,7 +7,9 @@ const OutputView = {
 
     Console.print(`${lottoBundle.size()}개를 구매했습니다.`);
 
-    lottoBundle.forEach((lotto) => Console.print(lotto.getNumbers()));
+    lottoBundle.forEach((lotto) =>
+      Console.print(`[${lotto.getNumbers().join(", ")}]`)
+    );
 
     this.printLineBreak();
   },

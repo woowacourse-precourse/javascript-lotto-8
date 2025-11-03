@@ -1,3 +1,4 @@
+import { Console } from "@woowacourse/mission-utils";
 import LottoBundle from "./model/LottoBundle.js";
 import Result from "./model/Result.js";
 import LottoJudge from "./service/LottoJudge.js";
@@ -7,25 +8,29 @@ import OutputView from "./view/OutputView.js";
 
 class App {
   async run() {
-    const purchaseAmount = await InputView.readPurchaseAmount();
-    const lottoMachine = new LottoMachine(purchaseAmount);
-    const lottoBundle = new LottoBundle(lottoMachine.getLottos());
+    try {
+      const purchaseAmount = await InputView.readPurchaseAmount();
+      const lottoMachine = new LottoMachine(purchaseAmount);
+      const lottoBundle = new LottoBundle(lottoMachine.getLottos());
 
-    OutputView.printLottoBundle(lottoBundle);
+      OutputView.printLottoBundle(lottoBundle);
 
-    const winningNumbers = await InputView.readWinningNumbers();
-    OutputView.printLineBreak();
-    const bonusNumber = await InputView.readBonusNumber();
+      const winningNumbers = await InputView.readWinningNumbers();
+      OutputView.printLineBreak();
+      const bonusNumber = await InputView.readBonusNumber();
 
-    const lottoJudge = new LottoJudge(winningNumbers, bonusNumber);
-    const result = new Result();
+      const lottoJudge = new LottoJudge(winningNumbers, bonusNumber);
+      const result = new Result();
 
-    result.calculate(lottoBundle, lottoJudge);
-    const rankCounts = result.getRankCounts();
-    const profitRate = result.getProfitRate(purchaseAmount);
+      result.calculate(lottoBundle, lottoJudge);
+      const rankCounts = result.getRankCounts();
+      const profitRate = result.getProfitRate(purchaseAmount);
 
-    OutputView.printResult(rankCounts);
-    OutputView.printProfitRate(profitRate);
+      OutputView.printResult(rankCounts);
+      OutputView.printProfitRate(profitRate);
+    } catch (error) {
+      Console.print(error.message);
+    }
   }
 }
 
