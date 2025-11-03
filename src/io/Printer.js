@@ -6,17 +6,17 @@ import {
     PRIZE_TABLE,
     PRIZE_KEYS
 } from "../utils/Constants.js";
-import Formatter from '../utils/Formatter.js';
+import * as Formatter from '../utils/Formatter.js';
 
-export const printBought = (count) => {
+export const bought = (count) => {
     Console.print(`${count}${MESSAGE.BOUGHT_PREFIX}`);
 }
 
-export const printTickets = (tickets) => {
-    tickets.forEach((t) => Console.print(t));
+export const tickets = (tickets) => {
+    tickets.forEach((t) => Console.print(Formatter.numbers(t.numbers)));
 }
 
-export const printStats = (tally) => {
+export const stats = (tally) => {
     Console.print("");
     Console.print(MESSAGE.STATS_TITLE);
     Console.print(MESSAGE.DIVDER);
@@ -30,11 +30,11 @@ export const printStats = (tally) => {
     }
 }
 
-export const printROI = (roi) => {
-    Console.print(`${MESSAGE.ROI_PREFIX}${Formatter.prercent(roi)}${MESSAGE.ROT_SUFFIX}`);
+export const roi = (roi) => {
+    Console.print(`${MESSAGE.ROI_PREFIX}${Formatter.percent(roi)}${MESSAGE.ROT_SUFFIX}`);
 }
 
-export const printError = (e) => {
+export const error = (e) => {
     Console.print(e.message);
 }
 
