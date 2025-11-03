@@ -1,24 +1,27 @@
 import { Console } from "@woowacourse/mission-utils";
+import { MSG } from "../constants/Const.js";
 
 class OutputView {
   static printPurchase(tickets) {
-    Console.print(`${tickets.length}개를 구매했습니다.`);
+    Console.print(`${tickets.length}${MSG.PURCHASE_SUFFIX}`);
     for (const t of tickets) {
       Console.print(`[${t.getNumbers().join(", ")}]`);
     }
   }
 
   static printStatistics(rankCounts, profitRate) {
-    Console.print("당첨 통계");
-    Console.print("---");
-    Console.print(`3개 일치 (5,000원) - ${rankCounts[4]}개`);
-    Console.print(`4개 일치 (50,000원) - ${rankCounts[3]}개`);
-    Console.print(`5개 일치 (1,500,000원) - ${rankCounts[2]}개`);
+    Console.print(MSG.STATS_TITLE);
+    Console.print(MSG.STATS_SEPARATOR);
+    Console.print(`${MSG.L3_LABEL} - ${rankCounts[4]}개`);
+    Console.print(`${MSG.L4_LABEL} - ${rankCounts[3]}개`);
+    Console.print(`${MSG.L5_LABEL} - ${rankCounts[2]}개`);
+    Console.print(`${MSG.L2_LABEL} - ${rankCounts[1]}개`);
+    Console.print(`${MSG.L1_LABEL} - ${rankCounts[0]}개`);
     Console.print(
-      `5개 일치, 보너스 볼 일치 (30,000,000원) - ${rankCounts[1]}개`
+      `${MSG.TOTAL_RATE_PREFIX} ${profitRate.toFixed(1)}${
+        MSG.TOTAL_RATE_SUFFIX
+      }`
     );
-    Console.print(`6개 일치 (2,000,000,000원) - ${rankCounts[0]}개`);
-    Console.print(`총 수익률은 ${profitRate}%입니다.`);
   }
 }
 
