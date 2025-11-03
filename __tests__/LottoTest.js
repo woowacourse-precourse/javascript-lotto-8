@@ -43,3 +43,37 @@ describe("로또 클래스 테스트", () => {
     }).not.toThrow();
   });
 });
+
+describe('Lotto 클래스 인스턴스 메서드 (당첨 확인)', () => {
+  let lotto;
+
+  beforeEach(() => {
+    lotto = new Lotto([1, 2, 3, 4, 5, 6]);
+  });
+
+  describe('match(winningNumbers)', () => {
+    test('당첨 번호와 6개 일치하면 6을 반환한다.', () => {
+      // given
+      const winningNumbers = [1, 2, 3, 4, 5, 6];
+
+      // when & then
+      expect(lotto.match(winningNumbers)).toBe(6);
+    });
+
+    test('당첨 번호와 3개 일치하면 3을 반환한다.', () => {
+      // given
+      const winningNumbers = [1, 2, 3, 7, 8, 9];
+
+      // when & then
+      expect(lotto.match(winningNumbers)).toBe(3);
+    });
+
+    test('당첨 번호와 0개 일치하면 0을 반환한다.', () => {
+      // given
+      const winningNumbers = [7, 8, 9, 10, 11, 12];
+      
+      // when & then
+      expect(lotto.match(winningNumbers)).toBe(0);
+    });
+  });
+});

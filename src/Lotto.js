@@ -32,6 +32,14 @@ class Lotto {
   getNumber() {
     return [...this.#numbers].sort((a, b) => a - b);  
   }
+
+  match(winningNumbers) {
+    const matchedCount = this.#numbers.filter((number) =>
+      winningNumbers.includes(number),
+    ).length;
+
+    return matchedCount;
+  }
 }
 
 export default Lotto;
