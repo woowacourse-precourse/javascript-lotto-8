@@ -1,5 +1,5 @@
 import LottoGenerator from "../src/LottoGenerator";
-describe("로또 클래스 테스트", () => {
+describe("로또 번호 생성기 테스트", () => {
   test("로또 번호의 개수가 6개가 넘어가면 예외가 발생한다.", () => {
     expect(() => {
       new Lotto([1, 2, 3, 4, 5, 6, 7]);
