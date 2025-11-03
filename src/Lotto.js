@@ -1,3 +1,5 @@
+import { LOTTO, ERR } from "./constants/Const.js";
+
 class Lotto {
   #numbers;
 
@@ -7,16 +9,16 @@ class Lotto {
   }
 
   #validate(numbers) {
-    if (!Array.isArray(numbers) || numbers.length !== 6) {
-      throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
+    if (!Array.isArray(numbers) || numbers.length !== LOTTO.SIZE) {
+      throw new Error(ERR.SIZE);
     }
     const seen = new Set();
     for (const n of numbers) {
-      if (!Number.isInteger(n) || n < 1 || n > 45) {
-        throw new Error("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+      if (!Number.isInteger(n) || n < LOTTO.MIN || n > LOTTO.MAX) {
+        throw new Error(ERR.RANGE);
       }
       if (seen.has(n)) {
-        throw new Error("[ERROR] 로또 번호는 중복될 수 없습니다.");
+        throw new Error(ERR.DUP);
       }
       seen.add(n);
     }
