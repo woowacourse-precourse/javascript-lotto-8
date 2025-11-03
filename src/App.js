@@ -103,6 +103,15 @@ class App {
     return m;
   }
 
+  #decideRank(matchCount, hasBonus) {
+    if (matchCount === 6) return 0;
+    if (matchCount === 5 && hasBonus) return 1;
+    if (matchCount === 5) return 2;
+    if (matchCount === 4) return 3;
+    if (matchCount === 3) return 4;
+    return -1;
+  }
+
   async run() {
     const amount = await this.#readPurchaseAmount();
     const tickets = this.#issueTickets(amount / 1000);
