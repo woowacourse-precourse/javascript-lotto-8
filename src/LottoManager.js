@@ -68,4 +68,18 @@ export class LottoManager {
       );
     }
   }
+
+  getLottos() {
+    return this.#lottos;
+  }
+
+  getPrizeAmount() {
+    return this.#prizeAmount;
+  }
+
+  getROI() {
+    return parseFloat(
+      ((this.#prizeAmount / this.#lottoAmount) * 100).toFixed(2)
+    );
+  }
 }
