@@ -46,10 +46,20 @@ const validatePurchaseAmount = (input) => {
  * 당첨 번호 검증
  */
 const validateWinningNumbers = (input) => {
-  const numbers = input.split(',').map((num) => Number(num.trim()));
+  let numbers;
+
+  if (typeof input === 'string') {
+    numbers = input.split(',').map((num) => Number(num.trim()));
+  } else if (Array.isArray(input)) {
+    numbers = input.map((num) => Number(num));
+  } else {
+    throw new Error(ERROR.NOT_A_NUMBER);
+  }
+
   validateNumbers(numbers);
   return numbers;
 };
+
 
 /**
  * 보너스 번호 검증
