@@ -1,9 +1,13 @@
 class Cost {
   #cost;
+  #count;
 
   constructor(cost){
     cost = this.#validate(cost);
-    this.#cost = this.#parse(cost);;
+    const parsedValue = this.#parse(cost);
+
+    this.#cost = parsedValue.cost;
+    this.#count = parsedValue.count;
   }
 
   #isNumber(value){
@@ -19,11 +23,18 @@ class Cost {
   }
 
   #parse(cost){
-    return Number(cost);
+    cost = Number(cost);
+    const count = cost / 1000;
+
+    return { cost, count };
   }
 
   get cost() {
     return this.#cost;
+  }
+
+  get count() {
+    return this.#count;
   }
 }
 
