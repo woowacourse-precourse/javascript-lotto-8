@@ -133,4 +133,14 @@ describe("IOService 클래스 테스트", () => {
       );
     });
   });
+
+  describe("displayErrorMessage 메서드 테스트", () => {
+    test("입력받은 에러 메시지를 '[ERROR] ' 접두어와 함께 출력한다.", () => {
+      const errorMessage = "유효하지 않은 입력입니다.";
+
+      IOService.displayErrorMessage(errorMessage);
+
+      expect(Console.print).toHaveBeenCalledWith(`[ERROR] ${errorMessage}`);
+    });
+  });
 });
