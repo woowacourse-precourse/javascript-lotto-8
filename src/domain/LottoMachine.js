@@ -1,5 +1,5 @@
 import { Random } from "@woowacourse/mission-utils";
-import Lotto from "./Lotto.js";
+import Lotto from "../Lotto.js";
 import { LOTTO } from "../utils/Constants.js";
 
 export default class LottoMachine {
@@ -13,6 +13,6 @@ export default class LottoMachine {
 
     issue() {
         const nums = this._pick(LOTTO.MIN, LOTTO.MAX, LOTTO.PICK);
-        return new LOTTO(nums);
+        return new Lotto(nums);
     }
 }
