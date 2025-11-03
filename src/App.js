@@ -6,8 +6,13 @@
  * 04 '값을 하드 코딩하지 않는다' => Map & Enum-like로 상수 관리
 */
 
+import InputView from './View/InputView.js';
+import { retryOnFailure } from './utils.js';
+
 class App {
-  async run() {}
+  async run() {
+    const purchaseAmount = await retryOnFailure(InputView.readPurchaseAmount);
+  }
 }
 
 export default App;
