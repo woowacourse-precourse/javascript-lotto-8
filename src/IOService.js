@@ -41,7 +41,7 @@ class IOService {
   }
 
   static displayErrorMessage(message) {
-    Console.print(`[ERROR] ${message}`);
+    Console.print(message);
   }
 }
 
