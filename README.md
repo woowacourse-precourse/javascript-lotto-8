@@ -70,9 +70,9 @@
 
 ### 9. 게임 흐름 제어
 
-- [ ] Controller 구현 (입력 → 검증 → 로또 발행 → 당첨 확인 → 출력)
-- [ ] App.js 연동
-- [ ] 예외 처리 (`[ERROR]` 메시지, `throw new Error()`)
+- [x] Controller 구현 (입력 → 검증 → 로또 발행 → 당첨 확인 → 출력)
+- [x] App.js 연동
+- [x] 예외 처리 (`[ERROR]` 메시지, `throw new Error()`)
 
 ## 구현 결정 사항
 
