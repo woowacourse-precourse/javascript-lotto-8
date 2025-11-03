@@ -278,6 +278,11 @@
   - 숫자/정수/범위 제외
   - 당첨번호 중복 예외
   - 정상 입력 번호 반환
+- Rank : 당첨
+  - countMatches : 몇개 맞았는지
+  - determineRank : 몇 등인지
+  - winningResult : 당첨 결과 갱신
+  - getReturnRate : 수익률 계산
 
 ## 확인 해야할 체크리스트
 
