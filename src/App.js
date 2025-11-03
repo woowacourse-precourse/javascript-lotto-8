@@ -12,6 +12,8 @@ class App {
     OutputView.printLottoBundle(lottoBundle);
 
     const winningNumbers = await InputView.readWinningNumbers();
+    OutputView.printLineBreak();
+    const bonusNumber = await InputView.readBonusNumber();
   }
 }
 
