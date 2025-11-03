@@ -24,6 +24,7 @@ async function setupLottoBudget() {
   if (input <= 0 || input % 1000 !== 0) { 
     throw new Error("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
   }
+  Console.print("");
   return input;
 }
 
@@ -39,6 +40,7 @@ function purchaseLotto(budget) {
     lotteries[i] = createLotto();
     Console.print(lotteries[i].toString());
   }
+  Console.print("");
   return lotteries;
 }
 
@@ -52,11 +54,13 @@ async function setupWinningNum() {
     winningNumbers[i] = validateWinningNum(winningNumbers[i]);
   }
   checkDuplicationWinningNum(winningNumbers);
+
+  Console.print("");
   return winningNumbers;
 }
 
 function validateWinningNum(number) { 
-  if (Number.isNaN(input) || Number.isNaN(Number(winningNumbers))) { 
+  if (Number.isNaN(number) || Number.isNaN(Number(number))) { 
     throw new Error("[ERROR] 당첨 번호는 정수여야 합니다.");
   }
   number = Number(number);
@@ -78,13 +82,15 @@ function checkDuplicationWinningNum(array) {
 
 async function setupBonusNum(winningNumbers) { 
   let bonusNumber = await Console.readLineAsync("보너스 번호를 입력해 주세요.\n");
-  if (Number.isNaN(input) || Number.isNaN(Number(winningNumbers))) { 
+  if (Number.isNaN(bonusNumber) || Number.isNaN(Number(bonusNumber))) { 
       throw new Error("[ERROR] 보너스 번호는 정수여야 합니다.");
   }
   bonusNumber = validateWinningNum(bonusNumber);
   if (winningNumbers.indexOf(bonusNumber) >= 0) { 
     throw new Error("[ERROR] 당첨 번호와 보너스 번호는 중복될 수 없습니다.");
   }
+  
+  Console.print("");
   return bonusNumber;
 }
 
@@ -121,14 +127,14 @@ function calculateProfit(budget, rankCount) {
   Console.print(`3개 일치 (5,000원) - ${rankCount[5]}개`);
   totalProfit += WINNER_PRIZE[5] * rankCount[5];
   Console.print(`4개 일치 (50,000원) - ${rankCount[4]}개`);
-  totalProfit += WINNER_PRIZE[4] * rankCount[5];
+  totalProfit += WINNER_PRIZE[4] * rankCount[4];
   Console.print(`5개 일치 (1,500,000원) - ${rankCount[3]}개`);
-  totalProfit += WINNER_PRIZE[3] * rankCount[5];
+  totalProfit += WINNER_PRIZE[3] * rankCount[3];
   Console.print(`5개 일치, 보너스 볼 일치 (30,000,000원) - ${rankCount[2]}개`);
-  totalProfit += WINNER_PRIZE[2] * rankCount[5];
+  totalProfit += WINNER_PRIZE[2] * rankCount[2];
   Console.print(`6개 일치 (2,000,000,000원) - ${rankCount[1]}개`);
-  totalProfit += WINNER_PRIZE[1] * rankCount[5];
-  profitRate = (totalProfit / budget).toFixed(1);
+  totalProfit += WINNER_PRIZE[1] * rankCount[1];
+  profitRate = (totalProfit / budget * 100).toFixed(1);
   Console.print(`총 수익률은 ${profitRate}%입니다.`);
 }
   
