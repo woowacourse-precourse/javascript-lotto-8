@@ -93,7 +93,7 @@ describe("IOService 클래스 테스트", () => {
   });
 
   describe("displayWinningResult 메서드 테스트", () => {
-    test("당첨 통계와 각 등수별 당첨 개수를 출력한다.", () => {
+    test("입력받은 통계와 수익률을 통해 당첨 통계와 각 등수별 당첨 개수, 수익률을 출력한다.", () => {
       const winningResult = {
         3: 5,
         4: 2,
@@ -102,7 +102,9 @@ describe("IOService 클래스 테스트", () => {
         6: 0,
       };
 
-      IOService.displayWinningResult(winningResult);
+      const earningRate = 12.3;
+
+      IOService.displayWinningResult(winningResult, earningRate);
 
       expect(Console.print).toHaveBeenNthCalledWith(1, "\n당첨 통계\n---");
       expect(Console.print).toHaveBeenNthCalledWith(
@@ -124,6 +126,10 @@ describe("IOService 클래스 테스트", () => {
       expect(Console.print).toHaveBeenNthCalledWith(
         6,
         "6개 일치 (2,000,000,000원) - 0개",
+      );
+      expect(Console.print).toHaveBeenNthCalledWith(
+        7,
+        "총 수익률은 12.3%입니다.",
       );
     });
   });
