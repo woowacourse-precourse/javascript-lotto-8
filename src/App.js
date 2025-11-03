@@ -1,11 +1,18 @@
 import { Console, Random } from "@woowacourse/mission-utils";
-import Lotto from "./Lotto";
+import Lotto from "./Lotto.js";
 
 const WINNER_PRIZE = [0, 2_000_000_000, 30_000_000, 1_500_000, 50_000, 5_000];
 
 
 class App {
-  async run() {}
+  async run() {
+    const budget = await setupLottoBudget();
+    const lotteries = purchaseLotto(budget);
+    const winningNumbers = await setupWinningNum();
+    const bonusNumber = await setupBonusNum();
+    const rankCount = checkLotteriesResult(lotteries, winningNumbers, bonusNumber);
+    calculateProfit(budget, rankCount);
+  }
 }
 
 async function setupLottoBudget() { 
