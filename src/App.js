@@ -1,5 +1,4 @@
 import Lotto from './Lotto.js';
-import WinningNumbers from './domains/WinningNumbers.js';
 import BonusNumber from './domains/BonusNumber.js';
 import issueLottos from './models/issueLottos.js';
 import simulateLotto from './models/simulateLotto.js';
@@ -57,37 +56,40 @@ class App {
     });
   }
 
-  async #readAndValidateWinningNumbers() {
+  async #getWinningLotto() {
     return this.#retryOnError(async () => {
       const numbers = await this.#readWinningNumbersArray();
-      new Lotto(numbers);
-      return numbers;
+      return new Lotto(numbers);
     });
   }
 
-  async #readAndCreateBonusNumber(winningNumbers) {
+  async #getBonusNumber(winningNumbers) {
     return this.#retryOnError(async () => {
-      const value = await this.#readBonusNumberValue();
+      const value = await this.#readBonusNumberValue(winningNumbers);
       return new BonusNumber(value, winningNumbers);
     });
   }
 
   async #getWinningNumbers() {
-    const winningNumbersArray = await this.#readAndValidateWinningNumbers();
-    const lotto = new Lotto(winningNumbersArray);
-    const bonusNumber = await this.#readAndCreateBonusNumber(winningNumbersArray);
-    return new WinningNumbers(lotto, bonusNumber);
+    const winningLotto = await this.#getWinningLotto();
+    const bonusNumber = await this.#getBonusNumber(winningLotto.getNumbers());
+    return { winningLotto, bonusNumber };
   }
 
-  #calculateAndPrintResults(winningNumbers, lottos, purchaseAmount) {
-    const { winningCounts, earningRate } = simulateLotto(winningNumbers, lottos, purchaseAmount);
+  #calculateAndPrintResults(winningLotto, bonusNumber, lottos, purchaseAmount) {
+    const { winningCounts, earningRate } = simulateLotto(
+      winningLotto,
+      bonusNumber,
+      lottos,
+      purchaseAmount
+    );
     printWinningDetails(winningCounts, earningRate);
   }
 
   async run() {
     const { purchaseAmount, lottos } = await this.#purchaseLottos();
-    const winningNumbers = await this.#getWinningNumbers();
-    this.#calculateAndPrintResults(winningNumbers, lottos, purchaseAmount);
+    const { winningLotto, bonusNumber } = await this.#getWinningNumbers();
+    this.#calculateAndPrintResults(winningLotto, bonusNumber, lottos, purchaseAmount);
   }
 }
 
