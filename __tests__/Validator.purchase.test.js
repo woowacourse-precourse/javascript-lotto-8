@@ -1,4 +1,4 @@
-import Validator from "../src/Validator";
+import Validator from "../src/Validator.js";
 
 describe("Validator - purchaseInput 테스트", () => {
   test("비어있으면 예외", () => {
