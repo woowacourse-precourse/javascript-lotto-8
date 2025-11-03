@@ -1,4 +1,5 @@
 import LottoBundle from "./model/LottoBundle.js";
+import Result from "./model/Result.js";
 import LottoJudge from "./service/LottoJudge.js";
 import LottoMachine from "./service/LottoMachine.js";
 import InputView from "./view/InputView.js";
@@ -17,6 +18,14 @@ class App {
     const bonusNumber = await InputView.readBonusNumber();
 
     const lottoJudge = new LottoJudge(winningNumbers, bonusNumber);
+    const result = new Result();
+
+    result.calculate(lottoBundle, lottoJudge);
+    const rankCounts = result.getRankCounts();
+    const profitRate = result.getProfitRate(purchaseAmount);
+
+    OutputView.printResult(rankCounts);
+    OutputView.printProfitRate(profitRate);
   }
 }
 

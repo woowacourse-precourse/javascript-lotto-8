@@ -1,3 +1,5 @@
+import { getRank } from "../model/Rank.js";
+
 class LottoJudge {
   constructor(winningNumbers, bonusNumber) {
     this.winningNumbers = winningNumbers;
