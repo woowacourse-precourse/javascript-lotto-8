@@ -68,11 +68,26 @@ class App {
     return numbers;
   }
 
+  async #readBonusNumber(winningNumbers) {
+    try {
+      const input = await Console.readLineAsync("\n보너스 번호를 입력해 주세요.\n");
+      const bonusNumber = Number(input);
+      if (Number.isNaN(bonusNumber)) {
+        throw new Error("[ERROR] 보너스 번호는 숫자여야 합니다.");
+      }
+      const winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+      this.#calculateAndPrintResults(winningLotto);
+    } catch (error) {
+      Console.print(error.message);
+      await this.#readBonusNumber(winningNumbers);
+    }
+  }
+
   #calculateAndPrintResults(winningLotto) {
     const results = this.#calculateResults(winningLotto);
     this.#printResults(results);
   }
-  
+
   #calculateResults(winningLotto) {
     const results = {
       1: 0,
