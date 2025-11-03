@@ -10,9 +10,37 @@ class Lotto {
     if (numbers.length !== 6) {
       throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
     }
+
+    if(numbers.some(number => isNaN(number))){
+      throw new Error("[ERROR] 로또 번호는 숫자여야 합니다.");
+    }
+
+    if(numbers.some(number => number < 1 || number > 45)){
+      throw new Error("[ERROR] 로또 번호는 1 이상 45 이하의 숫자여야 합니다.");
+    }
+
+    if(new Set(numbers).size !== 6){
+      throw new Error("[ERROR] 로또 번호는 서로 중복되선 안됩니다.");
+    }
   }
 
-  // TODO: 추가 기능 구현
+  static validateBonusNumber = (bonusNumber, winningNumbers) => {
+    if(Number.isNaN(bonusNumber)){
+        throw new Error("[ERROR] 보너스 번호는 숫자여야 합니다.");
+    }
+
+    if(1 > bonusNumber || 45 < bonusNumber){
+      throw new Error("[ERROR] 보너스 번호는 1 이상 45 이하의 숫자여야 합니다.");
+    }
+
+    if(winningNumbers.includes(bonusNumber)){
+      throw new Error("[ERROR] 보너스 번호와 당첨 번호는 중복되선 안됩니다.");
+    }
+  }
+
+  getLottoNumbers = () => {
+    return this.#numbers;
+  }
 }
 
 export default Lotto;
