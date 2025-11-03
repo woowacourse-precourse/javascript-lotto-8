@@ -30,7 +30,7 @@ class LottoController {
         OutputView.printNumbers(numbers);
       }
 
-      this.draw = new Draw({ tickets: this.numbers, });
+      this.draw = this.draw || new Draw({ tickets: this.numbers, });
 
       if(!this.draw.drawnNumber.winning){
         const winningNumbersMessage = await InputView.readWinningNumbers();
