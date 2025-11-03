@@ -21,3 +21,20 @@
 구현 설계:
 1. 요구 사항에 맞는 입출력을 구현한다. 이때 호출하는 함수는 각각 Input과 Output으로 나누어 Read와 Print를 독립적으로 수행하도록 한다.
 2. 구매한 로또 개수만큼 MissionUtils.Random.pickUniqueNumbersInRange()메서드를 이용하여 배열을 생성하고, 화면에 로또를 출력한다.
+3. 사용자로부터 당첨 번호와 보너스 번호를 입력받는다.
+4. 사용자로부터 입력받은 당첨 번호와 보너스 번호를 기반으로 상금을 출력한다.
+
+---
+MVC 설계
+View: 각각 입출력을 담당한다.
+InputView.js
+OutputView.js
+
+Controller: View와 Model 사이 흐름을 제어한다.
+App.js
+
+Model: 로또 기능의 핵심 부분을 담당하는 객체 역할을 수행한다.
+이때 기능별로 모델을 나눈다.
+1. 로또의 당첨 번호를 관리하는 Lotto.js
+2. 로또의 당첨 번호와 보너스 번호를 이용해 실제 당첨 결과를 관리하는 WinningLotto.js
+3. 사용자로부터 입력받은 금액을 바탕으로 로또의 당첨을 결정짓는 티켓 역할을 수행하는 TicketMachine.js
