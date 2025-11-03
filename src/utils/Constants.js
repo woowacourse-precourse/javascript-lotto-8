@@ -8,6 +8,7 @@ export const ERRORS = {
     MONEY_NOT_NUMBER: "구입 금액은 숫자여야 합니다.",
     WINNIG_NOT_NUMBER: "당첨 번호는 숫자여야 합니다.",
     BONUS_NOT_NUMBER: "보너스 번호는 숫자여야 합니다.",
+    NOT_NUMBER: "숫자만 입력 가능합니다.",
 }
 
 export const LOTTO = {
