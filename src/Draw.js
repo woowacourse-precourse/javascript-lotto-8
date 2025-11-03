@@ -55,6 +55,9 @@ class Draw {
       return false;
     },
   }
+  prizes = {
+    5: 5000, 4: 50000, 3: 1500000, 2: 30000000, 1: 2000000000,
+  };
 
   constructor({
     drawnNumber: { winning, bonus },
@@ -123,11 +126,11 @@ class Draw {
   }
 
   calculateReturnOnInvestment() {
-    const prizes = [5000, 50000, 1500000, 30000000, 2000000000];
+    const { prizes } = this;
     const { winningResults } = this;
 
     const prize = winningResults.reduce((acc, result, index) =>
-      acc + result * prizes[index]
+      acc + (result * prizes[(winningResults.length - index)])
     , 0);
     const cost = this.tickets.length * 1000;
 
