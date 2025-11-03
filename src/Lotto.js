@@ -1,18 +1,32 @@
+import { LOTTO, ERR } from "./constants/Const.js";
+
 class Lotto {
   #numbers;
 
   constructor(numbers) {
     this.#validate(numbers);
-    this.#numbers = numbers;
+    this.#numbers = [...numbers].sort((a, b) => a - b);
   }
 
   #validate(numbers) {
-    if (numbers.length !== 6) {
-      throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
+    if (!Array.isArray(numbers) || numbers.length !== LOTTO.SIZE) {
+      throw new Error(ERR.SIZE);
+    }
+    const seen = new Set();
+    for (const n of numbers) {
+      if (!Number.isInteger(n) || n < LOTTO.MIN || n > LOTTO.MAX) {
+        throw new Error(ERR.RANGE);
+      }
+      if (seen.has(n)) {
+        throw new Error(ERR.DUP);
+      }
+      seen.add(n);
     }
   }
 
-  // TODO: 추가 기능 구현
+  getNumbers() {
+    return [...this.#numbers];
+  }
 }
 
 export default Lotto;
