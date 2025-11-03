@@ -3,10 +3,14 @@ import { Console } from '@woowacourse/mission-utils';
 import InputView from './InputView.js';
 import OutputView from './OutputView.js';
 
+import Cost from './Cost.js';
+
 class App {
   async run() {
     try {
-      const cost = await InputView.readCost();
+      const costMessage = await InputView.readCost();
+      const costInstance = new Cost(costMessage);
+      const { cost } = costInstance;
 
       if (cost === '1000j') {
         throw Error('문자열 포함안됨');
