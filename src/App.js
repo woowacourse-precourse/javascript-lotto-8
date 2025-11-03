@@ -1,7 +1,10 @@
 import{Console,MissionUtils} from "@woowacourse/mission-utils";
+import Lotto from "./Lotto.js";
 
 class App {
   async run() {
+    //5.예외처리
+    try{
     const inputPrice = await this.getInputPrice();
     //1.1 구입금액에 맞는 개수만큼 로또 수
     const count = inputPrice/1000;
@@ -13,17 +16,31 @@ class App {
 
     //3.당첨 번호와 보너스 번호 입력
     const prizeNum = await this.getPrizeNum();
-    const bonusNum = await this.getBonusNum();
+    const bonusNum = await this.getBonusNum(prizeNum);
 
     //4.당첨 통계 출력
     const prizeStats = this.printPrizeStats(lottos,prizeNum,bonusNum,inputPrice);
+    }catch(error){
+      Console.print(error.message);
+    }
+    
   }
 
   async getInputPrice(){
     //1.구입금액 입력받기
     Console.print("구입금액을 입력해 주세요.");
-    const input = await Console.readLineAsync("");
-    return Number(input);
+    const input = await Console.readLineAsync(""); 
+    if(isNaN(input)){
+      throw new Error("[ERROR] 구입 금액은 숫자여야 합니다.");
+    }
+    const inputNumber = Number(input);
+    if(inputNumber <= 0){
+      throw new Error("[ERROR] 구입 금액은 0원보다 커야 합니다.");
+    }
+    if(!(inputNumber % 1000 === 0)){
+      throw new Error("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+    }
+    return inputNumber;
   }
 
   lottoNum(count){
@@ -42,15 +59,29 @@ class App {
     //3.1 당첨 번호 입력받기
     Console.print("당첨 번호를 입력해 주세요.");
     const input = await Console.readLineAsync("");
+
+    if(!input.includes(",")){
+      throw new Error("[ERROR] 당첨 번호는 쉼표(,)로 구분된 숫자여야 합니다.");
+    }
+
     const prizeNumbers = input.split(",").map(Number);
     return prizeNumbers;
   }
 
-  async getBonusNum(){
+  async getBonusNum(prizeNum){
     //3.2 보너스 번호 입력받기
     Console.print("보너스 번호를 입력해 주세요.");
     const input = await Console.readLineAsync("");
     const bonusNumber = Number(input); 
+    if (isNaN(bonusNumber)) {
+      throw new Error("[ERROR] 보너스 번호는 숫자여야 합니다.");
+    }
+    if (bonusNumber < 1 || bonusNumber > 45) {
+      throw new Error("[ERROR] 보너스 번호는 1부터 45 사이여야 합니다.");
+    }
+    if (prizeNum.includes(bonusNumber)) {
+      throw new Error("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+    }
     return bonusNumber;
   }
 
@@ -85,7 +116,7 @@ class App {
     Console.print(`3개 일치 (5,000원) - ${result[5]}개`);
     Console.print(`4개 일치 (50,000원) - ${result[4]}개`);
     Console.print(`5개 일치 (1,500,000원) - ${result[3]}개`);
-    Console.print(`5개 일치, 보너스 볼 일치(30,000,000원) - ${result[2]}개`);
+    Console.print(`5개 일치, 보너스 볼 일치 (30,000,000원) - ${result[2]}개`);
     Console.print(`6개 일치 (2,000,000,000원) - ${result[1]}개`);
 
     const totalPrize = 
