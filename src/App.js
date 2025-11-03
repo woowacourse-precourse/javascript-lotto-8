@@ -18,4 +18,8 @@ async function setupLottoBudget() {
   return input;
 }
 
+function createLotto() { 
+  return new Lotto(Random.pickUniqueNumberInRange(1, 45, 6).sort((a, b) => a - b));
+}
+
 export default App;
