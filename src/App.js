@@ -209,7 +209,10 @@ class App {
 
     const rate = (totalPrize / purchaseAmount) * 100;
     const rounded = Math.round(rate * 10) / 10;
-    return rounded;
+    return new Intl.NumberFormat("ko-KR", {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).format(rounded);
   }
 }
 
