@@ -1,4 +1,6 @@
+import Lotto from './Lotto.js';
 import WinningNumbers from './domains/WinningNumbers.js';
+import BonusNumber from './domains/BonusNumber.js';
 import issueLottos from './models/issueLottos.js';
 import simulateLotto from './models/simulateLotto.js';
 import readString from './utils/input.js';
@@ -7,72 +9,74 @@ import {
   validatePurchaseAmountInput,
   validateWinningNumbersInput,
   validateBonusNumberInput,
-  validateLottoNumbers,
 } from './utils/validators.js';
 import { parseCommaSeparatedNumbers, parseNumber } from './utils/parsers.js';
 import PROMPT_MESSAGES from './constants/promptMessages.js';
 
 class App {
+  async #retryOnError(callback) {
+    while (true) {
+      try {
+        return await callback();
+      } catch (error) {
+        printErrorMessage(error.message);
+      }
+    }
+  }
+
   async #readPurchaseAmount() {
-    while (true) {
-      try {
-        const input = await readString(PROMPT_MESSAGES.PURCHASE_AMOUNT_INPUT);
-        validatePurchaseAmountInput(input);
-        return parseNumber(input);
-      } catch (error) {
-        printErrorMessage(error.message);
-      }
-    }
+    return this.#retryOnError(async () => {
+      const input = await readString(PROMPT_MESSAGES.PURCHASE_AMOUNT_INPUT);
+      validatePurchaseAmountInput(input);
+      return parseNumber(input);
+    });
   }
 
-  async #readWinningNumbers() {
-    while (true) {
-      try {
-        const input = await readString(PROMPT_MESSAGES.WINNING_NUMBERS_INPUT);
-        validateWinningNumbersInput(input);
-        return parseCommaSeparatedNumbers(input);
-      } catch (error) {
-        printErrorMessage(error.message);
-      }
-    }
+  async #readWinningNumbersArray() {
+    return this.#retryOnError(async () => {
+      const input = await readString(PROMPT_MESSAGES.WINNING_NUMBERS_INPUT);
+      validateWinningNumbersInput(input);
+      return parseCommaSeparatedNumbers(input);
+    });
   }
 
-  async #readBonusNumber() {
-    while (true) {
-      try {
-        const input = await readString(PROMPT_MESSAGES.BONUS_NUMBER_INPUT);
-        validateBonusNumberInput(input);
-        return parseNumber(input);
-      } catch (error) {
-        printErrorMessage(error.message);
-      }
-    }
+  async #readBonusNumberValue() {
+    return this.#retryOnError(async () => {
+      const input = await readString(PROMPT_MESSAGES.BONUS_NUMBER_INPUT);
+      validateBonusNumberInput(input);
+      return parseNumber(input);
+    });
   }
 
   async #purchaseLottos() {
-    while (true) {
-      try {
-        const purchaseAmount = await this.#readPurchaseAmount();
-        const lottos = issueLottos(purchaseAmount);
-        printIssuedLottos(lottos);
-        return { purchaseAmount, lottos };
-      } catch (error) {
-        printErrorMessage(error.message);
-      }
-    }
+    return this.#retryOnError(async () => {
+      const purchaseAmount = await this.#readPurchaseAmount();
+      const lottos = issueLottos(purchaseAmount);
+      printIssuedLottos(lottos);
+      return { purchaseAmount, lottos };
+    });
+  }
+
+  async #readAndValidateWinningNumbers() {
+    return this.#retryOnError(async () => {
+      const numbers = await this.#readWinningNumbersArray();
+      new Lotto(numbers);
+      return numbers;
+    });
+  }
+
+  async #readAndCreateBonusNumber(winningNumbers) {
+    return this.#retryOnError(async () => {
+      const value = await this.#readBonusNumberValue();
+      return new BonusNumber(value, winningNumbers);
+    });
   }
 
   async #getWinningNumbers() {
-    while (true) {
-      try {
-        const winningNumbersArray = await this.#readWinningNumbers();
-        validateLottoNumbers(winningNumbersArray);
-        const bonusNumber = await this.#readBonusNumber();
-        return new WinningNumbers(winningNumbersArray, bonusNumber);
-      } catch (error) {
-        printErrorMessage(error.message);
-      }
-    }
+    const winningNumbersArray = await this.#readAndValidateWinningNumbers();
+    const lotto = new Lotto(winningNumbersArray);
+    const bonusNumber = await this.#readAndCreateBonusNumber(winningNumbersArray);
+    return new WinningNumbers(lotto, bonusNumber);
   }
 
   #calculateAndPrintResults(winningNumbers, lottos, purchaseAmount) {
