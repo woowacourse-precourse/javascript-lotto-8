@@ -22,7 +22,11 @@ class InputHandler {
     const LOTTO_NUMBERS = INPUT.split(",").map(Number);
     return LOTTO_NUMBERS;
   }
-
+  /**
+   * 구매 금액 유효성 검사 함수
+   * @param {string} input
+   * @throws {Error}
+   */
   #validatePurchaseAmount(input) {
     if (isNaN(input)) {
       throw new Error("[ERROR] 구입금액은 숫자여야 합니다.");
@@ -31,6 +35,11 @@ class InputHandler {
       throw new Error("[ERROR] 구입금액은 1,000원 단위여야 합니다.");
     }
   }
+  /**
+   * 로또 번호 유효성 검사 함수
+   * @param {string} input
+   * @throws {Error}
+   */
   #validateLottoNumbers(input) {
     if (!/^(\d{1,2},){5}\d{1,2}$/.test(input)) {
       throw new Error(
