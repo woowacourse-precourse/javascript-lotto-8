@@ -1,8 +1,8 @@
-import { Console } from "@woowacourse/mission-utils";
+import { Console, Random } from "@woowacourse/mission-utils";
 
 class App {
   #lottos;
-  
+
   async run() {
 
   }
@@ -20,6 +20,16 @@ class App {
     if (amount % 1000 !== 0) {
       throw new Error("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
     }
+  }
+
+  #issueLottos(amount) {
+    const lottoCount = amount / 1000;
+    this.#lottos = [];
+    for (let i = 0; i < lottoCount; i++) {
+      const numbers = Random.pickUniqueNumbersInRange(1, 45, 6);
+      this.#lottos.push(new Lotto(numbers));
+    }
+    this.#printLottos();
   }
 
   #printLottos() {
