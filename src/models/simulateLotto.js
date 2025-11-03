@@ -1,11 +1,11 @@
 import WinningStatistics from '../domains/WinningStatistics.js';
 import matchLotto from './matchLotto.js';
 
-function simulateLotto(winningNumbers, issuedLottos, purchaseAmount) {
+function simulateLotto(winningLotto, bonusNumber, issuedLottos, purchaseAmount) {
   const statistics = new WinningStatistics(purchaseAmount);
 
   for (const lotto of issuedLottos) {
-    const { matchingCount, bonusMatched } = matchLotto(lotto, winningNumbers);
+    const { matchingCount, bonusMatched } = matchLotto(lotto, winningLotto, bonusNumber);
     statistics.addResult(matchingCount, bonusMatched);
   }
   return {

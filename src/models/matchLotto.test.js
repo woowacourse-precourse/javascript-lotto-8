@@ -1,6 +1,5 @@
 import Lotto from '../Lotto.js';
 import BonusNumber from '../domains/BonusNumber.js';
-import WinningNumbers from '../domains/WinningNumbers.js';
 import matchLotto from './matchLotto.js';
 
 describe('matchLotto', () => {
@@ -41,9 +40,8 @@ describe('matchLotto', () => {
       const lotto = new Lotto(lottoNumbers);
       const winningLotto = new Lotto([1, 2, 3, 4, 5, 6]);
       const bonusNumber = new BonusNumber(7, [1, 2, 3, 4, 5, 6]);
-      const winningNumbers = new WinningNumbers(winningLotto, bonusNumber);
 
-      const result = matchLotto(lotto, winningNumbers);
+      const result = matchLotto(lotto, winningLotto, bonusNumber);
 
       expect(result.matchingCount).toBe(expectedCount);
       expect(result.bonusMatched).toBe(expectedBonusMatched);
