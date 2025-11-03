@@ -32,3 +32,5 @@ export const MESSAGE = {
     ROI_PREFIX: "총 수익률은 ",
     ROT_SUFFIX: "%입니다.",
 }
+
+export const PRIZE_KEYS = [3, 4, 5, 5.5, 6];
