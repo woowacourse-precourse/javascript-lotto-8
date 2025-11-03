@@ -21,4 +21,8 @@ describe("Draw 클래스 테스트", () => {
   test("예외 테스트: wiinningNumbers - 로또 번호는 1과 45 사이의 숫자여야 합니다.", () => {
     expect(() => new Draw("1,2,3,4,5,60", "7")).toThrow();
   });
+
+  test("예외 테스트: bonusNumbers - a보너스 번호는 숫자여야 합니다.", () => {
+    expect(() => new Draw("1,2,3,4,5,6", "a")).toThrow();
+  });
 });
