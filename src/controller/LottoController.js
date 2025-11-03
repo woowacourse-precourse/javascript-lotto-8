@@ -1,3 +1,5 @@
+import { LOTTO } from "../constants/Const.js";
+
 class LottoController {
   /**
    * @param {object} deps
@@ -14,7 +16,7 @@ class LottoController {
   async start() {
     const amount = await this.inputView.readPurchaseAmount();
 
-    const tickets = this.lottoService.issueTickets(amount / 1000);
+    const tickets = this.lottoService.issueTickets(amount / LOTTO.PRICE);
     this.outputView.printPurchase(tickets);
 
     const winningSet = await this.inputView.readWinningNumbers();
