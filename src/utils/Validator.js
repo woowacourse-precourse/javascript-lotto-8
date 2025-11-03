@@ -75,13 +75,13 @@ class Validator {
     static #validateMainDuplication(mainNumbers) {
         const mainNumbersSet = new Set(mainNumbers);
 
-        if (mainNumbersSet.size !== GAME_PARAMETER.LOTTO_NUMBERS_COUNT) {
+        if (mainNumbersSet.size !== mainNumbers.length) {
             throw new Error(MAIN_NUMBERS_ERROR_MESSAGES.MAIN_NUMBERS_DUPLICATION_ERROR);
         }
     }
 
     static #validateBonusFormat(input) {
-        if(!input || isNaN(input)) {
+        if(!input) {
             throw new Error(BONUS_NUMBER_ERROR_MESSAGES.BONUS_NUMBER_COUNT_ERROR);
         }
         const regex = GAME_PARAMETER.REGEX_NUMBER;
