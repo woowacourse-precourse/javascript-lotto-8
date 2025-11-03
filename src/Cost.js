@@ -19,6 +19,11 @@ class Cost {
       throw Error('문자열 포함안됨');
     }
 
+    const remainder = Number(cost) % 1000;
+    if (remainder) {
+      throw Error('1000원 단위로 입력 필요');
+    }
+
     return cost;
   }
 
