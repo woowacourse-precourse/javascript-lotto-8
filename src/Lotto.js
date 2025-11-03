@@ -1,3 +1,5 @@
+import ERROR from "./Constant/Error";
+
 class Lotto {
   #numbers;
 
@@ -7,9 +9,8 @@ class Lotto {
   }
 
   #validate(numbers) {
-    if (numbers.length !== 6) {
-      throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
-    }
+    if (numbers.length !== 6) throw new Error(ERROR.LOTTO_NUMBER_IS_SIX);
+    if (new Set(numbers).size !== numbers.length) throw new Error(ERROR.NOT_DUPLICATED_NUMBER);
   }
 
   getLottos() {
