@@ -94,4 +94,56 @@ describe("로또 테스트", () => {
   test("예외 테스트", async () => {
     await runException("1000j");
   });
+
+  test("구입 금액이 1000원 단위가 아니면 다시 입력을 받는다", async () => {
+    const logSpy = getLogSpy();
+    mockRandoms([
+      [1, 2, 3, 4, 5, 6],
+      [7, 8, 9, 10, 11, 12],
+      [13, 14, 15, 16, 17, 18],
+      [19, 20, 21, 22, 23, 24],
+      [25, 26, 27, 28, 29, 30],
+    ]);
+    mockQuestions(["8500", "2000", "1,2,3,4,5,6", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.stringContaining("[ERROR] 구입 금액은 1,000원 단위여야 합니다.")
+    );
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.stringContaining("2개를 구매했습니다.")
+    );
+  });
+
+  test("당첨 번호가 6개가 아니면 다시 입력을 받는다", async () => {
+    const logSpy = getLogSpy();
+    mockRandoms([[1, 2, 3, 4, 5, 6]]);
+    mockQuestions(["1000", "1,2,3,4,5", "1,2,3,4,5,6", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.stringContaining("[ERROR] 당첨 번호는 6개여야 합니다.")
+    );
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("당첨 통계"));
+  });
+
+  test("보너스 번호가 당첨 번호와 중복되면 다시 입력을 받는다", async () => {
+    const logSpy = getLogSpy();
+    mockRandoms([[1, 2, 3, 4, 5, 6]]);
+    mockQuestions(["1000", "1,2,3,4,5,6", "3", "7"]);
+
+    const app = new App();
+    await app.run();
+
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.stringContaining(
+        "[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다."
+      )
+    );
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("당첨 통계"));
+  });
 });
