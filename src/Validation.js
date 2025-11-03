@@ -43,8 +43,30 @@ const validateWinningNumbers = (numbers) => {
   }
 };
 
+const validateBonusNumber = (input, winningNumbers) => {
+  // 숫자가 아닌 경우
+  if (input.trim() === '' || isNaN(Number(input))) {
+    throw new Error(ERROR_MESSAGE.NOT_A_NUMBER);
+  }
+
+  const bonusNumber = Number(input);
+
+  // 1~45 범위 밖의 숫자인 경우
+  if (
+    bonusNumber < LOTTO_RULES.MIN_NUMBER ||
+    bonusNumber > LOTTO_RULES.MAX_NUMBER
+  ) {
+    throw new Error(ERROR_MESSAGE.INVALID_NUMBER_RANGE);
+  }
+
+  // 당첨 번호와 중복되는 경우
+  if (winningNumbers.includes(bonusNumber)) {
+    throw new Error(ERROR_MESSAGE.DUPLICATE_BONUS_NUMBER);
+  }
+};
 
 export {
   validatePurchaseAmount,
-  validateWinningNumbers
+  validateWinningNumbers,
+  validateBonusNumber,
 };

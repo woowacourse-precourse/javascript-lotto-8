@@ -1,7 +1,8 @@
 
 import {
   validatePurchaseAmount,
-  validateWinningNumbers
+  validateWinningNumbers,
+  validateBonusNumber,
 } from '../src/Validation.js';
 import { ERROR_MESSAGE } from '../src/Constant.js';
 
@@ -114,5 +115,58 @@ describe('당첨 번호 유효성 검사 (validateWinningNumbers)', () => {
 
     // when & then
     expect(() => validateWinningNumbers(input)).not.toThrow();
+  });
+});
+
+// 보너스 번호 검증
+describe('보너스 번호 유효성 검사 (validateBonusNumber)', () => {
+  const winningNumbers = [1, 2, 3, 4, 5, 6];
+
+  test('보너스 번호가 1~45 범위를 벗어나면 에러를 발생시킨다.', () => {
+    // given
+    const input = '46';
+
+    // when & then
+    expect(() => validateBonusNumber(input, winningNumbers)).toThrow(
+      ERROR_MESSAGE.INVALID_NUMBER_RANGE,
+    );
+  });
+
+  test('보너스 번호가 숫자가 아닌 문자열이면 에러를 발생시킨다.', () => {
+    // given
+    const input = 'a';
+
+    // when & then
+    expect(() => validateBonusNumber(input, winningNumbers)).toThrow(
+      ERROR_MESSAGE.NOT_A_NUMBER,
+    );
+  });
+
+  test('보너스 번호가 빈 값이면 에러를 발생시킨다.', () => {
+    // given
+    const input = '';
+
+    // when & then
+    expect(() => validateBonusNumber(input, winningNumbers)).toThrow(
+      ERROR_MESSAGE.NOT_A_NUMBER,
+    );
+  });
+
+  test('보너스 번호가 당첨 번호와 중복되면 에러를 발생시킨다.', () => {
+    // given
+    const input = '6';
+
+    // when & then
+    expect(() => validateBonusNumber(input, winningNumbers)).toThrow(
+      ERROR_MESSAGE.DUPLICATE_BONUS_NUMBER,
+    );
+  });
+
+  test('유효한 보너스 번호는 에러를 발생시키지 않는다.', () => {
+    // given
+    const input = '7';
+
+    // when & then
+    expect(() => validateBonusNumber(input, winningNumbers)).not.toThrow();
   });
 });

@@ -14,6 +14,8 @@ class App {
     const purchaseAmount = await retryOnFailure(InputView.readPurchaseAmount);
 
     const winningNumbers = await retryOnFailure(InputView.readWinningNumbers);
+    
+    const bonusNumber = await retryOnFailure(() =>InputView.readBonusNumber(winningNumbers),);
   }
 }
 
