@@ -1,4 +1,5 @@
 import { LOTTO_RULES, ERROR_MESSAGES } from "./Constants";
+import Lotto from "./Lotto";
 
 const Validator = {
     validatePurchaseAmount(amount) {
@@ -13,7 +14,7 @@ const Validator = {
         }
     },
 
-    validatePurchaseAmount(numbers) {
+    validateWinningNumbers(numbers) {
         try {
             new Lotto(numbers);
         } catch (error) {

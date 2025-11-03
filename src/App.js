@@ -1,9 +1,9 @@
-import InputView from './src/InputView.js';
-import OutputView from './src/OutputView.js';
-import Validator from './src/Validator.js';
-import LottoIssuer from './src/LottoIssuer.js';
-import StatisticsCalculator from './src/StatisticsCalculator.js';
-import Lotto from './src/Lotto.js';
+import InputView from './InputView.js';
+import OutputView from './OutputView.js';
+import Lotto from './Lotto.js';
+import Validator from './Validator.js';
+import LottoIssuer from './LottoIssuer.js';
+import StatisticsCalculator from './StatisticsCalculator.js';
 
 class App {
   #lottos;
