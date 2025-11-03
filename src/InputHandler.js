@@ -28,10 +28,14 @@ class InputHandler {
    * @throws {Error}
    */
   #validatePurchaseAmount(input) {
-    if (isNaN(input)) {
+    const TRIMMED = String(input).trim();
+    if (!/^\d+$/.test(TRIMMED)) {
       throw new Error("[ERROR] 구입금액은 숫자여야 합니다.");
     }
-    if (input % 1000 !== 0) {
+    if (!Number.isInteger(Number(TRIMMED)) || TRIMMED <= 0) {
+      throw new Error("[ERROR] 구입금액은 양의 정수여야 합니다.");
+    }
+    if (TRIMMED % 1000 !== 0) {
       throw new Error("[ERROR] 구입금액은 1,000원 단위여야 합니다.");
     }
   }
