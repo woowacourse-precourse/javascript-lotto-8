@@ -1,18 +1,21 @@
-class Lotto {
-  #numbers;
+import { LOTTO, ERRORS } from "./utils/Constants.js";
+import* as InputParser from './utils/InputParser.js';
 
-  constructor(numbers) {
-    this.#validate(numbers);
-    this.#numbers = numbers;
-  }
+export default class Lotto {
+    #numbers;
 
-  #validate(numbers) {
-    if (numbers.length !== 6) {
-      throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
+    constructor(numbers) {
+        this.#validate(numbers);
+        this.#numbers = [...numbers].sort((a, b) => a - b);
     }
-  }
+    
+    #validate(numbers) {
+        if(numbers.length !== LOTTO.PICK)
+            throw new Error(`${ERRORS.PREFIXL}${ERRORS.LOTTO_SIZE}`);
+        InputParser.validateRangeAndDup(numbers);
+    }
 
-  // TODO: 추가 기능 구현
+    get numbers() {
+        return this.#numbers;
+    }
 }
-
-export default Lotto;
