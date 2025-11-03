@@ -16,7 +16,7 @@ class Lotto {
     }
 
     const uniqueNumbers = new Set(numbers);
-    if (uniqueNumbers.length !== 6) {
+    if (uniqueNumbers.size !== 6) {
       throw new Error('[ERROR] 로또 번호는 중복될 수 없습니다.');
     }
   }
