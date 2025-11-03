@@ -22,4 +22,15 @@ function createLotto() {
   return new Lotto(Random.pickUniqueNumberInRange(1, 45, 6).sort((a, b) => a - b));
 }
 
+function purchaseLotto(budget) { 
+  const quantity = budget / 1000;
+  Console.print(`${quantity}개를 구매했습니다.`);
+  const lotteries = new Array(quantity);
+  for (let i = 0; i < quantity; i++) { 
+    lotteries[i] = createLotto();
+    Console.print(lotteries[i].toString());
+  }
+  return lotteries;
+}
+
 export default App;
