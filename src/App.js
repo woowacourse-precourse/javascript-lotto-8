@@ -7,7 +7,7 @@
 */
 
 import { retryOnFailure } from './utils.js';
-import { InputView, OutputView } from './View';
+import { InputView, OutputView } from './View/index.js';
 import LottoIssuer from './LottoIssuer.js';
 import LottoCalculator from './LottoCalculator.js';
 

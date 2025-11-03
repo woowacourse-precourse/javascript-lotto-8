@@ -1,5 +1,5 @@
-import OutputView from "./OutputView";
-import InputView from "./InputView";
+import OutputView from "./OutputView.js";
+import InputView from "./InputView.js";
 
 export {OutputView, InputView};
 
