@@ -1,6 +1,8 @@
 import { Console, Random } from "@woowacourse/mission-utils";
 import Lotto from "./Lotto";
 
+const WINNER_PRIZE = [0, 2_000_000_000, 30_000_000, 1_500_000, 50_000, 5_000];
+
 
 class App {
   async run() {}
@@ -100,7 +102,26 @@ function calculateRank(matchedNumberCount, isBonusNumberExist) {
     case 6:
       return 1;
   }
-  return 6;
+  return 0;
 };
 
+function calculateProfit(budget, rankCount) { 
+  let totalProfit = 0;
+  let profitRate = 0;
+  Console.print("당첨 통계");
+  Console.print("------");
+  Console.print(`3개 일치 (5,000원) - ${rankCount[5]}개`);
+  totalProfit += WINNER_PRIZE[5] * rankCount[5];
+  Console.print(`4개 일치 (50,000원) - ${rankCount[4]}개`);
+  totalProfit += WINNER_PRIZE[4] * rankCount[5];
+  Console.print(`5개 일치 (1,500,000원) - ${rankCount[3]}개`);
+  totalProfit += WINNER_PRIZE[3] * rankCount[5];
+  Console.print(`5개 일치, 보너스 볼 일치 (30,000,000원) - ${rankCount[2]}개`);
+  totalProfit += WINNER_PRIZE[2] * rankCount[5];
+  Console.print(`6개 일치 (2,000,000,000원) - ${rankCount[1]}개`);
+  totalProfit += WINNER_PRIZE[1] * rankCount[5];
+  profitRate = (totalProfit / budget).toFixed(1);
+  Console.print(`총 수익률은 ${profitRate}%입니다.`);
+}
+  
 export default App;
