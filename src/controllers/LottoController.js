@@ -1,4 +1,6 @@
+import Lotto from '../Lotto.js';
 import LottoEngine from '../models/LottoEngine.js';
+import LottoValidator from '../models/LottoValidator.js';
 import PurchaseAmountValidator from '../models/PurchaseAmountValidator.js';
 import InputParser from '../utils/InputParser.js';
 import InputView from '../views/InputView.js';
@@ -11,6 +13,8 @@ class LottoController {
 
     const lottos = LottoEngine.generateLottos(purchaseAmount);
     OutputView.printLottos(lottos);
+
+    const winningLotto = await this.readWinningLottoNumbersUntilValid();
   }
 
   /**
@@ -43,6 +47,16 @@ class LottoController {
 
   static async readPurchaseAmountUntilValid() {
     return await this.#retryOnFailure(this.validateAndGetPurchaseAmount);
+  }
+
+  static async validateAndGetWinningLottoNumbers() {
+    const input = await InputView.readWinningNumbers();
+    const numbers = InputParser.parseNumbers(input);
+    return new Lotto(numbers);
+  }
+
+  static async readWinningLottoNumbersUntilValid() {
+    return await this.#retryOnFailure(this.validateAndGetWinningLottoNumbers);
   }
 }
 
