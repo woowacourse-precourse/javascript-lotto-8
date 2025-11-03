@@ -14,8 +14,8 @@ class WinningNum {
     if (numbers.length !== 6) {
       throw new Error("[ERROR] 당첨 번호는 6개여야 합니다.");
     }
-    if(!numbers.every(num => num >= 1 && num <= 45)){
-        throw new Error("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.")
+    if (!numbers.every((num) => num >= 1 && num <= 45)) {
+      throw new Error("[ERROR] 당첨 번호는 1~45 범위의 숫자여야 합니다.");
     }
     if (new Set(numbers).size !== numbers.length) {
       throw new Error("[ERROR] 당첨 번호에 중복된 숫자가 있으면 안 됩니다.");
@@ -34,18 +34,17 @@ class WinningNum {
     }
   }
 
-  setBonusNum(n){
+  setBonusNum(n) {
     this.#validateBonusNumber(n);
     this.#bonusNumber = n;
   }
 
-  get1(){
+  getNumbers() {
     return this.#numbers;
   }
-  get2(){
+  getBonusNumber() {
     return this.#bonusNumber;
   }
-
 }
 
 export default WinningNum;

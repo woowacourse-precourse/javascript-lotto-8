@@ -18,6 +18,10 @@ class Lotto {
   print() {
     return `[${this.#numbers.join(", ")}]`;
   }
+
+  get() {
+    return this.#numbers;
+  }
 }
 
 export default Lotto;
