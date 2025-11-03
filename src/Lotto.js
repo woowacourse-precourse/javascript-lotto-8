@@ -30,11 +30,11 @@ class Lotto {
     ).length;
     const matchBonusNum = this.#numbers.includes(Number(bonusNum)); // T/F
 
-    if (matchWinNumCount === 6) return "1등";
-    if (matchWinNumCount === 5 && matchBonusNum) return "2등";
-    if (matchWinNumCount === 5) return "3등";
-    if (matchWinNumCount === 4) return "4등";
     if (matchWinNumCount === 3) return "5등";
+    if (matchWinNumCount === 4) return "4등";
+    if (matchWinNumCount === 5) return "3등";
+    if (matchWinNumCount === 5 && matchBonusNum) return "2등";
+    if (matchWinNumCount === 6) return "1등";
     return "꽝";
   }
 }

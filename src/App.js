@@ -46,14 +46,45 @@ class App {
       throw new Error("[ERROR]보너스 번호는 숫자여야 합니다.");
 
     // 조건 처리 2
+    // 출력 2
+    let rankCounts = {
+      1: 0,
+      2: 0,
+      3: 0,
+      4: 0,
+      5: 0,
+      0: 0,
+    };
+
     Console.print("당첨 통계");
     Console.print("---");
     for (const lotto of lottos) {
-      const compareLottoNum = lotto.compareLottoNum(winningNumArr, bonusNum);
-      Console.print(compareLottoNum);
+      const rank = lotto.compareLottoNum(winningNumArr, bonusNum);
+      switch (rank) {
+        case "1등":
+          rankCounts[1]++;
+          break;
+        case "2등":
+          rankCounts[2]++;
+          break;
+        case "3등":
+          rankCounts[3]++;
+          break;
+        case "4등":
+          rankCounts[4]++;
+          break;
+        case "5등":
+          rankCounts[5]++;
+          break;
+        default:
+          rankCounts[0]++;
+      }
     }
-
-    // 출력 2
+    Console.print(`3개 일치 (5,000원) - ${rankCounts[5]}`);
+    Console.print(`4개 일치 (50,000원) - ${rankCounts[4]}`);
+    Console.print(`5개 일치 (1,500,000원) - ${rankCounts[3]}`);
+    Console.print(`5개 일치, 보너스 볼 일치 (30,000,000원) - ${rankCounts[2]}`);
+    Console.print(`6개 일치 (2,000,000,000원) - ${rankCounts[1]}`);
   }
 }
 
