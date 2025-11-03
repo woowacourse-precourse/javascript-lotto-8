@@ -4,11 +4,7 @@ import { MissionUtils } from "@woowacourse/mission-utils";
 
 const Console = MissionUtils.Console;
 
-/**
- * 
- * @param {String} winningNums 
- */
-export function initWinningNumbers(winningNums) {
+function initWinningNumbers(winningNums) {
   const inputArr = Array.from(winningNums.split(','));
   const lotto = makeLottoByInput(inputArr);
   const winningNumbers = new WinningNumbers(lotto.getNums());
@@ -16,12 +12,7 @@ export function initWinningNumbers(winningNums) {
   return winningNumbers;
 }
 
-/**
- * 
- * @param {WinningNumbers} winningNumbers
- * @param {String} num 
- */
-export function initBonusNumber(winningNumbers, num) {
+function initBonusNumber(winningNumbers, num) {
   const bonusNum = Number.parseInt(num);
   winningNumbers.setBonusNumber(bonusNum);
 }
@@ -41,7 +32,6 @@ export async function inputWinningNums(line) {
 }
 
 export async function inputBonusNum(winningNumbers, line) {
-
   while (true) {
     try {
       const inputNum = await Console.readLineAsync(line);
