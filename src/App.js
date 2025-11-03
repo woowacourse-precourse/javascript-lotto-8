@@ -68,6 +68,11 @@ class App {
     return numbers;
   }
 
+  #calculateAndPrintResults(winningLotto) {
+    const results = this.#calculateResults(winningLotto);
+    this.#printResults(results);
+  }
+  
   #calculateResults(winningLotto) {
     const results = {
       1: 0,
@@ -89,7 +94,7 @@ class App {
 
     return results;
   }
-  
+
   #getRank(matchCount, hasBonus) {
     if (matchCount === 6) {
       return 1;
