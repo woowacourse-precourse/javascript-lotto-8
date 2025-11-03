@@ -6,8 +6,12 @@ class Cost {
     this.#cost = this.#parse(cost);;
   }
 
+  #isNumber(value){
+    return !Number.isNaN(Number(value))
+  }
+
   #validate(cost){
-    if (cost === '1000j') {
+    if (!this.#isNumber(cost)) {
       throw Error('문자열 포함안됨');
     }
 
