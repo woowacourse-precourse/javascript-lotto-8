@@ -10,7 +10,24 @@ class Draw {
     this.bonusNumber = this.#parseBonusNumber(bonusNumber);
   }
 
+  #isNumber(value){
+    return !Number.isNaN(Number(value))
+  }
+
   #valdateWinningNumbers(winningNumbers) {
+    const raw = winningNumbers.split(',');
+
+    if (raw.some((v) => !this.#isNumber(v))) {
+      throw Error('로또 번호는 숫자여야 합니다.');
+    }
+
+    if (raw.length !== 6) {
+      throw Error('로또 번호는 6개여야 합니다.');
+    }
+
+    if (!raw.every((v) => Number(v) >= 1 && Number(v) <= 45)) {
+      throw Error('로또 번호는 1과 45 사이의 숫자여야 합니다.')
+    }
   }
 
   #parseWinnigNumber(winningNumbers) {
