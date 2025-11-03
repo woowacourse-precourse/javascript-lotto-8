@@ -26,7 +26,7 @@ class App {
     const winningNumArr = winningNum.split(",").map((num) => Number(num));
     if (winningNumArr.length !== 6)
       throw new Error("[ERROR]당첨 번호는 6개여야 합니다.");
-    winningNumArr.map((num) => {
+    winningNumArr.forEach((num) => {
       if (num < 1 || num > 45)
         throw new Error("[ERROR]당첨 번호는 1~45 사이의 숫자여야 합니다.");
       if (isNaN(num)) throw new Error("[ERROR]당첨 번호는 숫자여야 합니다.");
@@ -100,9 +100,7 @@ class App {
     for (const key in rankCounts) {
       totalReward += rankCounts[key] * reward[key];
     }
-    const rateOfReturn = (((totalReward - buyPrice) / buyPrice) * 100).toFixed(
-      1
-    );
+    const rateOfReturn = ((totalReward / buyPrice) * 100).toFixed(1);
     Console.print(`총 수익률은 ${rateOfReturn}%입니다.`);
   }
 }

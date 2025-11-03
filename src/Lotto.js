@@ -21,6 +21,14 @@ class Lotto {
     if (numbers.length !== 6) {
       throw new Error("[ERROR] 로또 번호는 6개여야 합니다.");
     }
+    numbers.forEach((num) => {
+      if (num < 1 || num > 45)
+        throw new Error("[ERROR]로또 번호는 1~45 사이의 숫자여야 합니다.");
+      if (isNaN(num)) throw new Error("[ERROR]로또 번호는 숫자여야 합니다.");
+      const hasDuplicate = new Set(numbers).size !== numbers.length;
+      if (hasDuplicate)
+        throw new Error("[ERROR]로또 번호는 서로 다른 숫자여야 합니다.");
+    });
   }
 
   // 조건 처리 2 - 당첨 번호 비교 (한 장과만 비교)
