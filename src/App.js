@@ -5,11 +5,13 @@ class App {
   async run() {
     // 사용자 입력 1 - 구입 금액
     const buyPrice = await Console.readLineAsync("구입금액을 입력해 주세요.");
-    if (buyPrice % 1000 !== 0)
-      throw new Error("[ERROR] 구입금액은 1,000원 단위로 작성해주세요");
+    if (Number(buyPrice) % 1000 !== 0)
+      throw new Error("[ERROR] 구입금액은 1,000원 단위로 작성해주세요.");
+    if (isNaN(Number(buyPrice)))
+      throw new Error("[ERROR] 구입금액은 숫자여야 합니다.");
 
     // 출력 1
-    const lottoPaper = buyPrice / 1000;
+    const lottoPaper = Number(buyPrice) / 1000;
     Console.print(`${lottoPaper}개를 구매했습니다.`);
 
     const lottos = [];
