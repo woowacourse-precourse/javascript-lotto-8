@@ -1,5 +1,6 @@
 
 import LottoCalculator from '../src/LottoCalculator.js';
+import { PRIZE_MONEY } from '../src/Constant.js';
 
 const mockLotto = (matchCount, hasBonus) => ({
   match: jest.fn().mockReturnValue(matchCount),
@@ -76,5 +77,77 @@ describe('LottoCalculator (당첨 통계 집계) 테스트', () => {
     expect(result.get(5)).toBe(0);
     expect(result.get('BONUS')).toBe(0);
     expect(result.get(6)).toBe(0);
+  });
+});
+
+describe('LottoCalculator (수익률 계산) 테스트', () => {
+  const createStats = (ranks = {}) => {
+    const statistics = new Map();
+    PRIZE_MONEY.forEach((_, key) => statistics.set(key, 0));
+    Object.entries(ranks).forEach(([key, count]) => {
+      const rankKey = isNaN(Number(key)) ? key : Number(key);
+      statistics.set(rankKey, count);
+    });
+    return statistics;
+  };
+
+  test('8000원 투자, 5000원(5등 1개) 당첨 시, "62.5%"를 반환한다.', () => {
+    // given
+    const purchaseAmount = 8000;
+    const statistics = createStats({ 3: 1 });
+
+    // when
+    const returnRate = LottoCalculator.calculateReturnRate(
+      statistics,
+      purchaseAmount,
+    );
+
+    // then
+    expect(returnRate).toBe('62.5%');
+  });
+
+  test('1000원 투자, 0원 당첨 시, "0.0%"를 반환한다.', () => {
+    // given
+    const purchaseAmount = 1000;
+    const statistics = createStats();
+
+    // when
+    const returnRate = LottoCalculator.calculateReturnRate(
+      statistics,
+      purchaseAmount,
+    );
+
+    // then
+    expect(returnRate).toBe('0.0%');
+  });
+
+  test('1000원 투자, 50000원(4등 1개) 당첨 시, "5000.0%"를 반환한다.', () => {
+    // given
+    const purchaseAmount = 1000;
+    const statistics = createStats({ 4: 1 });
+
+    // when
+    const returnRate = LottoCalculator.calculateReturnRate(
+      statistics,
+      purchaseAmount,
+    );
+
+    // then
+    expect(returnRate).toBe('5000.0%');
+  });
+
+  test('3000원 투자, 5000원(5등 1개) 당첨 시, "166.7%" (반올림)를 반환한다.', () => {
+    // given
+    const purchaseAmount = 3000;
+    const statistics = createStats({ 3: 1 });
+
+    // when
+    const returnRate = LottoCalculator.calculateReturnRate(
+      statistics,
+      purchaseAmount,
+    );
+
+    // then
+    expect(returnRate).toBe('166.7%');
   });
 });

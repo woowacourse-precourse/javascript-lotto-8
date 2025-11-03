@@ -40,6 +40,26 @@ class LottoCalculator {
       statistics.set(matchCount, statistics.get(matchCount) + 1);
     }
   }
+
+  static calculateReturnRate(statistics, purchaseAmount) {
+    const totalPrizeMoney = this.#calculateTotalPrize(statistics);
+
+    const rate = (totalPrizeMoney / purchaseAmount) * 100;
+
+    return rate.toFixed(1) + '%';
+  }
+
+  static #calculateTotalPrize(statistics) {
+    let totalPrizeMoney = 0;
+
+    statistics.forEach((count, rank) => {
+      const prize = PRIZE_MONEY.get(rank);
+      totalPrizeMoney += prize * count;
+    });
+
+    return totalPrizeMoney;
+  }
 }
+
 
 export default LottoCalculator;
