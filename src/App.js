@@ -3,6 +3,12 @@ class App {
 
   }
 
+  #parsePurchaseAmount(input) {
+    const amount = Number(input);
+    this.#validateAmount(amount);
+    return amount;
+  }
+
   #validateAmount(amount) {
     if (Number.isNaN(amount) || amount <= 0) {
       throw new Error("[ERROR] 구입 금액은 양수여야 합니다.");
