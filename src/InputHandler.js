@@ -3,7 +3,7 @@ import Validator from "./Validator.js";
 
 class InputHandler {
   async readPurchaseAmount() {
-    const input = await Console.readLineAsync("구입금액을 입력해 주세요\n");
+    const input = await Console.readLineAsync("구입금액을 입력해 주세요.\n");
     const amount = this.parsePurchaseAmount(input);
     Validator.validatePurchaseAmount(amount);
     return amount;
@@ -19,6 +19,7 @@ class InputHandler {
   }
 
   async readWinningNumbers() {
+    Console.print("");
     const input = await Console.readLineAsync("당첨 번호를 입력해 주세요.\n");
     const numbers = this.parseWinningNumbers(input);
     Validator.validateWinningNumbers(numbers);
@@ -40,6 +41,7 @@ class InputHandler {
   }
 
   async readBonusNumber(winningNumbers) {
+    Console.print("");
     const input = await Console.readLineAsync("보너스 번호를 입력해 주세요.\n");
     const bonusNumber = this.parseBonusNumber(input);
     Validator.validateBonusNumber(bonusNumber, winningNumbers);
