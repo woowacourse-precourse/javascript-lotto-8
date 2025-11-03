@@ -1,10 +1,21 @@
-import { Console } from "@woowacourse/mission-utils";
-import PurchaseValidator from ".PurchaseValidator.js";
+import { Console, Random } from "@woowacourse/mission-utils";
+import PurchaseValidator from "./PurchaseValidator.js";
+import Lotto from "./Lotto.js";
 
 class App {
+  constructor() {
+    this.lottos = []; // 발행된 로또들을 저장할 배열
+  }
+
   async run() {
     const purchaseAmount = await this.#askPurchaseAmount();
-    Console.print(`구입 금액: ${purchaseAmount}원`);
+    this.#publishLottos(purchaseAmount); // 🚀 발행 호출 추가
+
+    //확인용
+    Console.print(`\n${this.lottos.length}개를 구매했습니다.`);
+    this.lottos.forEach((lotto) => {
+      Console.print(`[${lotto.getSortedNumbers().join(", ")}]`);
+    });
   }
 
   async #askPurchaseAmount() {
@@ -16,6 +27,15 @@ class App {
       } catch (error) {
         Console.print(error.message); // [ERROR] 출력 후 다시 입력
       }
+    }
+  }
+
+  #publishLottos(purchaseAmount) {
+    const count = purchaseAmount / 1000;
+    for (let i = 0; i < count; i++) {
+      const numbers = Random.pickUniqueNumbersInRange(1, 45, 6);
+      const lotto = new Lotto(numbers);
+      this.lottos.push(lotto);
     }
   }
 }
