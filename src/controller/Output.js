@@ -3,18 +3,18 @@ import { PRINT } from '../constants/Constants.js';
 import { RANK } from '../constants/LottoConstants.js';
 
 class Output {
-  printCount(count) {
+  static printCount(count) {
     MissionUtils.Console.print(PRINT.PURCHASE_AMOUT(count));
   }
 
-  printLottos(lottos) {
+  static printLottos(lottos) {
     lottos.forEach((lotto) => {
       const numbers = lotto.getNumbers();
       MissionUtils.Console.print(`[${numbers.join(', ')}]`);
     });
   }
 
-  printStatistics(rank) {
+  static printStatistics(rank) {
     MissionUtils.Console.print(PRINT.STATISTICS_TITLE);
 
     for (let i = 5; i >= 1; i--) {
@@ -22,11 +22,11 @@ class Output {
     }
   }
 
-  printProfitRate(rate) {
+  static printProfitRate(rate) {
     MissionUtils.Console.print(PRINT.PROFIT_RATE(rate));
   }
 
-  printError(message) {
+  static printError(message) {
     MissionUtils.Console.print(message);
   }
 }

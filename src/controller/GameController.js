@@ -8,15 +8,7 @@ import Input from './Input.js';
 import Output from './Output.js';
 
 class GameController {
-  #input;
-  #output;
-
-  constructor() {
-    this.#input = new Input();
-    this.#output = new Output();
-  }
-
-  async run() {
+  static async run() {
     const amount = await this.getPurchaseAmount();
     const lottos = this.issueLottos(amount);
 
@@ -26,53 +18,53 @@ class GameController {
     this.showResult(drawNumbers, bonusNumber, lottos, amount);
   }
 
-  async getPurchaseAmount() {
+  static async getPurchaseAmount() {
     try {
-      const input = await this.#input.readPurchaseAmount();
+      const input = await Input.readPurchaseAmount();
       PurchaseValidator.validate(input);
       return input;
     } catch (error) {
-      this.#output.printError(error.message);
+      Output.printError(error.message);
       return await this.getPurchaseAmount();
     }
   }
 
-  issueLottos(amount) {
+  static issueLottos(amount) {
     const lottos = LottoIssuer.issue(amount);
-    this.#output.printCount(lottos.length);
-    this.#output.printLottos(lottos);
+    Output.printCount(lottos.length);
+    Output.printLottos(lottos);
 
     return lottos;
   }
 
-  async getDrawNumbers() {
+  static async getDrawNumbers() {
     try {
-      const input = await this.#input.readDrawNumbers();
+      const input = await Input.readDrawNumbers();
       DrawNumberValidator.validate(input);
       return input.map(Number);
     } catch (error) {
-      this.#output.printError(error.message);
+      Output.printError(error.message);
       return await this.getDrawNumbers();
     }
   }
 
-  async getBonusNumber(drawNumbers) {
+  static async getBonusNumber(drawNumbers) {
     try {
-      const input = await this.#input.readBonusNumber();
+      const input = await Input.readBonusNumber();
       BonusNumberValidator.validate(input, drawNumbers);
       return Number(input);
     } catch (error) {
-      this.#output.printError(error.message);
+      Output.printError(error.message);
       return await this.getBonusNumber(drawNumbers);
     }
   }
 
-  showResult(drawNumbers, bonusNumber, lottos, amount) {
+  static showResult(drawNumbers, bonusNumber, lottos, amount) {
     const lottoDraw = new LottoDraw(drawNumbers, bonusNumber);
     const result = new LottoResult(lottos, lottoDraw);
 
-    this.#output.printStatistics(result.getRank());
-    this.#output.printProfitRate(result.calculateProfit(amount));
+    Output.printStatistics(result.getRank());
+    Output.printProfitRate(result.calculateProfit(amount));
   }
 }
 
