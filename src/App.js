@@ -87,6 +87,16 @@ class App {
     return null;
   }
   
+  #calculateTotalReward(results) {
+    const rewardPerRank = [0, 2000000000, 30000000, 1500000, 50000, 5000];
+    let total = 0;
+
+    for (let rank = 1; rank <= 5; rank++) {
+      total += results[rank] * rewardPerRank[rank];
+    }
+
+    return total;
+  }
 
 }
 
