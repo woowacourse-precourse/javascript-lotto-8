@@ -1,13 +1,17 @@
 import LottoController from './LottoController.js';
 
 class App {
+  lottery;
+
+  constructor(){
+    this.lottery = new LottoController();
+  }
   async run() {
+    const lottery = this.lottery;
     try {
-      const lottery = new LottoController();
       await lottery.start();
     } catch (err) {
-      const app = new App();
-      await app.run();
+      await this.run();
     }
   }
 }
