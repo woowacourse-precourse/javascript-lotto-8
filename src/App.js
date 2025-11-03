@@ -13,8 +13,12 @@ class App {
       const costInstance = new Cost(costMessage);
       const { count } = costInstance;
 
+      OutputView.printCount(count);
+
       const lottosInstance = new Lottos(count);
       const { numbers } = lottosInstance;
+
+      OutputView.printNumbers(numbers);
 
       const {
         winningResults, returnOnInvestment,
@@ -22,9 +26,6 @@ class App {
         winningResults: [1, 0, 0, 0, 0],
         returnOnInvestment: 62.5,
       };
-
-      OutputView.printCount(count);
-      OutputView.printNumbers(numbers);
 
       OutputView.printWinningResults(winningResults);
       OutputView.printReturnOnInvestment(returnOnInvestment);
