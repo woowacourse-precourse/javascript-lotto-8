@@ -1,7 +1,10 @@
 import { Console } from '@woowacourse/mission-utils';
 
 import { INPUT_QUERY } from '../Constant.js';
-import { validatePurchaseAmount } from '../Validation.js';
+import {
+  validatePurchaseAmount,
+  validateWinningNumbers
+} from '../Validation.js';
 
 const InputView = {
   async readPurchaseAmount() {
@@ -10,6 +13,17 @@ const InputView = {
     validatePurchaseAmount(amountInput);
 
     return Number(amountInput);
+  },
+
+  async readWinningNumbers() {
+    const numbersInput = await Console.readLineAsync(
+      INPUT_QUERY.WINNING_NUMBERS,
+    );
+    const numbers = numbersInput.split(',').map(Number);
+
+    validateWinningNumbers(numbers);
+
+    return numbers;
   },
 
 };

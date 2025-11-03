@@ -12,6 +12,8 @@ import { retryOnFailure } from './utils.js';
 class App {
   async run() {
     const purchaseAmount = await retryOnFailure(InputView.readPurchaseAmount);
+
+    const winningNumbers = await retryOnFailure(InputView.readWinningNumbers);
   }
 }
 

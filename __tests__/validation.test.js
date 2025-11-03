@@ -1,7 +1,11 @@
 
-import { validatePurchaseAmount } from '../src/Validation.js';
+import {
+  validatePurchaseAmount,
+  validateWinningNumbers
+} from '../src/Validation.js';
 import { ERROR_MESSAGE } from '../src/Constant.js';
 
+// 구입 금액 증
 describe('구입 금액 유효성 검사 (validatePurchaseAmount)', () => {
   test('구입 금액이 1000원 단위가 아니면 에러를 발생시킨다.', () => {
     // given
@@ -59,5 +63,56 @@ describe('구입 금액 유효성 검사 (validatePurchaseAmount)', () => {
 
     // when & then
     expect(() => validatePurchaseAmount(input)).not.toThrow();
+  });
+});
+
+// 당첨 번호 검증
+describe('당첨 번호 유효성 검사 (validateWinningNumbers)', () => {
+  test('당첨 번호가 6개가 아니면 에러를 발생시킨다.', () => {
+    // given
+    const input = [1, 2, 3, 4, 5];
+
+    // when & then
+    expect(() => validateWinningNumbers(input)).toThrow(
+      ERROR_MESSAGE.INVALID_WINNING_NUMBER_COUNT,
+    );
+  });
+
+  test('당첨 번호 중 1~45 범위를 벗어난 숫자가 있으면 에러를 발생시킨다.', () => {
+    // given
+    const input = [1, 2, 3, 4, 5, 46];
+
+    // when & then
+    expect(() => validateWinningNumbers(input)).toThrow(
+      ERROR_MESSAGE.INVALID_NUMBER_RANGE,
+    );
+  });
+
+  test('당첨 번호 중 중복된 숫자가 있으면 에러를 발생시킨다.', () => {
+    // given
+    const input = [1, 2, 3, 4, 5, 5];
+
+    // when & then
+    expect(() => validateWinningNumbers(input)).toThrow(
+      ERROR_MESSAGE.DUPLICATE_WINNING_NUMBERS,
+    );
+  });
+
+  test('당첨 번호 중 숫자가 아닌 값(NaN)이 포함되면 에러를 발생시킨다.', () => {
+    // given
+    const input = [1, 2, 3, 4, 5, NaN];
+
+    // when & then
+    expect(() => validateWinningNumbers(input)).toThrow(
+      ERROR_MESSAGE.INVALID_NUMBER_RANGE,
+    );
+  });
+
+  test('유효한 당첨 번호(6개, 범위 내, 중복 없음)는 에러를 발생시키지 않는다.', () => {
+    // given
+    const input = [7, 14, 21, 28, 35, 42];
+
+    // when & then
+    expect(() => validateWinningNumbers(input)).not.toThrow();
   });
 });
