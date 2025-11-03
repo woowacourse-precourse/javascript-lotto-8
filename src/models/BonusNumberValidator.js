@@ -1,5 +1,5 @@
-import { ERROR_MESSAGE } from '../utils/constants';
-import LottoValidator from './LottoValidator';
+import { ERROR_MESSAGE } from '../utils/constants.js';
+import LottoValidator from './LottoValidator.js';
 
 class BonusNumberValidator {
   static assertValid(winningLotto, bonusNumber) {

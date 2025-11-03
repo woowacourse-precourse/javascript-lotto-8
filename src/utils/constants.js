@@ -1,8 +1,8 @@
 export const MESSAGE = Object.freeze({
   // 입력 안내
   PURCHASE_AMOUNT_INPUT: '구입 금액을 입력해 주세요.\n',
-  WINNING_NUMBERS_INPUT: '당첨 번호를 입력해 주세요.\n',
-  BONUS_NUMBER_INPUT: '보너스 번호를 입력해 주세요.\n',
+  WINNING_NUMBERS_INPUT: '\n당첨 번호를 입력해 주세요.\n',
+  BONUS_NUMBER_INPUT: '\n보너스 번호를 입력해 주세요.\n',
 
   // 출력 메시지
   NEW_LINE: '\n',
