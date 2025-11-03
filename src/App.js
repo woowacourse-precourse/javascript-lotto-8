@@ -9,6 +9,7 @@
 import { retryOnFailure } from './utils.js';
 import { InputView, OutputView } from './View';
 import LottoIssuer from './LottoIssuer.js';
+import LottoCalculator from './LottoCalculator.js';
 
 class App {
   async run() {
@@ -18,6 +19,12 @@ class App {
 
     const lottos = LottoIssuer.publishLottos(purchaseAmount);
     OutputView.printLottos(lottos);
+
+    const statistics = LottoCalculator.calculate(
+      lottos,
+      winningNumbers,
+      bonusNumber,
+    );
   }
 }
 
