@@ -56,6 +56,15 @@ class App {
       0: 0,
     };
 
+    const reward = {
+      1: 2000000000,
+      2: 30000000,
+      3: 1500000,
+      4: 50000,
+      5: 5000,
+      0: 0,
+    };
+
     Console.print("당첨 통계");
     Console.print("---");
     for (const lotto of lottos) {
@@ -85,6 +94,16 @@ class App {
     Console.print(`5개 일치 (1,500,000원) - ${rankCounts[3]}`);
     Console.print(`5개 일치, 보너스 볼 일치 (30,000,000원) - ${rankCounts[2]}`);
     Console.print(`6개 일치 (2,000,000,000원) - ${rankCounts[1]}`);
+
+    // 조건 처리 3
+    let totalReward = 0;
+    for (const key in rankCounts) {
+      totalReward += rankCounts[key] * reward[key];
+    }
+    const rateOfReturn = (((totalReward - buyPrice) / buyPrice) * 100).toFixed(
+      1
+    );
+    Console.print(rateOfReturn);
   }
 }
 
