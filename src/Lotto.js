@@ -3,9 +3,15 @@ import { Random } from "@woowacourse/mission-utils";
 class Lotto {
   #numbers;
 
-  constructor() {
-    this.#numbers = this.generateLottoNumArr();
+  constructor(numbers) {
+    if (numbers) {
+      this.#validate(numbers);
+      this.#numbers = numbers;
+    } else {
+      this.#numbers = this.generateLottoNumArr();
+    }
   }
+
   // 조건 처리 1 - 로또 번호 발생
   generateLottoNumArr() {
     let lottoNumArr = Random.pickUniqueNumbersInRange(1, 45, 6);
