@@ -1,6 +1,20 @@
 import { Console, Random } from "@woowacourse/mission-utils";
 import Lotto from "./Lotto.js";
 const LOTTO_PRICE = 1000;
+const RANK = {
+  FIRST: "first",
+  SECOND: "second",
+  THIRD: "third",
+  FOURTH: "fourth",
+  FIFTH: "fifth",
+};
+const RANK_INFO = {
+  [RANK.FIRST]: { matchCount: 6, prize: 2000000000, requireBonus: false },
+  [RANK.SECOND]: { matchCount: 5, prize: 30000000, requireBonus: true },
+  [RANK.THIRD]: { matchCount: 5, prize: 1500000, requireBonus: false },
+  [RANK.FOURTH]: { matchCount: 4, prize: 50000, requireBonus: false },
+  [RANK.FIFTH]: { matchCount: 3, prize: 5000, requireBonus: false },
+};
 class App {
   async run() {
     const payAmount = await this.readPayAmount();
@@ -8,14 +22,18 @@ class App {
     const lottos = this.generateLottos(numberOfLottos);
     const winningNumbers = await this.readWinningNumbers();
     const bonusNumber = await this.readBonusNumber();
-    Console.print(winningNumbers);
-    Console.print(bonusNumber);
+    this.printWinningStatistics(lottos, winningNumbers, bonusNumber, payAmount);
   }
   async readPayAmount() {
-    const userInput = await Console.readLineAsync(
-      "구입금액을 입력해 주세요.\n"
-    );
-    return this.validatePayAmount(userInput);
+    try {
+      const userInput = await Console.readLineAsync(
+        "구입금액을 입력해 주세요.\n"
+      );
+      return this.validatePayAmount(userInput);
+    } catch (error) {
+      Console.print(error.message);
+      return this.readPayAmount();
+    }
   }
 
   validatePayAmount(userInput) {
@@ -48,38 +66,43 @@ class App {
   }
 
   async readWinningNumbers() {
-    const userInput = await Console.readLineAsync(
-      "\n당첨 번호를 입력해 주세요.\n"
-    );
+    try {
+      const userInput = await Console.readLineAsync(
+        "\n당첨 번호를 입력해 주세요.\n"
+      );
+      return this.validateWinningNumbersInput(userInput);
+    } catch (error) {
+      Console.print(error.message);
+      return this.readWinningNumbers();
+    }
+  }
+
+  validateWinningNumbersInput(userInput) {
     if (!userInput.includes(",")) {
       throw new Error("[ERROR] 당첨 번호는 쉼표로 구분하여 입력해 주세요.");
     }
+
     const numberStrings = userInput.split(",").map((num) => num.trim());
-    return this.validateWinningNumbersInput(numberStrings);
-  }
-
-  validateWinningNumbersInput(numberStrings) {
-    if (numberStrings.length !== 6) {
-      throw new Error("[ERROR] 당첨 번호는 6개여야 합니다.");
-    }
-
     const numbers = numberStrings.map(Number);
+
     if (numbers.some((num) => isNaN(num))) {
       throw new Error("[ERROR] 당첨 번호는 숫자여야 합니다.");
     }
 
-    if (new Set(numbers).size !== 6) {
-      throw new Error("[ERROR] 당첨 번호는 중복될 수 없습니다.");
-    }
-
-    return this.validateNumberRange(numbers, "당첨 번호");
+    new Lotto(numbers);
+    return numbers;
   }
 
   async readBonusNumber() {
-    const userInput = await Console.readLineAsync(
-      "\n보너스 번호를 입력해 주세요.\n"
-    );
-    return this.validateBonusNumberInput(userInput.trim())[0];
+    try {
+      const userInput = await Console.readLineAsync(
+        "\n보너스 번호를 입력해 주세요.\n"
+      );
+      return this.validateBonusNumberInput(userInput.trim());
+    } catch (error) {
+      Console.print(error.message);
+      return this.readBonusNumber();
+    }
   }
 
   validateBonusNumberInput(numberString) {
@@ -87,16 +110,78 @@ class App {
     if (isNaN(number)) {
       throw new Error("[ERROR] 보너스 번호는 숫자여야 합니다.");
     }
-    return this.validateNumberRange([number], "보너스 번호");
+    if (number < 1 || number > 45) {
+      throw new Error("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+    }
+    return number;
   }
 
-  validateNumberRange(numbers, fieldName) {
-    if (numbers.some((num) => num < 1 || num > 45)) {
-      throw new Error(
-        `[ERROR] ${fieldName}는 1부터 45 사이의 숫자여야 합니다.`
-      );
-    }
-    return numbers;
+  printWinningStatistics(lottos, winningNumbers, bonusNumber, payAmount) {
+    Console.print("\n당첨 통계");
+    Console.print("---");
+    const statistics = this.calculateStatistics(
+      lottos,
+      winningNumbers,
+      bonusNumber
+    );
+    this.printEachRank(statistics);
+    this.printProfitRate(statistics, payAmount);
+  }
+
+  calculateStatistics(lottos, winningNumbers, bonusNumber) {
+    const statistics = {
+      [RANK.FIFTH]: 0,
+      [RANK.FOURTH]: 0,
+      [RANK.THIRD]: 0,
+      [RANK.SECOND]: 0,
+      [RANK.FIRST]: 0,
+    };
+    lottos.forEach((lotto) => {
+      const rank = this.determineRank(lotto, winningNumbers, bonusNumber);
+      if (rank) {
+        statistics[rank]++;
+      }
+    });
+    return statistics;
+  }
+
+  determineRank(lotto, winningNumbers, bonusNumber) {
+    const matchCount = lotto.countMatches(winningNumbers);
+    const hasBonus = lotto.hasNumber(bonusNumber);
+
+    if (matchCount === 6) return RANK.FIRST;
+    if (matchCount === 5 && hasBonus) return RANK.SECOND;
+    if (matchCount === 5) return RANK.THIRD;
+    if (matchCount === 4) return RANK.FOURTH;
+    if (matchCount === 3) return RANK.FIFTH;
+    return null;
+  }
+
+  printEachRank(statistics) {
+    Console.print(this.formatRankMessage(RANK.FIFTH, statistics[RANK.FIFTH]));
+    Console.print(this.formatRankMessage(RANK.FOURTH, statistics[RANK.FOURTH]));
+    Console.print(this.formatRankMessage(RANK.THIRD, statistics[RANK.THIRD]));
+    Console.print(this.formatRankMessage(RANK.SECOND, statistics[RANK.SECOND]));
+    Console.print(this.formatRankMessage(RANK.FIRST, statistics[RANK.FIRST]));
+  }
+
+  formatRankMessage(rank, count) {
+    const { matchCount, prize, requireBonus } = RANK_INFO[rank];
+    const bonusText = requireBonus ? ", 보너스 볼 일치" : "";
+    return `${matchCount}개 일치${bonusText} (${prize.toLocaleString()}원) - ${count}개`;
+  }
+
+  printProfitRate(statistics, payAmount) {
+    const totalProfit = this.calculateTotalProfit(statistics);
+    const profitRate = ((totalProfit / payAmount) * 100).toFixed(1);
+    Console.print(`총 수익률은 ${profitRate}%입니다.`);
+  }
+
+  calculateTotalProfit(statistics) {
+    return Object.keys(RANK).reduce((total, rankKey) => {
+      const rank = RANK[rankKey];
+      return total + statistics[rank] * RANK_INFO[rank].prize;
+    }, 0);
   }
 }
 
