@@ -1,3 +1,4 @@
+import LottoBundle from "./model/LottoBundle.js";
 import LottoMachine from "./service/LottoMachine.js";
 import InputView from "./view/InputView.js";
 
@@ -5,6 +6,7 @@ class App {
   async run() {
     const purchaseAmount = await InputView.readPurchaseAmount();
     const lottoMachine = new LottoMachine(purchaseAmount);
+    const lottoBundle = new LottoBundle(lottoMachine.getLottos());
   }
 }
 
