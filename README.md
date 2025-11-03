@@ -246,6 +246,7 @@
 
   - printLottoCount : `OutputView.printLottoCount(lottoCount);` : 몇장 구매했는지 출력
   - printLottoInfo : `OutputView.printLottoInfo(lottoArray)` : 한장의 정보를 출력
+  - printStates : `OutputView.printStates(counts, returnRate)` : 당첨 통계 전체 표시
 
 - Rank
   - winnigResult : 로또 당첨 여부 판별 분리
