@@ -122,10 +122,21 @@ class Draw {
     this.winningResults = winningResults;
   }
 
+  calculateReturnOnInvestment() {
+    const prizes = [5000, 50000, 1500000, 30000000, 2000000000];
+    const { winningResults } = this;
+
+    const prize = winningResults.reduce((acc, result, index) =>
+      acc + result * prizes[index]
+    , 0);
+    const cost = this.tickets.length * 1000;
+
+    this.returnOnInvestment = prize / cost * 100;
+  }
+
   #draw() {
     this.calculateWinningResults();
-
-    this.returnOnInvestment = 62.5;
+    this.calculateReturnOnInvestment();
   }
 }
 
