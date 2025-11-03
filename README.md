@@ -230,6 +230,7 @@
     - ,로 여러개 입력하려고 하는지 여부 판별 : `Validator.validateBonusSingleValue()`
     - 보너스 번호 숫자 여부 판별 : `Validator.validateBonusIsNumber()`
     - 보너스 번호 정수 여부 판별 : `Validator.validateBonusIsInteger()`
+    - 보너스 번호 범위 판별 : `Validator.validateBonusRange()`
 
 - LottoController class
 

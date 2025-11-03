@@ -98,10 +98,16 @@ export default class Validator {
       throw new Error("[ERROR] 보너스 번호는 정수여야 합니다.");
   }
 
+  static validateBonusRange(bonusRaw) {
+    if (bonusRaw < 1 || bonusRaw > 45)
+      throw new Error("[ERROR] 보너스 번호의 범위가 잘못되었습니다.");
+  }
+
   static validBonusNumberInput(bonusRaw, winningNumbers) {
     this.validateBonusNotEmpty(bonusRaw);
     this.validateBonusSingleValue(bonusRaw);
     this.validateBonusIsNumber(bonusRaw);
     this.validateBonusIsInteger(bonusRaw);
+    this.validateBonusRange(bonusRaw);
   }
 }
