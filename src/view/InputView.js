@@ -20,6 +20,8 @@ const InputView = {
     const numbers = inputNumbers.split(",");
     const winningNumbers = numbers.map((num) => Number(num.trim()));
 
+    Validator.validateWinningNumbers(winningNumbers);
+
     return winningNumbers;
   },
 };
