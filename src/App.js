@@ -25,6 +25,15 @@ class App {
       winningNumbers,
       bonusNumber,
     );
+
+    const returnRate = LottoCalculator.calculateReturnRate(
+      statistics,
+      purchaseAmount,
+    );
+
+    OutputView.printStatistics(statistics);
+    
+    OutputView.printReturnRate(returnRate);
   }
 }
 

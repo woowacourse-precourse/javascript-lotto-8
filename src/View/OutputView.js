@@ -54,6 +54,10 @@ const OutputView = {
       ),
     );
   },
+
+  printReturnRate(returnRate) {
+    Console.print(OUTPUT_MESSAGE.TOTAL_RETURN(returnRate));
+  },
 };
 
 export default OutputView;

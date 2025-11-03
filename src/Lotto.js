@@ -29,7 +29,7 @@ class Lotto {
     }
   }
 
-  getNumber() {
+  getNumbers() {
     return [...this.#numbers].sort((a, b) => a - b);  
   }
 
