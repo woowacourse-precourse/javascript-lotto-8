@@ -33,3 +33,42 @@
 ➤ 번호 일치 계수에 따른 등수 게산이 올바른지 검증  
 ➤ 수익률 계산이 올바른지 검증   
 ➤ 잘못된 입력 시 재입력 루트가 정상적으로 동작하는지 검증
+
+## 📁 파일 구조
+```
+javascript-lotto-8/
+├── 📄 README.md                 # 기능 목록 및 미션 설명
+├── 📄 package.json              # 프리코스 제공 패키지 설정
+├── 📄 App.js                    # 프로그램 실행 진입점 (run 함수 포함)
+│
+├── src/
+|   ├──  Lotto.js                # 로또 클래스 (번호 검증 포함)
+|   |
+│   ├── domain/                  # 핵심 비즈니스 로직
+│   │   ├── LottoMachine.js      # 로또 자동 발행기 (Random 이용)
+│   │   └── ResultCalculator.js  # 당첨 결과 및 수익률 계산 로직
+│   │
+│   ├── io/                      # 입력 및 출력 담당
+│   │   ├── Printer.js           # 콘솔 출력 함수 모음 (결과/에러 출력)
+│   │
+│   ├── utils/                   # 공통 상수, 유틸리티 함수
+│   │   ├── Constants.js         # LOTTO 상수, 에러 메시지, 상금표 등
+│   │   ├── InputParser.js       # 입력값 검증 및 파싱 유틸
+│   │   └── Formatter.js         # 출력 포맷 (숫자/퍼센트 등)
+│   │
+│   └── __tests__/               # 단위 및 통합 테스트 코드
+│       ├── LottoMachineTest.js  # 로또 번호 생성 및 유효성 테스트
+│       ├── InputParserTest.js   # 입력값 검증 테스트
+│       ├── ResultCalculatorTest.js # 등수 및 수익률 계산 테스트
+│       └── AppTest.js            # App.run() 재입력 통합 테스트
+│
+└── node_modules/                # npm 패키지 (자동 생성)
+
+```
+
+## 🧪 테스트 결과
+![image](https://i.ibb.co/Q7MXYsnZ/image.png)  
+• LottoMachineTest: 로또 번호 생성 및 유효성 테스트  
+• InputParserTest: 입력값 검증 테스트  
+• ResultCalculatorTest: 등수 및 수익률 계산 테스트  
+• AppTest: 재입력 통합 테스트
