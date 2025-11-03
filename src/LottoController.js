@@ -30,17 +30,23 @@ class LottoController {
         OutputView.printNumbers(numbers);
       }
 
-      const winningNumbersMessage = await InputView.readWinningNumbers();
-      const bonusNumberMessage = await InputView.readBonusNumbers();
+      this.draw = new Draw({ tickets: this.numbers, });
+
+      if(!this.draw.drawnNumber.winning){
+        const winningNumbersMessage = await InputView.readWinningNumbers();
+        this.draw.setWinning(winningNumbersMessage);
+      }
+
+      if(!this.draw.drawnNumber.bonus){
+        const bonusNumberMessage = await InputView.readBonusNumbers();
+        this.draw.setBonus(bonusNumberMessage);
+      }
+
+      this.draw.draw();
 
       const {
         winningResults, returnOnInvestment,
-      } = new Draw({
-        drawnNumber: {
-          winning: winningNumbersMessage, bonus: bonusNumberMessage,
-        },
-        tickets: this.numbers,
-      });
+      } = this.draw;
 
       OutputView.printWinningResults(winningResults);
       OutputView.printReturnOnInvestment(returnOnInvestment);
