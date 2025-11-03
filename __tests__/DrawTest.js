@@ -2,12 +2,14 @@ import Draw from "../src/Draw.js";
 
 describe("Draw 클래스 테스트", () => {
   test("당첨 번호와 보너스 번호를 넣으면 값을 얻는다", () => {
-    const drawnInstance = new Draw("1,2,3,4,5,6", "7");
+    const drawnInstance = new Draw({
+      drawnNumber: { winning: "1,2,3,4,5,6", bonus: "7" },
+    });
     console.log("drawnInstance", drawnInstance)
-    const { winningNumbers, bonusNumber } = drawnInstance;
+    const { drawnNumber: { winning, bonus } } = drawnInstance;
 
-    expect(winningNumbers).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(bonusNumber).toBe(7);
+    expect(winning).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(bonus).toBe(7);
   });
 
   test("당첨 결과를 뽑는다", () => {
@@ -27,18 +29,26 @@ describe("Draw 클래스 테스트", () => {
   });
 
   test("예외 테스트: wiinningNumbers - 로또 번호는 숫자여야 합니다.", () => {
-    expect(() => new Draw("1,2,3,4,5,a", "7")).toThrow();
+    expect(() => new Draw({
+      drawnNumber: { winning: "1,2,3,4,5,a", bonus: "7" },
+    })).toThrow();
   });
 
   test("예외 테스트: wiinningNumbers - 로또 번호는 6개여야 합니다.", () => {
-    expect(() => new Draw("1,2,3,4,5,6,7", "7")).toThrow();
+    expect(() => new Draw({
+      drawnNumber: { winning: "1,2,3,4,5,6,7", bonus: "7" },
+    })).toThrow();
   });
 
   test("예외 테스트: wiinningNumbers - 로또 번호는 1과 45 사이의 숫자여야 합니다.", () => {
-    expect(() => new Draw("1,2,3,4,5,60", "7")).toThrow();
+    expect(() => new Draw({
+      drawnNumber: { winning: "1,2,3,4,5,60", bonus: "7" },
+    })).toThrow();
   });
 
   test("예외 테스트: bonusNumbers - a보너스 번호는 숫자여야 합니다.", () => {
-    expect(() => new Draw("1,2,3,4,5,6", "a")).toThrow();
+    expect(() => new Draw({
+      drawnNumber: { winning: "1,2,3,4,5,6", bonus: "a" },
+    })).toThrow();
   });
 });
