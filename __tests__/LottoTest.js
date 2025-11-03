@@ -35,8 +35,21 @@ describe('로또 클래스 테스트', () => {
         expect(lotto.getNumbers()).toEqual([8, 21, 23, 41, 42, 43]);
     });
 
-    test('로또 번호는 오름차순으로 정렬되어 저장된다.', () => {
+    test('입력 순서대로 저장된다. (정렬하지 않음)', () => {
         const lotto = new Lotto([45, 1, 30, 10, 5, 25]);
-        expect(lotto.getNumbers()).toEqual([1, 5, 10, 25, 30, 45]);
+        expect(lotto.getNumbers()).toEqual([45, 1, 30, 10, 5, 25]);
+    });
+
+    test('당첨 번호와의 일치 개수를 계산한다.', () => {
+        const lotto = new Lotto([1, 2, 3, 4, 5, 6]);
+        expect(lotto.countMatches([1, 2, 3, 7, 8, 9])).toBe(3);
+        expect(lotto.countMatches([1, 2, 3, 4, 5, 6])).toBe(6);
+        expect(lotto.countMatches([7, 8, 9, 10, 11, 12])).toBe(0);
+    });
+
+    test('특정 번호 포함 여부를 확인한다.', () => {
+        const lotto = new Lotto([1, 2, 3, 4, 5, 6]);
+        expect(lotto.hasNumber(1)).toBe(true);
+        expect(lotto.hasNumber(7)).toBe(false);
     });
 });
