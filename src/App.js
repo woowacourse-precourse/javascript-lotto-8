@@ -1,8 +1,21 @@
 import { Console, Random } from "@woowacourse/mission-utils";
+import Lotto from "./Lotto.js";
 
 const LOTTO_PRICE = 1000;
 const LOTTO_MIN = 1;
 const LOTTO_MAX = 45;
+
+const PRIZE_TABLE = {
+  three: { match: 3, money: 5000, label: "3개 일치 (5,000원) - " },
+  four: { match: 4, money: 50000, label: "4개 일치 (50,000원) - " },
+  five: { match: 5, money: 1500000, label: "5개 일치 (1,500,000원) - " },
+  fiveBonus: {
+    match: 5,
+    money: 30000000,
+    label: "5개 일치, 보너스 볼 일치 (30,000,000원) - ",
+  },
+  six: { match: 6, money: 2000000000, label: "6개 일치 (2,000,000,000원) - " },
+};
 class App {
   async run() {
     const purchaseAmount = await this.#readPurchaseAmount();
@@ -13,6 +26,9 @@ class App {
 
     const winningNumbers = await this.#readWinningNumbers();
     const bonusNumber = await this.#readBonusNumber(winningNumbers);
+
+    const stats = this.#calculateStats(tickets, winningNumbers, bonusNumber);
+    this.#printStats(stats, purchaseAmount);
   }
 
   async #readPurchaseAmount() {
@@ -117,6 +133,83 @@ class App {
       throw new Error("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
     }
     return bonus;
+  }
+
+  #calculateStats(tickets, winningNumbers, bonusNumber) {
+    const stats = {
+      three: 0,
+      four: 0,
+      five: 0,
+      fiveBonus: 0,
+      six: 0,
+    };
+
+    for (const ticket of tickets) {
+      const matchCount = this.#countMatch(ticket, winningNumbers);
+      const hasBonus = ticket.includes(bonusNumber);
+      this.#applyStat(stats, matchCount, hasBonus);
+    }
+    return stats;
+  }
+
+  #countMatch(ticket, winningNumbers) {
+    let count = 0;
+    for (const num of ticket) {
+      if (winningNumbers.includes(num)) {
+        count += 1;
+      }
+    }
+    return count;
+  }
+
+  #applyStat(stats, matchCount, hasBonus) {
+    if (matchCount === 6) {
+      stats.six += 1;
+      return;
+    }
+    if (matchCount === 5 && hasBonus) {
+      stats.fiveBonus += 1;
+      return;
+    }
+    if (matchCount === 5) {
+      stats.five += 1;
+      return;
+    }
+
+    if (matchCount === 4) {
+      stats.four += 1;
+      return;
+    }
+    if (matchCount === 3) {
+      stats.three += 1;
+    }
+  }
+
+  #printStats(stats, purchaseAmount) {
+    Console.print("");
+    Console.print("당첨 통계");
+    Console.print("---");
+    Console.print(`${PRIZE_TABLE.three.label}${stats.three}개`);
+    Console.print(`${PRIZE_TABLE.four.label}${stats.four}개`);
+    Console.print(`${PRIZE_TABLE.five.label}${stats.five}개`);
+    Console.print(`${PRIZE_TABLE.fiveBonus.label}${stats.fiveBonus}개`);
+    Console.print(`${PRIZE_TABLE.six.label}${stats.six}개`);
+
+    const profitRate = this.#calculateProfitRate(stats, purchaseAmount);
+    Console.print(`총 수익률은 ${profitRate}%입니다.`);
+  }
+
+  #calculateProfitRate(stats, purchaseAmount) {
+    const totalPrize =
+      stats.three * PRIZE_TABLE.three.money +
+      stats.four * PRIZE_TABLE.four.money +
+      stats.five * PRIZE_TABLE.five.money +
+      stats.fiveBonus * PRIZE_TABLE.fiveBonus.money +
+      stats.six * PRIZE_TABLE.six.money;
+
+    const rate = (totalPrize / purchaseAmount) * 100;
+    const rounded = Math.round(rate * 10) / 10;
+    return rounded;
   }
 }
 
