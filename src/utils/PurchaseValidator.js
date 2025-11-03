@@ -1,6 +1,6 @@
 import { ERROR } from '../constants/Constants.js';
 
-class PurChaseValidator {
+class PurchaseValidator {
   validate(input) {
     this.#validateEmpty(input);
     this.#validateNumber(input);
@@ -25,4 +25,4 @@ class PurChaseValidator {
   }
 }
 
-export default PurChaseValidator;
+export default PurchaseValidator;
